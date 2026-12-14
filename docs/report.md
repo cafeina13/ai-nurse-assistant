@@ -72,10 +72,12 @@ The contributions are:
 **Triage of patient messages.** The closest task in the literature is triage of asynchronous
 patient portal messages in outpatient care. PMR-Bench (Gatto et al.) is a public English
 benchmark of 1,569 unique portal messages, framed as pairwise ranking: which of two messages is
-more urgent. A 2026 preprint (arXiv 2605.15680) compared TF-IDF and BioBERT baselines with six
-prompted LLMs at 0, 4 and 12 shots. GPT-4o-mini with 12 shots reached the best
-urgent-or-higher recall (0.984). Both works are in English, about outpatient messages that can
-wait hours, and not about a ward where a request may need an answer within minutes.
+more urgent. Zhou and Li (arXiv 2605.15680, 2026) sorted real English online health inquiries
+into four action classes and compared TF-IDF and BioBERT baselines with six prompted LLMs at 0,
+4 and 12 shots. Claude Haiku 4.5 with 12 shots had the best macro-F1 (0.475, BioBERT 0.378);
+GPT-4o-mini with 12 shots had the best urgent-or-higher recall (0.984). Both works are in
+English, about messages that can wait hours, and not about a ward where a request may need an
+answer within minutes.
 
 **Sorting without deciding.** Commercial radiology triage (for example Enlitic) reorders the
 radiologist's worklist so likely-urgent studies are read first. It does not report the finding
@@ -473,9 +475,12 @@ course's disclosure rules.]
 
 [Complete these with full author lists, titles and venues before submission.]
 
-- Gatto et al. PMR-Bench: a benchmark for triage of patient portal messages.
-- arXiv 2605.15680 (2026). Few-shot LLM triage of patient portal messages.
-- TR-MTEB: a Turkish text embedding benchmark.
+- J. Gatto et al. Medical triage as pairwise ranking: a benchmark for urgency in patient portal
+  messages (PMR-Bench). arXiv:2601.13178, 2026.
+- L. Zhou and J. Li. Few-shot large language models for actionable triage categorization of
+  online patient inquiries. arXiv:2605.15680, 2026.
+- M. S. Baysan and T. Güngör. TR-MTEB: a comprehensive benchmark and embedding model suite for
+  Turkish sentence representations. Findings of EMNLP 2025, pp. 8867-8887.
 - Tzeng, H.-M. (2010). Study of patients' reasons for using call lights.
 - Enlitic. Radiology worklist triage (product).
 - Dousery. turkish-medical-triage-llama3-gguf. Hugging Face model card.

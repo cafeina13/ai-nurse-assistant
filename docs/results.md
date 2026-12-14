@@ -434,14 +434,16 @@ measured in real use.
 
 - **Enlitic** (radiology worklist triage): sorts imaging studies so the urgent ones are read
   first, and never gives the diagnosis. It is a precedent for the "sort, never decide" design.
-- **PMR-Bench** (Gatto et al.): a public English benchmark for triage of asynchronous patient
+- **PMR-Bench** (Gatto et al., arXiv:2601.13178, 2026): a public English benchmark for triage of asynchronous patient
   portal messages, framed as pairwise ranking ("which of the two is more urgent"), with 1,569
   unique messages. It is the closest in task, but English, outpatient and asynchronous.
-- **Few-shot LLM triage of portal messages** (arXiv 2605.15680, 2026): TF-IDF and BioBERT
-  baselines vs six prompted LLMs at 0, 4 and 12 shots. GPT-4o-mini with 12 shots had the best
-  urgent-or-higher recall (0.984). It shows what prompting can reach with examples; our
-  Llama comparison is zero-shot.
-- **TR-MTEB**: the Turkish embedding benchmark we used to pick embedding models.
+- **Few-shot LLM triage of online patient inquiries** (Zhou and Li, arXiv 2605.15680, 2026):
+  real English inquiries in four action classes; TF-IDF and BioBERT baselines vs six prompted
+  LLMs at 0, 4 and 12 shots. Best macro-F1 Claude Haiku 4.5, 12-shot (0.475; BioBERT 0.378);
+  best urgent-or-higher recall GPT-4o-mini, 12-shot (0.984). It shows what prompting can reach
+  with examples; our Llama comparison is zero-shot.
+- **TR-MTEB** (Baysan and Güngör, Findings of EMNLP 2025): the Turkish embedding benchmark we
+  used to pick embedding models.
 - **Tzeng 2010**: the ranking of ward call-light request types used to weight topics.
 - No public **Turkish** patient-request urgency dataset was found, which is why we built our own
   (professor approved: own synthetic data is fine, but beating a published dataset's results
