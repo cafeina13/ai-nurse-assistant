@@ -3,7 +3,8 @@
     python -m triage.kaggle_triage --models emb:intfloat/multilingual-e5-base,emb:BAAI/bge-m3
     python -m triage.kaggle_triage --models bert:dbmdz/bert-base-turkish-cased,hybrid-critical:bert:dbmdz/bert-base-turkish-cased
 
-Each model runs `python -m triage.evaluate --final --with-tone-bank --model <spec>` on Kaggle;
+Each model runs `python -m triage.evaluate --final --with-tone-bank --model <spec>` on Kaggle
+(`--eval=--negation` swaps `--final` for the negation set, so the fresh set is not scored again);
 models are spread over both GPUs. The experiment records land in experiments/, like local runs.
 Fine-tuned weights stay in the notebook's output (models/); only reports are downloaded.
 """
@@ -33,6 +34,7 @@ from pathlib import Path
 
 MODELS = {models!r}
 EXTRA = {extra!r}
+EVAL = {eval_flags!r}
 
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "sentence-transformers"], check=True)
 code = Path(next(glob.iglob("/kaggle/input/**/triage/evaluate.py", recursive=True))).parent.parent
@@ -45,7 +47,7 @@ def run_queue(gpu, specs, failures):
     # Models on one GPU run one after another; the two GPUs run in parallel.
     for spec in specs:
         name = spec.replace("/", "_").replace(":", "_")
-        cmd = [sys.executable, "-m", "triage.evaluate", "--final", "--model", spec, "--show", "0"] + EXTRA
+        cmd = [sys.executable, "-m", "triage.evaluate", *EVAL, "--model", spec, "--show", "0"] + EXTRA
         with open(work / f"{{name}}.log", "w") as log:
             rc = subprocess.run(cmd, cwd=work, env={{**env_base, "CUDA_VISIBLE_DEVICES": str(gpu)}},
                                 stdout=log, stderr=subprocess.STDOUT).returncode
@@ -70,8 +72,10 @@ def stage_code() -> Path:
         shutil.copytree(REPO / package, folder / package, ignore=ignore)
     shutil.copytree(REPO / "data" / "wardgen", folder / "data" / "wardgen", ignore=ignore)
     shutil.copytree(REPO / "data" / "config", folder / "data" / "config")
-    for bank in ("train/gemini", "train/gemini_tone", "test/claude", "test/tone", "test/fresh"):
-        shutil.copytree(REPO / "data" / "textbank" / bank, folder / "data" / "textbank" / bank)
+    for bank in ("train/gemini", "train/gemini_tone", "test/claude", "test/tone", "test/fresh",
+                 "test/negation"):
+        if (REPO / "data" / "textbank" / bank).exists():
+            shutil.copytree(REPO / "data" / "textbank" / bank, folder / "data" / "textbank" / bank)
     return folder
 
 
@@ -80,6 +84,8 @@ def main() -> None:
     parser.add_argument("--models", default=DEFAULT_MODELS)
     parser.add_argument("--no-tone-bank", action="store_true")
     parser.add_argument("--download-only", action="store_true")
+    parser.add_argument("--eval", default="--final",
+                        help='flags for triage.evaluate, comma-separated, e.g. "--negation"')
     parser.add_argument("--slug", default=SLUG,
                         help="notebook name; a second name lets two jobs run at once (one push "
                              "to a running notebook would cancel it)")
@@ -94,7 +100,8 @@ def main() -> None:
         kernel = STAGE / ("kernel" if slug == SLUG else f"kernel-{slug}")
         kernel.mkdir(parents=True, exist_ok=True)
         extra = [] if args.no_tone_bank else ["--with-tone-bank"]
-        (kernel / "run.py").write_text(RUN_SCRIPT.format(models=args.models.split(","), extra=extra),
+        (kernel / "run.py").write_text(RUN_SCRIPT.format(models=args.models.split(","), extra=extra,
+                                                          eval_flags=args.eval.split(",")),
                                        encoding="utf-8")
         (kernel / "kernel-metadata.json").write_text(json.dumps({
             "id": kernel_ref, "title": slug, "code_file": "run.py", "language": "python",
