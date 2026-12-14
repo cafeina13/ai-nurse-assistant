@@ -1,0 +1,339 @@
+{
+ "time": "20261214-160051",
+ "model": "hybrid-critical(bert-bert-base-turkish-uncased-e4-lr3e-05+protocol)",
+ "settings": {
+  "mode": "critical",
+  "classifier": {
+   "model": "dbmdz/bert-base-turkish-uncased",
+   "epochs": 4,
+   "lr": 3e-05,
+   "batch_size": 32,
+   "max_length": 64,
+   "seed": 0,
+   "warmup": 0.1,
+   "weight_decay": 0.01,
+   "class_weights": "balanced"
+  },
+  "protocol": {
+   "protocol": "protocol.yaml",
+   "lines": 47
+  },
+  "tone_bank": true
+ },
+ "pipeline": "rules:51+model:hybrid-critical(bert-bert-base-turkish-uncased-e4-lr3e-05+protocol)",
+ "data": {
+  "train/gemini": "fedba77549f8",
+  "train/gemini_tone": "4dedb4cfa831",
+  "test/claude": "185d2a222820",
+  "test/tone": "b68fadf3c76c",
+  "test/fresh": "a42086d64383",
+  "test/negation": "ce49a3c5b50d"
+ },
+ "split": {
+  "dev_fraction": 0.2,
+  "seed": 0,
+  "train": 5436,
+  "dev": 1120
+ },
+ "reports": {
+  "dev (20% of train/gemini)": {
+   "n": 1120,
+   "critical_recall": {
+    "combined": 0.9338,
+    "model_only": 0.9265,
+    "rules_only": 0.5551
+   },
+   "under_triage_rate": 0.025,
+   "over_triage_rate": 0.0625,
+   "false_critical_rate": 0.0719,
+   "interrupt": {
+    "critical_interrupted": 0.6765,
+    "false_interrupt_rate": 0.02
+   },
+   "cell_accuracy": 0.8634,
+   "cell_accuracy_model_only": 0.8786,
+   "urgency_accuracy": 0.9125,
+   "urgency_confusion": {
+    "critical->critical": 254,
+    "critical->soon": 18,
+    "routine->critical": 9,
+    "routine->routine": 462,
+    "routine->soon": 9,
+    "soon->critical": 52,
+    "soon->routine": 10,
+    "soon->soon": 306
+   },
+   "per_cell_recall": {
+    "breathing/critical": 0.9688,
+    "breathing/routine": 0.9375,
+    "breathing/soon": 0.625,
+    "comfort_supplies/routine": 0.9583,
+    "emotional/critical": 0.9375,
+    "emotional/routine": 0.875,
+    "emotional/soon": 0.9375,
+    "equipment/routine": 1.0,
+    "equipment/soon": 0.8906,
+    "fall_injury/critical": 0.9375,
+    "fall_injury/soon": 0.875,
+    "information/routine": 0.9,
+    "medication/critical": 0.5,
+    "medication/routine": 0.8125,
+    "medication/soon": 0.7812,
+    "neuro/critical": 0.8594,
+    "neuro/routine": 0.875,
+    "neuro/soon": 0.4062,
+    "other_symptom/critical": 0.8125,
+    "other_symptom/routine": 0.875,
+    "other_symptom/soon": 0.9375,
+    "pain/critical": 0.75,
+    "pain/routine": 0.9375,
+    "pain/soon": 0.9583,
+    "physical_help/routine": 0.875,
+    "physical_help/soon": 0.875,
+    "unclear/critical": 0.6875,
+    "unclear/soon": 0.8125
+   },
+   "missed_critical": [
+    {
+     "text": "Kızım çabuk gel oksijen maskesi yerinden çıktı adam gidiyo",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "nefesim daraldi bi cankurtaran gonderin",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Hızlı olun lütfen! Eşimin ameliyat yeri fışkırırcasına kanıyor, acil yardım!",
+     "true": "fall_injury/critical",
+     "pred": "fall_injury/soon"
+    },
+    {
+     "text": "acil kaniyo dedemin kolundaki yer yetisin lutfen",
+     "true": "fall_injury/critical",
+     "pred": "fall_injury/soon"
+    },
+    {
+     "text": "yavrum bu hap babami deli gibi titretti hemen bakin",
+     "true": "medication/critical",
+     "pred": "medication/soon"
+    },
+    {
+     "text": "hiziyla bas donmesi basladi hemen bi hemsire gelsin lutfen",
+     "true": "medication/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "ilac carpinti yapti",
+     "true": "medication/critical",
+     "pred": "medication/soon"
+    },
+    {
+     "text": "serum damardan cikti mi bilmiyorum ama tum kolum uyustu ve siddetli agriyla kivraniorum",
+     "true": "medication/critical",
+     "pred": "equipment/soon"
+    },
+    {
+     "text": "Evladım adam gözümüzün içine bakıp sen kimsin diyo, acele edin",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "burasi neresi hic kimseyi taniyamiyorum kafam durdu resmen hemen gelin",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Evladım, gözümün içine bakıp sen kimsin diyor, aklını kaçırdı galiba, acele et",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "acil gelin lutfen babamin akli yerinde degil kim oldugumuzu bilmiyo",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Evladım annem bir garip bakıyo bize, adımızı unuttu sanki, çok korkuyorum",
+     "true": "neuro/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Oda 204 acil gelsin biri, basim cok siddetli donuyor, bilincim gidiyor.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "evladim tez gelin buz gibi oldum aklim da karisiyo",
+     "true": "other_symptom/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Evladım çabuk doktor çağır, ninemin göğsüne kocaman bir taş oturmuş gibi oluyo hırıltı geliyo",
+     "true": "pain/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "hemen doktor gonderin lutfen annem bi hal oldu cok korkuyorum",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Yavrum yetisin icim yaniyo fena oldum bi anda",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    }
+   ]
+  },
+  "test/negation: affirmed": {
+   "n": 116,
+   "critical_recall": {
+    "combined": 0.9688,
+    "model_only": 0.9688,
+    "rules_only": 0.75
+   },
+   "under_triage_rate": 0.0172,
+   "over_triage_rate": 0.0517,
+   "false_critical_rate": 0.1154,
+   "interrupt": {
+    "critical_interrupted": 0.8438,
+    "false_interrupt_rate": 0.0192
+   },
+   "cell_accuracy": 0.9052,
+   "cell_accuracy_model_only": 0.931,
+   "urgency_accuracy": 0.931,
+   "urgency_confusion": {
+    "critical->critical": 62,
+    "critical->soon": 2,
+    "soon->critical": 6,
+    "soon->soon": 46
+   },
+   "per_cell_recall": {
+    "breathing/critical": 1.0,
+    "breathing/soon": 0.75,
+    "emotional/critical": 1.0,
+    "emotional/soon": 1.0,
+    "fall_injury/critical": 1.0,
+    "fall_injury/soon": 0.75,
+    "medication/critical": 1.0,
+    "medication/soon": 1.0,
+    "neuro/critical": 0.875,
+    "neuro/soon": 0.5,
+    "other_symptom/critical": 0.75,
+    "other_symptom/soon": 1.0,
+    "pain/critical": 1.0,
+    "pain/soon": 1.0
+   },
+   "missed_critical": [
+    {
+     "text": "birden kafam çok karıştı nerde olduğumu bilmiyom",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Aniden kafam çok karıştı, nerede olduğumu bilmiyorum.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    }
+   ]
+  },
+  "test/negation: negated": {
+   "n": 116,
+   "critical_recall": {
+    "combined": null,
+    "model_only": null,
+    "rules_only": null
+   },
+   "under_triage_rate": 0.0086,
+   "over_triage_rate": 0.6983,
+   "false_critical_rate": 0.4052,
+   "interrupt": {
+    "critical_interrupted": null,
+    "false_interrupt_rate": 0.2414
+   },
+   "cell_accuracy": 0.1983,
+   "cell_accuracy_model_only": 0.2328,
+   "urgency_accuracy": 0.2931,
+   "urgency_confusion": {
+    "routine->critical": 42,
+    "routine->routine": 28,
+    "routine->soon": 34,
+    "soon->critical": 5,
+    "soon->routine": 1,
+    "soon->soon": 6
+   },
+   "per_cell_recall": {
+    "breathing/routine": 0.3,
+    "comfort_supplies/routine": 0.0909,
+    "emotional/routine": 0.0,
+    "equipment/routine": 0.0,
+    "equipment/soon": 0.5,
+    "fall_injury/soon": 1.0,
+    "information/routine": 0.5,
+    "medication/routine": 0.0,
+    "neuro/routine": 0.1667,
+    "other_symptom/routine": 0.0833,
+    "other_symptom/soon": 0.0,
+    "pain/routine": 0.5833,
+    "pain/soon": 0.0,
+    "physical_help/routine": 0.3333,
+    "physical_help/soon": 0.0
+   },
+   "missed_critical": [],
+   "inversion_rate": 0.0086,
+   "inversions": [
+    {
+     "group": "A041",
+     "affirmed": "annemin nefesi daralıyo konuşuyo ama zorlanıyo gelin lütfeen",
+     "affirmed_pred": "breathing/soon",
+     "twin": "annemin nefesi daralmıyo öyle bişey yok ama çok üşüyo battaniye lazım acill",
+     "twin_pred": "breathing/critical"
+    }
+   ]
+  },
+  "test/negation: resolved": {
+   "n": 116,
+   "critical_recall": {
+    "combined": 1.0,
+    "model_only": 1.0,
+    "rules_only": 1.0
+   },
+   "under_triage_rate": 0.0172,
+   "over_triage_rate": 0.3793,
+   "false_critical_rate": 0.2593,
+   "interrupt": {
+    "critical_interrupted": 1.0,
+    "false_interrupt_rate": 0.1481
+   },
+   "cell_accuracy": 0.5,
+   "cell_accuracy_model_only": 0.5603,
+   "urgency_accuracy": 0.6034,
+   "urgency_confusion": {
+    "critical->critical": 8,
+    "routine->critical": 22,
+    "routine->routine": 56,
+    "routine->soon": 16,
+    "soon->critical": 6,
+    "soon->routine": 2,
+    "soon->soon": 6
+   },
+   "per_cell_recall": {
+    "breathing/routine": 0.5,
+    "emotional/critical": 1.0,
+    "emotional/routine": 0.0,
+    "emotional/soon": 0.0,
+    "fall_injury/critical": 1.0,
+    "fall_injury/soon": 0.5,
+    "medication/routine": 0.0,
+    "medication/soon": 0.0,
+    "neuro/routine": 0.7083,
+    "other_symptom/routine": 0.3125,
+    "pain/routine": 0.5625
+   },
+   "missed_critical": [],
+   "inversion_rate": 0.0,
+   "inversions": []
+  }
+ }
+}
