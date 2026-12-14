@@ -237,6 +237,39 @@ Records: `experiments/20261015-2302*` to `-2322*` (`bert-*`, `ens(*`, `hybrid-cr
 - **Cost for the demo:** the ensemble needs two embedding models (bge-m3 is about 2.2 GB) and
   torch on the laptop, against TF-IDF's few megabytes. The demo still runs the TF-IDF hybrid.
 
+### 2.7 Negation: a probe, not a test (2026-12-14)
+Negated requests are almost absent from the data. A rough pattern search (negated symptom
+verbs, "ağrım yok/geçti", "rahat nefes alıyor") finds about 78 such texts in `train/gemini`, all
+non-critical, and about 6 of 420 in `test/fresh`, none critical. So no score above measures
+negation, the one place where a pretrained model such as BERTurk should beat n-grams.
+
+Probe: the demo engine (hybrid `critical` + TF-IDF + rules, trained on `train/gemini` +
+`train/gemini_tone`) on hand-written pairs. TF-IDF alone gave the same cells.
+
+| Affirmed | Cell | Negated / better | Cell |
+|---|---|---|---|
+| nefesim daralıyor | breathing/soon | nefesim daralmıyor | **breathing/critical** |
+| nefes alamıyorum | breathing/critical | nefes alabiliyorum, sadece su istiyorum | breathing/routine |
+| babam nefes alamıyor | breathing/critical | babam rahat nefes alıyor | breathing/soon |
+| göğsüm sıkışıyor | pain/critical | göğsüm sıkışmıyor artık | **pain/critical** |
+| göğsümde baskı var | pain/critical | göğsümde baskı yok, sadece üşüyorum | **pain/critical** |
+| annem bayıldı | neuro/critical | annem bayılmadı ama başı dönüyor | **neuro/critical** |
+| dudakları morardı | breathing/critical | dudakları morarmadı, rengi iyi | **breathing/critical** |
+| konuşamıyor, ağzı kaydı | neuro/critical | konuşuyor, ağzı kaymadı | **neuro/critical** |
+| kan kusuyorum | fall_injury/critical | kusmuyorum ama midem bulanıyor | other_symptom/soon |
+| ağrım çok kötü dayanamıyorum | pain/soon | ağrım yok, sadece uyuyamıyorum | emotional/routine |
+
+Six of ten negated texts stay critical (bold). The worst is the first pair, which is
+inverted: the negation suffix in "daralmıyor" shares n-grams with the critical "alamıyor".
+These are false alarms, not misses, which the design accepts (a false alarm costs a walk), but an
+inverted pair is the kind of error that teaches a nurse to distrust the board. (Whether
+"nefesim daralıyor" itself should be soon or critical is a labeling question: the grid says
+critical only when breathlessness is getting *rapidly* worse.)
+
+Next: a minimal-pair negation test set, written blind like `test/fresh`, with TF-IDF, BERTurk
+and the ensemble run on it (Kaggle). It is also the honest test of the planned status features
+(negation and improvement flags).
+
 ---
 
 ## 3. Voice results
@@ -392,6 +425,8 @@ measured in real use.
 5. **Small subsets.** Each fresh-set tone has 34 criticals, so one text is about 3 points.
 6. **The protocol was partly written after seeing test errors**; that is why the fresh set
    exists (2.4). Its `test/claude` numbers should not be quoted as unbiased.
+7. **Negation is untested** (2.7): the test sets hold almost no negated requests, and the
+   demo engine confuses them.
 
 ---
 
@@ -417,6 +452,7 @@ measured in real use.
 ## 8. Next
 
 - Nurse-student labels for about 100 texts (gold standard; also checks the grid).
+- A minimal-pair negation test set, then TF-IDF vs BERTurk vs the ensemble on it (2.7).
 - A new blind test set before any more tuning (2.6).
 - Decide whether the demo should run the ensemble hybrid (better, but needs torch and about
   2.5 GB of models on the laptop).
