@@ -60,3 +60,53 @@ def test_known_traps_do_not_fire(text):
 
 def test_rules_only_target_critical_cells():
     assert all(rule.cell.endswith("/critical") for rule in RULES)
+
+
+@pytest.mark.parametrize("text", [
+    "Babam bayılmadı, sadece başı döndü",  # negative suffix
+    "dudakları morarmıyor",
+    "göğsümde ağrı yok",  # a negating word right after the phrase
+    "göğsümde ağrı falan yok",
+    "kan kusmadı",
+    "nefesim kesilmedi",
+    "ölmek istemiyorum",
+    "göğüs ağrısı geçti",
+])
+def test_negated_red_flags_do_not_fire(text):
+    assert cells(text) == []
+
+
+@pytest.mark.parametrize("text, cell", [
+    ("nefes alamıyorum, başka bir şey yok", "breathing/critical"),  # the phrase is negative itself
+    ("babam bayıldı, ateşi yok", "neuro/critical"),  # "yok" belongs to the fever
+    ("annem bayılmak üzere", "neuro/critical"),  # nominal forms are not negation
+    ("bayılma geçirdi", "neuro/critical"),
+    ("göğsüm ağrıyor değil mi", "pain/critical"),  # a tag question, not negation
+    ("uyanmıyor", "neuro/critical"),
+])
+def test_affirmed_red_flags_still_fire(text, cell):
+    assert cell in cells(text)
+
+
+def test_negation_check_can_be_turned_off():
+    plain = load_rules(negation_aware=False)
+    assert [h.cell for h in find_hits("Babam bayılmadı", plain)] == ["neuro/critical"]
+
+
+@pytest.mark.parametrize("text", [
+    "bayılma durumu yok",  # a filler noun before "yok"
+    "nefesim tıkanmıyo",  # typed "-mıyo"
+    "Boğulur gibi oldum ama şimdi geçti",  # breathing, pain and neuro stop when passed
+    "babamın göğsü ağrıyo demiştim ama geçti şimdi iyi",
+])
+def test_negated_or_passed_do_not_fire(text):
+    assert cells(text) == []
+
+
+@pytest.mark.parametrize("text, cell", [
+    ("Yataktan düşmüştüm ama şimdi geçti", "fall_injury/critical"),  # a fall stays critical
+    ("kan kustum ama şimdi geçti", "fall_injury/critical"),
+    ("nefes alamıyorum, hiç geçmedi", "breathing/critical"),  # "geçmedi" is not "geçti"
+])
+def test_passed_does_not_stop_falls_bleeding_or_unpassed(text, cell):
+    assert cell in cells(text)
