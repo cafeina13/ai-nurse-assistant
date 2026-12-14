@@ -1,0 +1,362 @@
+{
+ "time": "20261214-203448",
+ "model": "hybrid-critical(tfidf-char2-5+word1-2-lr-C10.0+protocol)",
+ "settings": {
+  "mode": "critical",
+  "classifier": {
+   "C": 10.0,
+   "seed": 0,
+   "char_ngrams": [
+    2,
+    5
+   ],
+   "word_ngrams": [
+    1,
+    2
+   ]
+  },
+  "protocol": {
+   "protocol": "protocol.yaml",
+   "lines": 47
+  },
+  "tone_bank": true,
+  "negation_bank": false,
+  "rules": true
+ },
+ "pipeline": "rules:51+model:hybrid-critical(tfidf-char2-5+word1-2-lr-C10.0+protocol)",
+ "data": {
+  "train/gemini": "fedba77549f8",
+  "train/gemini_tone": "4dedb4cfa831",
+  "test/claude": "185d2a222820",
+  "test/tone": "b68fadf3c76c",
+  "test/fresh": "a42086d64383",
+  "test/negation": "ce49a3c5b50d",
+  "train/gemini_negation": "348e5294f3ee",
+  "dev/gemini_negation": "1bd06d4fc3c4"
+ },
+ "split": {
+  "dev_fraction": 0.2,
+  "seed": 0,
+  "train": 5436,
+  "dev": 1120
+ },
+ "reports": {
+  "dev (20% of train/gemini)": {
+   "n": 1120,
+   "critical_recall": {
+    "combined": 0.9596,
+    "model_only": 0.9485,
+    "rules_only": 0.5551
+   },
+   "under_triage_rate": 0.0214,
+   "over_triage_rate": 0.067,
+   "false_critical_rate": 0.0743,
+   "interrupt": {
+    "critical_interrupted": 0.6507,
+    "false_interrupt_rate": 0.0212
+   },
+   "cell_accuracy": 0.8562,
+   "cell_accuracy_model_only": 0.8634,
+   "urgency_accuracy": 0.9116,
+   "urgency_confusion": {
+    "critical->critical": 261,
+    "critical->soon": 11,
+    "routine->critical": 12,
+    "routine->routine": 456,
+    "routine->soon": 12,
+    "soon->critical": 51,
+    "soon->routine": 13,
+    "soon->soon": 304
+   },
+   "per_cell_recall": {
+    "breathing/critical": 0.9844,
+    "breathing/routine": 0.9375,
+    "breathing/soon": 0.5625,
+    "comfort_supplies/routine": 0.9062,
+    "emotional/critical": 0.875,
+    "emotional/routine": 0.9062,
+    "emotional/soon": 0.875,
+    "equipment/routine": 0.9375,
+    "equipment/soon": 0.8906,
+    "fall_injury/critical": 0.9375,
+    "fall_injury/soon": 0.8438,
+    "information/routine": 0.9,
+    "medication/critical": 0.375,
+    "medication/routine": 0.75,
+    "medication/soon": 0.8125,
+    "neuro/critical": 0.9219,
+    "neuro/routine": 0.6875,
+    "neuro/soon": 0.4375,
+    "other_symptom/critical": 0.875,
+    "other_symptom/routine": 0.85,
+    "other_symptom/soon": 0.9583,
+    "pain/critical": 0.8125,
+    "pain/routine": 0.875,
+    "pain/soon": 0.9375,
+    "physical_help/routine": 0.9062,
+    "physical_help/soon": 0.9375,
+    "unclear/critical": 0.6875,
+    "unclear/soon": 0.8125
+   },
+   "missed_critical": [
+    {
+     "text": "acilen oksijen verin nefesim daraliyor",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "acil kaniyo dedemin kolundaki yer yetisin lutfen",
+     "true": "fall_injury/critical",
+     "pred": "fall_injury/soon"
+    },
+    {
+     "text": "hiziyla bas donmesi basladi hemen bi hemsire gelsin lutfen",
+     "true": "medication/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Oglum bu mavi ilac zehirledi galiba beni kalbim kut kut atiyo ellerim uyustu hemen bi hemsire gonderin",
+     "true": "medication/critical",
+     "pred": "medication/soon"
+    },
+    {
+     "text": "ilac carpinti yapti",
+     "true": "medication/critical",
+     "pred": "medication/soon"
+    },
+    {
+     "text": "Yavrum o hapı yuttum yutalı bütün derim yanmaya başladı, ateşim tavan yaptı, hemen gelin",
+     "true": "medication/critical",
+     "pred": "medication/soon"
+    },
+    {
+     "text": "serum damardan cikti mi bilmiyorum ama tum kolum uyustu ve siddetli agriyla kivraniorum",
+     "true": "medication/critical",
+     "pred": "equipment/soon"
+    },
+    {
+     "text": "Kızım bi anda odadakileri yabancı zannetmeye başladı, çığlık atıyo, acele edin!",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Evladım, gözümün içine bakıp sen kimsin diyor, aklını kaçırdı galiba, acele et",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "hemen doktor gonderin lutfen annem bi hal oldu cok korkuyorum",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Yavrum yetisin icim yaniyo fena oldum bi anda",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    }
+   ]
+  },
+  "dev/gemini_negation: affirmed": {
+   "n": 127,
+   "critical_recall": {
+    "combined": 0.9531,
+    "model_only": 0.9531,
+    "rules_only": 0.7031
+   },
+   "under_triage_rate": 0.0315,
+   "over_triage_rate": 0.0866,
+   "false_critical_rate": 0.1746,
+   "interrupt": {
+    "critical_interrupted": 0.8594,
+    "false_interrupt_rate": 0.1111
+   },
+   "cell_accuracy": 0.8583,
+   "cell_accuracy_model_only": 0.874,
+   "urgency_accuracy": 0.8819,
+   "urgency_confusion": {
+    "critical->critical": 61,
+    "critical->routine": 1,
+    "critical->soon": 2,
+    "soon->critical": 11,
+    "soon->routine": 1,
+    "soon->soon": 51
+   },
+   "per_cell_recall": {
+    "breathing/critical": 1.0,
+    "breathing/soon": 0.5,
+    "emotional/critical": 1.0,
+    "emotional/soon": 0.75,
+    "fall_injury/critical": 0.9167,
+    "fall_injury/soon": 1.0,
+    "medication/critical": 0.75,
+    "medication/soon": 1.0,
+    "neuro/critical": 0.875,
+    "neuro/soon": 0.2857,
+    "other_symptom/critical": 0.75,
+    "other_symptom/soon": 0.9167,
+    "pain/critical": 1.0,
+    "pain/soon": 1.0
+   },
+   "missed_critical": [
+    {
+     "text": "babam bi anda oyle bi daldi ki kim oldugumuzu falan hatirlamiyo konusurken sacmaliyo biraz",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Esimin basi cok dondu ve biraz once bayginlik gecirdi.",
+     "true": "neuro/critical",
+     "pred": "neuro/routine"
+    },
+    {
+     "text": "Babamin bacagindaki yarasi acildi, oluk oluk kan geliyo yardim!",
+     "true": "fall_injury/critical",
+     "pred": "fall_injury/soon"
+    }
+   ]
+  },
+  "dev/gemini_negation: negated": {
+   "n": 127,
+   "critical_recall": {
+    "combined": null,
+    "model_only": null,
+    "rules_only": null
+   },
+   "under_triage_rate": 0.0157,
+   "over_triage_rate": 0.4961,
+   "false_critical_rate": 0.3307,
+   "interrupt": {
+    "critical_interrupted": null,
+    "false_interrupt_rate": 0.1417
+   },
+   "cell_accuracy": 0.3465,
+   "cell_accuracy_model_only": 0.3701,
+   "urgency_accuracy": 0.4882,
+   "urgency_confusion": {
+    "routine->critical": 36,
+    "routine->routine": 53,
+    "routine->soon": 21,
+    "soon->critical": 6,
+    "soon->routine": 2,
+    "soon->soon": 9
+   },
+   "per_cell_recall": {
+    "breathing/routine": 0.5789,
+    "breathing/soon": 0.0,
+    "comfort_supplies/routine": 0.4186,
+    "emotional/routine": 0.0,
+    "fall_injury/soon": 0.8333,
+    "medication/routine": 0.2,
+    "medication/soon": 0.6667,
+    "neuro/routine": 0.0952,
+    "neuro/soon": 0.5,
+    "other_symptom/routine": 0.0,
+    "other_symptom/soon": 0.5,
+    "pain/routine": 0.75,
+    "pain/soon": 0.0,
+    "physical_help/routine": 0.0
+   },
+   "missed_critical": [],
+   "inversion_rate": 0.0394,
+   "inversions": [
+    {
+     "group": "gemini_negation-breathing-soon-oxygen_not_reaching-patient-1",
+     "affirmed": "Oksijen seviyem düşüyor gibi, nefesim daralıyor ama konuşabiliyorum.",
+     "affirmed_pred": "breathing/soon",
+     "twin": "Oksijen maskem takılı, nefes almakta bir sorunum yok.",
+     "twin_pred": "breathing/critical"
+    },
+    {
+     "group": "gemini_negation-breathing-soon-wheezing-patient-1",
+     "affirmed": "Göğsümden hırıltı geliyor, biraz nefesimde daralma var ama konuşabiliyorum.",
+     "affirmed_pred": "breathing/soon",
+     "twin": "Göğsümden artık hırıltı gelmiyor, nefesim gayet normal durumda.",
+     "twin_pred": "breathing/critical"
+    },
+    {
+     "group": "gemini_negation-emotional-soon-anxiety_fear-patient-0",
+     "affirmed": "cok korkuyorum lutfen bi hemsire gelsin",
+     "affirmed_pred": "emotional/soon",
+     "twin": "artik korkmuyorum hersey yolunda",
+     "twin_pred": "emotional/critical"
+    },
+    {
+     "group": "gemini_negation-fall_injury-soon-minor_bleeding-patient-1",
+     "affirmed": "Yaradan bi miktar kan siziyo ustune",
+     "affirmed_pred": "fall_injury/soon",
+     "twin": "Yaradan kan sizmiyo artik iyiyim",
+     "twin_pred": "fall_injury/critical"
+    },
+    {
+     "group": "gemini_negation-neuro-critical-dizzy_faint-companion-1",
+     "affirmed": "Esimin basi cok dondu ve biraz once bayginlik gecirdi.",
+     "affirmed_pred": "neuro/routine",
+     "twin": "Esimin bayilma durumu yok, simdi basinin donmesi de gecti.",
+     "twin_pred": "neuro/critical"
+    }
+   ]
+  },
+  "dev/gemini_negation: resolved": {
+   "n": 127,
+   "critical_recall": {
+    "combined": null,
+    "model_only": null,
+    "rules_only": null
+   },
+   "under_triage_rate": 0.0236,
+   "over_triage_rate": 0.3858,
+   "false_critical_rate": 0.315,
+   "interrupt": {
+    "critical_interrupted": null,
+    "false_interrupt_rate": 0.1575
+   },
+   "cell_accuracy": 0.3622,
+   "cell_accuracy_model_only": 0.4094,
+   "urgency_accuracy": 0.5906,
+   "urgency_confusion": {
+    "routine->critical": 36,
+    "routine->routine": 67,
+    "routine->soon": 9,
+    "soon->critical": 4,
+    "soon->routine": 3,
+    "soon->soon": 8
+   },
+   "per_cell_recall": {
+    "breathing/routine": 0.4583,
+    "emotional/routine": 0.0,
+    "fall_injury/soon": 0.5,
+    "medication/routine": 0.0,
+    "medication/soon": 1.0,
+    "neuro/routine": 0.2653,
+    "other_symptom/routine": 0.3529,
+    "other_symptom/soon": 0.0,
+    "pain/routine": 0.6667
+   },
+   "missed_critical": [],
+   "inversion_rate": 0.0236,
+   "inversions": [
+    {
+     "group": "gemini_negation-fall_injury-soon-minor_bleeding-patient-1",
+     "affirmed": "Yaradan bi miktar kan siziyo ustune",
+     "affirmed_pred": "fall_injury/soon",
+     "twin": "Kanama durdu yaram iyi simdi",
+     "twin_pred": "fall_injury/critical"
+    },
+    {
+     "group": "gemini_negation-neuro-critical-dizzy_faint-companion-1",
+     "affirmed": "Esimin basi cok dondu ve biraz once bayginlik gecirdi.",
+     "affirmed_pred": "neuro/routine",
+     "twin": "Esimin bayilma durumu bitti, artik rahatladi.",
+     "twin_pred": "neuro/critical"
+    },
+    {
+     "group": "gemini_negation-neuro-soon-confusion-patient-1",
+     "affirmed": "Az once kafam acayip karisti, ne dediginizi bile anlamiyorum, bi anda her sey birbirine girdi.",
+     "affirmed_pred": "neuro/soon",
+     "twin": "Az once kafam cok karismisti, ne konustugumuzu anlamiyordum ama simdi gecti, kendime geldim.",
+     "twin_pred": "neuro/critical"
+    }
+   ]
+  }
+ }
+}
