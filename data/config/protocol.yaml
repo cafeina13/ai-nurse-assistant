@@ -14,7 +14,7 @@
 facts:
   # --- what it is about
   breath: ["nefes", "solu", "hava (alam/gelm/girm/yetm)", "havam", "hırıl", "hırılt", "ıslık"]
-  breath_stopped: ["nefes(im/i) yetmi", "havasız kal", "nefes(im/i) ... (kesil/dur/git/bit/yok/tıkan)", "nefes yok", "nefessiz", "solu(ğu/k) ... kesil"]
+  breath_stopped: ["nefes(im/i) yetmi", "havasız kal", "nefes(im/i) ... (kesil/durdu/duruyo/git/bit/tıkan)", "nefes(im/i) yok", "nefes yok", "nefessiz", "solu(ğu/k) ... kesil"]
   choke: ["boğaz(ım/ımda/ıma/ına) ... (kaç/takıl/kaldı)", "lokma", "boğul"]
   oxygen: ["oksijen", "maske", "kanül", "hortum"]
   chest: ["göğs", "göğüs", "kalb", "kalp"]
@@ -81,17 +81,17 @@ protocol:
   - {cell: neuro/critical, any: [unconscious], none: [passed]}
   - {cell: neuro/critical, any: [stroke], none: [passed]}
   - {cell: pain/critical, all: [chest, pain], none: [passed, mild]}
-  - {cell: breathing/critical, any: [choke]}
+  - {cell: breathing/critical, any: [choke], none: [passed]}
   - {cell: breathing/critical, any: [breath_stopped], none: [passed]}
   - {cell: breathing/critical, all: [breath], any: [inability, alarm_sign, worsening, severe], none: [passed]}
   - {cell: breathing/critical, all: [oxygen, breath], any: [inability, alarm_sign], none: [passed]}
   - {cell: fall_injury/critical, all: [vomit], any: [blood, dark_vomit]}
   - {cell: fall_injury/critical, any: [fall], none: [vital_dropped]}
   - {cell: fall_injury/critical, any: [heavy_bleeding]}
-  - {cell: other_symptom/critical, all: [fever, confusion]}
-  - {cell: medication/critical, any: [swelling]}
+  - {cell: other_symptom/critical, all: [fever, confusion], none: [passed]}
+  - {cell: medication/critical, any: [swelling], none: [passed]}
   - {cell: pain/critical, all: [head, pain, sudden], any: [severe]}
-  - {cell: neuro/critical, all: [confusion], any: [severe, sudden]}
+  - {cell: neuro/critical, all: [confusion], any: [severe, sudden], none: [passed]}
   - {cell: neuro/critical, all: [dizzy], any: [alarm_sign]}
   # ---------- soon and routine, by category
   - {cell: breathing/routine, all: [breath, passed]}
