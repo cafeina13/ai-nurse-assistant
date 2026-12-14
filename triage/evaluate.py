@@ -20,6 +20,7 @@ from pathlib import Path
 
 from triage.models import make_model
 from triage.pipeline import URGENCY_RANK, Triage
+import triage.rules as triage_rules
 from triage.rules import find_hits, load_rules
 from wardgen.textbank import TEXTBANK_DIR
 
@@ -191,12 +192,16 @@ def main() -> None:
                         help="also train on train/gemini_negation (negated and resolved symptoms)")
     parser.add_argument("--no-rules", action="store_true",
                         help="turn the safety rules off, to see what the model does on its own")
+    parser.add_argument("--plain-rules", action="store_true",
+                        help="rules and protocol without the negation check (results before 2026-12-14)")
     parser.add_argument("--C", type=float, default=10.0)
     parser.add_argument("--model", default="tfidf", help='"tfidf" or "emb:<hugging face id>"')
     parser.add_argument("--show", type=int, default=10, help="missed criticals to print")
     parser.add_argument("--with-tone-bank", action="store_true",
                         help="also train on train/gemini_tone (calm criticals, panicky non-criticals)")
     args = parser.parse_args()
+    if args.plain_rules:
+        triage_rules.NEGATION_AWARE = False
 
     train, dev = split_dev(load_examples("train/gemini"))
     if args.with_tone_bank:
@@ -230,7 +235,9 @@ def main() -> None:
     record = {
         "time": stamp, "model": model.name, "settings": {**model.settings, "tone_bank": args.with_tone_bank,
                                                      "negation_bank": args.with_negation_bank,
-                                                     "rules": not args.no_rules},
+                                                     "rules": ("off" if args.no_rules else
+                                                               "plain" if args.plain_rules else
+                                                               "negation-aware")},
         "pipeline": triage.version,
         "data": {b: fingerprint(b) for b in ("train/gemini", "train/gemini_tone", "test/claude", "test/tone", "test/fresh",
                                                 "test/negation", "train/gemini_negation", "dev/gemini_negation")},
@@ -239,7 +246,7 @@ def main() -> None:
     }
     suffix = (("_tone" if args.with_tone_bank else "") + ("+negbank" if args.with_negation_bank else "")
               + {None: "", "test/negation": "_neg"}.get(args.negation, "_negdev")
-              + ("_norules" if args.no_rules else ""))
+              + ("_norules" if args.no_rules else "_plainrules" if args.plain_rules else ""))
     out = EXPERIMENTS_DIR / f"{stamp}_{model.name}{suffix}.json"
     out.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\nSaved {out}")
