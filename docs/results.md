@@ -15,6 +15,12 @@ criticals. The two existing engines we could run score 61.8% (Llama 3.1 8B, zero
 "everything is urgent" (Dousery, a Turkish medical model that calls about 80% of all requests
 ACİL). Read this with the caveats in section 6: the grid, the labels and the data are ours.
 
+**Negation (2026-12-14, section 2.8).** A blind negation test set showed that every engine
+ranked 35-47% of negated symptoms ("bayılmadı", did not faint) as critical. A negation training
+bank and negation-aware rules cut this to 6.0% for fine-tuned BERTurk and 10.3% for the hybrid
+BERTurk engine, with critical recall unchanged; no engine yet meets both the recall target and
+the negation limit.
+
 ---
 
 ## 1. Methods
@@ -266,9 +272,106 @@ inverted pair is the kind of error that teaches a nurse to distrust the board. (
 "nefesim daralıyor" itself should be soon or critical is a labeling question: the grid says
 critical only when breathlessness is getting *rapidly* worse.)
 
-Next: a minimal-pair negation test set, written blind like `test/fresh`, with TF-IDF, BERTurk
-and the ensemble run on it (Kaggle). It is also the honest test of the planned status features
-(negation and improvement flags).
+This led to the negation test set and the fix in 2.8.
+
+### 2.8 Negation: blind test, negation bank and negation-aware rules (2026-12-14)
+
+**Data.**
+- `test/negation` (blind, 348 texts): 116 contrast groups over 29 critical and soon symptom
+  topics. Each group is one request three ways: *affirmed* (happening), *negated* (not
+  happening) and *resolved* (over). Claude Opus wrote half and Claude Sonnet the other half,
+  from the grid and a slot list only, as sub-agents that never saw our rules, protocol, errors
+  or other test sets. Scored once per configuration.
+- `train/gemini_negation` (1,146 texts, 383 groups) and `dev/gemini_negation` (381 texts, 127
+  groups): Gemini 3.5 Flash-Lite, `data/wardgen/gemini_contrast.py`, disjoint texts. Three
+  negated texts Gemini labeled critical ("kan kusmuyor, gayet iyi") were dropped from the bank.
+  All fixes were checked on the dev set only.
+
+**Metrics.** Negated → critical and resolved → critical (the share ranked critical; reported
+separately, see below), how many of those beep, and inversions (a negated or resolved twin
+ranked above its affirmed request). Done-when limits: ≤5% negated or resolved ranked critical,
+≤2% inversions, plus critical recall ≥95% on the affirmed texts.
+
+**Three changes.**
+1. *Negation bank*: `--with-negation-bank` adds `train/gemini_negation` to training.
+2. *Negation-aware rules* (`triage/rules.py`): a rule match is skipped when the phrase is
+   negated by a suffix right after the stem (bayıl-ma-dı, morar-mı-yor, typed "-mıyo") or by a
+   word right after it (yok, değil, geçti, düzeldi, kalmadı; one filler such as "durumu" or
+   "falan" may come between). Phrases that are negative themselves ("nefes alamı", "uyanmı") are
+   exempt, as is the tag question "değil mi". Nominal forms stay affirmative ("bayılma
+   geçirdi", "bayılmak üzere"). Breathing, pain and neuro rules also stop when the message says
+   the problem has passed (the protocol's `passed` fact); falls, bleeding and self-harm stay
+   critical, as in the protocol. `--plain-rules` reproduces the old behavior.
+3. *Protocol*: facts get the same negation check; `breath_stopped` no longer reads "nefes ...
+   yok" (where "yok" belongs to another word) or "durumda"; the choking, swelling and confusion
+   critical lines stop when the problem has passed, like the breathing and chest-pain lines.
+
+**Dev set** (`dev/gemini_negation`, records `20261214-2034*` to `-2055*`, `-1749*` to `-1752*`):
+
+| Engine | Critical recall | Negated → critical | Resolved → critical |
+|---|---:|---:|---:|
+| TF-IDF, old rules, no bank | 93.8 | 27.6 | 29.9 |
+| TF-IDF, bank, old rules | 93.8 | 16.5 | 25.2 |
+| TF-IDF, bank, new rules | 93.8 | 3.9 | 12.6 |
+| TF-IDF, bank, no rules | 89.1 | 1.6 | 0.8 |
+| Hybrid TF-IDF, bank, new rules and protocol | 95.3 | 4.7 | 12.6 |
+| BERTurk uncased, bank, new rules | 92.2 | 3.1 | 11.8 |
+| BERTurk 128k, bank, new rules | 93.8 | 3.9 | 11.8 |
+| Ensemble, bank, new rules | 93.8 | 3.9 | 12.6 |
+
+On the dev set every engine reached the negation limit. The dev set and the bank were written by
+the same model, which made this optimistic (below).
+
+**Blind set** (`test/negation`; before: `20261214-1559*` to `-1603*`, `-1856*`; after:
+`20261214-1758*` to `-1804*`, `-2056*`). Rules on:
+
+| Engine | Critical recall | Negated → critical (before → after) | Resolved → critical (before → after) | Negated that beep (after) | Fresh recall / false criticals (after) |
+|---|---:|---|---|---:|---|
+| TF-IDF | 95.3 | 45.7 → 24.1 | 30.6 → 13.9 | 6.0 | 90.2 / 2.5 |
+| BERTurk uncased | 92.2 | 34.5 → **6.0** | 24.1 → 13.0 | 0.0 | 90.2 / 2.2 |
+| BERTurk 128k | 96.9 → 92.2 | 40.5 → 9.5 | 24.1 → 12.0 | 0.9 | 87.2 / 1.6 |
+| Ensemble | 93.8 | 39.7 → 21.6 | 25.9 → 13.9 | 1.7 | 91.2 / 1.3 |
+| Hybrid TF-IDF | 96.9 | 47.4 → 28.4 | 32.4 → 17.6 | 6.0 | 96.1 / 3.8 |
+| **Hybrid BERTurk uncased** | 96.9 | 40.5 → **10.3** | 25.9 → 16.7 | 1.7 | 95.1 / 3.5 |
+| Hybrid BERTurk 128k | 96.9 | 45.7 → 13.8 | 26.9 → 16.7 | 2.6 | 94.1 / 2.8 |
+| Hybrid ensemble | 96.9 | 44.0 → 25.0 | 28.7 → 16.7 | 2.6 | 96.1 / 2.5 |
+
+Models alone (no rules, no protocol; `20261214-1813*` to `-1828*`, `-1916*`, `-2100*`):
+
+| Model alone | Critical recall (no bank → bank) | Negated → critical | Resolved → critical |
+|---|---|---|---|
+| TF-IDF | 89.1 → 90.6 | 37.9 → 24.1 | 18.5 → 4.6 |
+| BERTurk uncased | 89.1 → 89.1 | 20.7 → **4.3** | 8.3 → **2.8** |
+| BERTurk 128k | 93.8 → 90.6 | 28.4 → 7.8 | 10.2 → 1.8 |
+| Ensemble | 85.9 → 85.9 | 32.8 → 20.7 | 13.9 → 5.6 |
+
+Inversions after the fix were 0-1.7%, within the 2% limit, except the hybrid TF-IDF on negated
+texts (2.6%); before the fix they reached 4.3% (TF-IDF alone).
+
+**What this shows.**
+- *Negation was missing from the training data, not beyond the models.* Before the bank,
+  BERTurk already ranked fewer negated texts critical than TF-IDF (20.7% vs 37.9% alone), and
+  with the bank, fine-tuned BERTurk alone meets both negation limits on the blind set (4.3%
+  negated, 2.8% resolved). TF-IDF learned Gemini's phrasings of negation but not Claude's
+  (3.9% on the dev set, 24.1% blind); BERTurk generalized across writers. This answers the
+  question of why BERTurk did not beat the ensemble in 2.6: the general test sets had almost no
+  negation.
+- *The rules are no longer the problem.* For TF-IDF, negated → critical is 24.1% with or
+  without rules; of the hybrid TF-IDF's 33 negated false criticals, 31 come from the model or
+  protocol and 2 involve a rule. Before the fix, rules alone flagged about 27% of negated texts.
+- *Recall and negation still pull apart.* The best negation numbers come from BERTurk alone,
+  whose critical recall is 89%. Rules and protocol lift recall to 96.9% but bring negated
+  criticals back to 10.3% (hybrid BERTurk uncased). No configuration meets both limits yet; the
+  protocol's facts are the next place to look, and that needs a new blind set to claim.
+- *Same-writer dev sets flatter.* Every engine looked solved on the Gemini dev set (3-5%) and
+  was not on the Claude blind set. A classifier can tell which language model wrote a text
+  (Sun et al. 2025, see `docs/literature.md`), and TF-IDF in particular leans on such style.
+- *Resolved is partly by design.* Falls, vomited blood and self-harm statements stay critical
+  after the patient says they are over, by our rules and protocol, so resolved → critical cannot
+  reach 0. We therefore report negated and resolved separately.
+- *Cost on the regular sets.* With the bank, critical recall held on `test/fresh` (hybrid
+  TF-IDF 96.1% before and after, false criticals 4.7% → 3.8%); on `test/claude` TF-IDF lost
+  4.5 points (86.8% → 82.3%) and the hybrid 1.4 (94.8% → 93.4%).
 
 ---
 
@@ -425,8 +528,11 @@ measured in real use.
 5. **Small subsets.** Each fresh-set tone has 34 criticals, so one text is about 3 points.
 6. **The protocol was partly written after seeing test errors**; that is why the fresh set
    exists (2.4). Its `test/claude` numbers should not be quoted as unbiased.
-7. **Negation is untested** (2.7): the test sets hold almost no negated requests, and the
-   demo engine confuses them.
+7. **Negation is reduced, not solved** (2.8): on the blind negation set the best engine with
+   full recall (hybrid BERTurk uncased) still ranks 10.3% of negated requests critical. The
+   negation set has now been scored once per configuration; further fixes need a new blind set.
+8. **The negation dev set and training bank share a writer (Gemini)**, which made dev results
+   optimistic (2.8).
 
 ---
 
@@ -445,7 +551,12 @@ measured in real use.
 - **TR-MTEB** (Baysan and Güngör, Findings of EMNLP 2025): the Turkish embedding benchmark we
   used to pick embedding models.
 - **Tzeng 2010**: the ranking of ward call-light request types used to weight topics.
-- No public **Turkish** patient-request urgency dataset was found, which is why we built our own
+- Full literature review, 2026-12-14: `docs/literature.md` (about 80 works; patient-message,
+  ED and Turkish triage, nurse calls, negation and test methods).
+- No public dataset of **real** Turkish patient requests with urgency labels was found. A Kaggle
+  set by Dousery's author has Turkish emergency complaints with urgency 1-5 and model-written
+  responses ("realistic", not stated whether real), without request categories or non-clinical
+  needs. That is why we built our own
   (professor approved: own synthetic data is fine, but beating a published dataset's results
   would otherwise be required).
 
@@ -454,7 +565,10 @@ measured in real use.
 ## 8. Next
 
 - Nurse-student labels for about 100 texts (gold standard; also checks the grid).
-- A minimal-pair negation test set, then TF-IDF vs BERTurk vs the ensemble on it (2.7).
+- Negation (2.8): make the protocol's facts as negation-aware as BERTurk, then score on a
+  **new** blind negation set (the current one has been used).
+- Decide the demo engine: hybrid BERTurk uncased is the best negation/recall balance, but needs
+  torch and BERTurk on the laptop.
 - A new blind test set before any more tuning (2.6).
 - Decide whether the demo should run the ensemble hybrid (better, but needs torch and about
   2.5 GB of models on the laptop).
