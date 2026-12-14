@@ -12,7 +12,8 @@ from pathlib import Path
 import yaml
 
 from triage.normalize import fold
-from triage.rules import compile_pattern
+import triage.rules
+from triage.rules import compile_pattern, is_negated, is_self_negative
 
 PROTOCOL_PATH = Path(__file__).resolve().parent.parent / "data" / "config" / "protocol.yaml"
 
@@ -53,11 +54,14 @@ class Decision:
 
 
 class Protocol:
-    def __init__(self, path: Path = PROTOCOL_PATH):
+    def __init__(self, path: Path = PROTOCOL_PATH, negation_aware: bool | None = None):
+        self.negation_aware = triage.rules.NEGATION_AWARE if negation_aware is None else negation_aware
         with path.open(encoding="utf-8") as f:
             config = yaml.safe_load(f)
-        self.facts: dict[str, list[re.Pattern]] = {
-            name: [compile_pattern(p) for p in patterns] for name, patterns in config["facts"].items()}
+        # Each fact pattern keeps whether it is negative itself, for the negation check.
+        self.facts: dict[str, list[tuple[re.Pattern, bool]]] = {
+            name: [(compile_pattern(p), is_self_negative(p)) for p in patterns]
+            for name, patterns in config["facts"].items()}
         self.lines = [Line(i + 1, raw["cell"], tuple(raw.get("all", ())), tuple(raw.get("any", ())),
                            tuple(raw.get("none", ())))
                       for i, raw in enumerate(config["protocol"])]
@@ -69,7 +73,9 @@ class Protocol:
 
     def extract(self, text: str) -> set[str]:
         folded = fold(text)
-        return {name for name, patterns in self.facts.items() if any(p.search(folded) for p in patterns)}
+        return {name for name, patterns in self.facts.items()
+                if any(not (self.negation_aware and is_negated(folded, m, neg))
+                       for p, neg in patterns for m in p.finditer(folded))}
 
     def decide(self, text: str) -> Decision:
         facts = self.extract(text)
