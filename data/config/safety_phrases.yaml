@@ -10,6 +10,12 @@
 # unless_in_match: words (roots) that stop the rule when they fall inside the matched words.
 # Tune these on the training bank only; the test bank stays untouched until evaluation.
 
+# Negation (2026-12-14): a match is skipped when it is negated ("bayılmadı", "ağrı yok"); see
+# triage/rules.py. Cells listed here are also skipped when the message says the problem has passed,
+# using the protocol's `passed` fact, as the protocol already does for these cells. Falls, bleeding
+# and self-harm stay critical even when the patient says it is over.
+stop_when_passed: [breathing/critical, pain/critical, neuro/critical]
+
 rules:
   breathing/critical:
     - pattern: "nefes alamı"
