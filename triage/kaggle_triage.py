@@ -73,7 +73,7 @@ def stage_code() -> Path:
     shutil.copytree(REPO / "data" / "wardgen", folder / "data" / "wardgen", ignore=ignore)
     shutil.copytree(REPO / "data" / "config", folder / "data" / "config")
     for bank in ("train/gemini", "train/gemini_tone", "test/claude", "test/tone", "test/fresh",
-                 "test/negation"):
+                 "test/negation", "train/gemini_negation", "dev/gemini_negation"):
         if (REPO / "data" / "textbank" / bank).exists():
             shutil.copytree(REPO / "data" / "textbank" / bank, folder / "data" / "textbank" / bank)
     return folder

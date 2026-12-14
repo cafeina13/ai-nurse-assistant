@@ -184,8 +184,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--final", action="store_true",
                         help="also evaluate on the test banks; only once settings are fixed")
-    parser.add_argument("--negation", action="store_true",
-                        help="also evaluate on test/negation (contrast groups); no other test bank")
+    parser.add_argument("--negation", nargs="?", const="test/negation", metavar="BANK",
+                        help="also evaluate on contrast groups: test/negation (blind, the default) "
+                             "or dev/gemini_negation (where negation fixes are checked)")
+    parser.add_argument("--with-negation-bank", action="store_true",
+                        help="also train on train/gemini_negation (negated and resolved symptoms)")
     parser.add_argument("--no-rules", action="store_true",
                         help="turn the safety rules off, to see what the model does on its own")
     parser.add_argument("--C", type=float, default=10.0)
@@ -199,6 +202,8 @@ def main() -> None:
     if args.with_tone_bank:
         # Training only: the dev split stays the plain bank, so dev numbers stay comparable.
         train += load_examples("train/gemini_tone")
+    if args.with_negation_bank:
+        train += load_examples("train/gemini_negation")
     model = make_model(args.model, C=args.C).fit([ex.text for ex in train], [ex.cell for ex in train])
     triage = Triage(model, [] if args.no_rules else load_rules())
 
@@ -215,22 +220,25 @@ def main() -> None:
             for tone_name in ("calm", "neutral", "urgent"):
                 reports[f"test/fresh: {tone_name}"] = evaluate(triage, [e for e in fresh if e.tone == tone_name])
     if args.negation:
-        for variant, metrics in evaluate_negation(triage, load_examples("test/negation")).items():
-            reports[f"test/negation: {variant}"] = metrics
+        for variant, metrics in evaluate_negation(triage, load_examples(args.negation)).items():
+            reports[f"{args.negation}: {variant}"] = metrics
     for title, metrics in reports.items():
         print_report(title, metrics, args.show)
 
     EXPERIMENTS_DIR.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     record = {
-        "time": stamp, "model": model.name, "settings": {**model.settings, "tone_bank": args.with_tone_bank, "rules": not args.no_rules},
+        "time": stamp, "model": model.name, "settings": {**model.settings, "tone_bank": args.with_tone_bank,
+                                                     "negation_bank": args.with_negation_bank,
+                                                     "rules": not args.no_rules},
         "pipeline": triage.version,
         "data": {b: fingerprint(b) for b in ("train/gemini", "train/gemini_tone", "test/claude", "test/tone", "test/fresh",
-                                                "test/negation")},
+                                                "test/negation", "train/gemini_negation", "dev/gemini_negation")},
         "split": {"dev_fraction": 0.2, "seed": 0, "train": len(train), "dev": len(dev)},
         "reports": reports,
     }
-    suffix = (("_tone" if args.with_tone_bank else "") + ("_neg" if args.negation else "")
+    suffix = (("_tone" if args.with_tone_bank else "") + ("+negbank" if args.with_negation_bank else "")
+              + {None: "", "test/negation": "_neg"}.get(args.negation, "_negdev")
               + ("_norules" if args.no_rules else ""))
     out = EXPERIMENTS_DIR / f"{stamp}_{model.name}{suffix}.json"
     out.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
