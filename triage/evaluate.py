@@ -186,6 +186,8 @@ def main() -> None:
                         help="also evaluate on the test banks; only once settings are fixed")
     parser.add_argument("--negation", action="store_true",
                         help="also evaluate on test/negation (contrast groups); no other test bank")
+    parser.add_argument("--no-rules", action="store_true",
+                        help="turn the safety rules off, to see what the model does on its own")
     parser.add_argument("--C", type=float, default=10.0)
     parser.add_argument("--model", default="tfidf", help='"tfidf" or "emb:<hugging face id>"')
     parser.add_argument("--show", type=int, default=10, help="missed criticals to print")
@@ -198,7 +200,7 @@ def main() -> None:
         # Training only: the dev split stays the plain bank, so dev numbers stay comparable.
         train += load_examples("train/gemini_tone")
     model = make_model(args.model, C=args.C).fit([ex.text for ex in train], [ex.cell for ex in train])
-    triage = Triage(model, load_rules())
+    triage = Triage(model, [] if args.no_rules else load_rules())
 
     reports = {"dev (20% of train/gemini)": evaluate(triage, dev)}
     if args.final:
@@ -221,14 +223,15 @@ def main() -> None:
     EXPERIMENTS_DIR.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     record = {
-        "time": stamp, "model": model.name, "settings": {**model.settings, "tone_bank": args.with_tone_bank},
+        "time": stamp, "model": model.name, "settings": {**model.settings, "tone_bank": args.with_tone_bank, "rules": not args.no_rules},
         "pipeline": triage.version,
         "data": {b: fingerprint(b) for b in ("train/gemini", "train/gemini_tone", "test/claude", "test/tone", "test/fresh",
                                                 "test/negation")},
         "split": {"dev_fraction": 0.2, "seed": 0, "train": len(train), "dev": len(dev)},
         "reports": reports,
     }
-    suffix = ("_tone" if args.with_tone_bank else "") + ("_neg" if args.negation else "")
+    suffix = (("_tone" if args.with_tone_bank else "") + ("_neg" if args.negation else "")
+              + ("_norules" if args.no_rules else ""))
     out = EXPERIMENTS_DIR / f"{stamp}_{model.name}{suffix}.json"
     out.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\nSaved {out}")
