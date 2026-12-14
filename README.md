@@ -17,8 +17,20 @@ questions. Synthetic data only; not validated by nurses.
 Spoken by synthetic voices and transcribed with Whisper: 95.1% critical recall in clean audio,
 94.6% with ward noise, 80.4% in hard audio.
 
+The best engine so far puts the same protocol over an ensemble of TF-IDF and two embedding models
+(turkish-embedding-model, bge-m3): same critical recall, false criticals down to 2.5%. The demo
+still runs the TF-IDF hybrid, which needs no GPU or large models.
+
+**Known weakness: negation.** On a second blind test set of contrast pairs ("nefesim daralıyor" /
+"nefesim daralmıyor"), every engine ranks a third to almost half of the negated symptoms
+critical. BERTurk does best (34.5%) but is far from the 5% target. A fix is in progress: Gemini-written
+negation examples for training and a separate negation dev set, with the blind set scored once
+at the end.
+
 - [docs/results.md](docs/results.md): every number, with the experiment record or command behind it
 - [docs/report.md](docs/report.md): the full write-up (methods, discussion, limitations)
+- [docs/paper/](docs/paper/): the course paper in the journal template; edit `paper.md`, then
+  `uv run python docs/paper/build.py --template <template.docx>` rebuilds `paper.docx`
 
 ## Setup
 
@@ -49,6 +61,10 @@ Text banks (`data/textbank/`) hold Turkish wordings per grid cell, topic and spe
 - `test/tone/`: the same idea as a test (54 texts).
 - `test/fresh/`: 420 texts written by a separate model instance that saw only the slot
   specification, never our rules, protocol or errors. The final test set.
+- `test/negation/`: 116 contrast groups (affirmed, negated, resolved) over 29 symptom topics,
+  written blind by two Claude models (`opus.jsonl`, `sonnet.jsonl`). Scored once, never tuned on.
+- `train/gemini_negation/`, `dev/gemini_negation/`: Gemini-written contrast groups for training
+  and for checking negation fixes (`uv run python -m wardgen.gemini_contrast`).
 
 Every number in `data/config/ward.yaml` is a labeled assumption. The request grid (categories, urgency
 levels and example topics per cell) lives in `data/config/grid.yaml`.
@@ -71,6 +87,8 @@ confident ones beep. Completing a critical asks whether it really was critical.
 
 ```sh
 uv run python -m triage.evaluate --final --with-tone-bank --model hybrid-critical:tfidf
+uv run python -m triage.evaluate --with-tone-bank --negation --model hybrid-critical:tfidf   # blind negation set
+uv run python -m triage.evaluate --with-tone-bank --negation --no-rules --model tfidf         # the model on its own
 uv run python -m compare.report data/generated/compare_fresh --with-tone-bank --model hybrid-critical:tfidf
 ```
 
