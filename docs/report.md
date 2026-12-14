@@ -14,7 +14,9 @@ synthetic data (approved by the course instructor) and kept a final test set wri
 our design. On that set (420 texts), the engine catches 96.1% of critical requests with 3.8%
 false criticals. Two existing engines we could run on the same texts did worse: Llama 3.1 8B
 (zero-shot) caught 61.8% of criticals, and Dousery, a published Turkish medical triage model,
-called about 80% of all requests urgent. When the requests were spoken by synthetic voices
+called about 80% of all requests urgent. Replacing the TF-IDF classifier with an ensemble of
+TF-IDF and two Turkish-capable embedding models kept that recall and cut false criticals to
+2.5%; a fine-tuned BERTurk got more cells right but caught no more criticals. When the requests were spoken by synthetic voices
 and transcribed with Whisper, critical recall stayed at 95.1% in clean audio and 94.6% with
 ward noise, and fell to 80.4% in hard audio. All labels, data and the grid are ours, and no
 nurse has validated them yet, so these are results on home ground.
@@ -56,9 +58,10 @@ The contributions are:
   (Section 3.2).
 - A hybrid engine: classifier + safety rules + an ordered, nurse-readable protocol, where
   every decision names its reason (Section 3.3).
-- A head-to-head comparison with two existing engines on the same texts (Section 4.3).
+- A head-to-head comparison with two existing engines on the same texts (Section 4.3), and
+  a comparison of stronger classifiers inside the engine: BERTurk and ensembles (Section 4.4).
 - A voice evaluation using synthetic speech, ward noise and Whisper, which measures what speech
-  recognition costs the triage (Section 4.4).
+  recognition costs the triage (Section 4.5).
 - A working demo: a replayed ward shift with a nurse board and a patient tablet page
   (Section 5).
 
@@ -172,8 +175,10 @@ Every decision carries its reasons, shown on the board in Turkish: "kural: nefes
 
 **Model selection.** We also tried frozen sentence embeddings (multilingual-e5-base and large,
 bge-m3, and turkish-embedding-model chosen from TR-MTEB) with logistic regression, the protocol
-alone, and four ways of combining classifier and protocol. All choices were made on the
-development set only.
+alone, and four ways of combining classifier and protocol. Later we fine-tuned BERTurk (cased,
+uncased and the 128k-vocabulary model; 4 epochs, learning rate 3e-5, settings fixed before any
+run) and built soft-voting ensembles that average the cell probabilities of TF-IDF and the
+embedding models. All choices were made on the development set only.
 
 ### 3.4 Competitors
 
@@ -234,7 +239,7 @@ on the development set. "Raise" ties on recall but changes more cells, so "criti
 
 Frozen embeddings did not beat TF-IDF. The best, turkish-embedding-model, tied it on critical
 recall (94.8% development, 86.8% Claude test). The models missed *different* texts, though:
-of about 40 missed criticals, only 6 were shared, which suggests an ensemble as future work.
+of about 40 missed criticals, only 6 were shared, which led to the ensembles in Section 4.4.
 
 ### 4.2 The tone shortcut
 
@@ -276,7 +281,35 @@ earlier 614-text run, it suggested a diagnosis in 298 answers and said to call 1
 ward, where the nurse is a few metres away, that advice is wrong. And for a patient-facing
 device, a diagnosis breaks the first design principle.
 
-### 4.4 Voice
+### 4.4 Stronger classifiers: BERTurk and ensembles
+
+Same splits as Section 4.1 (development set held out), rules on top in every row, fresh set:
+
+| Classifier | Critical recall | False criticals | Under-triage | Cell accuracy |
+|---|---:|---:|---:|---:|
+| TF-IDF | 89.2% | 3.5% | 6.2% | 86.4% |
+| BERTurk uncased | 88.2% | 1.9% | 4.5% | 91.0% |
+| BERTurk 128k cased | 89.2% | 3.8% | 4.0% | 89.5% |
+| Ensemble: TF-IDF + turkish-embedding-model + bge-m3 | 90.2% | 1.3% | 3.8% | 92.9% |
+| *Hybrid "critical" over:* | | | | |
+| TF-IDF (the demo engine) | 96.1% | 4.7% | 4.5% | 87.1% |
+| BERTurk 128k cased | 95.1% | 5.0% | 2.6% | 90.0% |
+| **Ensemble: TF-IDF + turkish-embedding-model + bge-m3** | **96.1%** | **2.5%** | **2.4%** | **93.3%** |
+
+The hybrid over the three-model ensemble is the best engine. It keeps the demo engine's critical
+recall, nearly halves false criticals and under-triage, and gets six more points of cells right.
+It was also best on the development set (96.7% vs 96.0%), so the choice does not rest on the
+fresh numbers, although that margin is only about two texts.
+
+BERTurk is the more careful model, not the more sensitive one: alone it gets more cells right
+than TF-IDF with fewer false criticals, but it catches no more criticals. Why it does not do
+better is discussed in Section 6.
+
+The ensemble has a cost: torch and two embedding models (about 2.5 GB) instead of TF-IDF's few
+megabytes, so the demo still runs the TF-IDF hybrid. And the fresh set has now scored thirteen
+variants, so it is no longer fully blind; any further tuning needs a new test set.
+
+### 4.5 Voice
 
 The fresh set read aloud (2,520 clips), critical recall from text to speech:
 
@@ -308,9 +341,11 @@ Three observations about speech recognition:
   confidence, so it was ranked *soon* and not flagged. A typed request cannot fail this way.
   This is the strongest argument for attaching the recording to every voice card.
 
-### 4.5 Negative results
+### 4.6 Negative results
 
-- Frozen embeddings, including a Turkish-specific model, did not beat TF-IDF.
+- Frozen embeddings, including a Turkish-specific model, did not beat TF-IDF alone. They
+  helped only in an ensemble with it.
+- Fine-tuned BERTurk did not raise critical recall, alone or inside the hybrid.
 - Letting the protocol decide whenever it could reduced critical recall to 82.0%. The protocol
   is a good net but a poor judge.
 - Allowing a weak classifier critical to be lowered by the protocol ("both" mode) cost 3.3
@@ -372,6 +407,19 @@ questions, and Dousery shows a second risk: a medical LLM's habit of advising an
 hard to switch off. Our engine runs on an ordinary laptop CPU, with no GPU or network, and cannot say anything it
 was not written to say.
 
+**Why BERTurk did not win, and negation.** A model pretrained on Turkish should understand
+negation better than character n-grams: "nefesim daralıyor" (I am getting short of breath)
+against "nefesim daralmıyor" (I am not). Our test sets cannot show that. The fresh set holds
+about 6 negated or "it is better now" texts in 420, none of them critical, and the training
+data has about 80, so neither training nor testing rewards understanding negation. What is
+measured is mostly whether a red-flag symptom is named, which n-grams do well. A probe after the
+main runs shows the gap is real: the TF-IDF engine labels "nefesim daralmıyor" critical and
+"nefesim daralıyor" soon, and calls negated red flags ("bayılmadı", "morarmadı", "göğsümde baskı
+yok") critical. The negation suffix itself looks like the critical "nefes alamıyorum". Each of
+these is a false alarm, not a miss, which the design accepts, but the inversion is the kind of
+error a nurse would stop trusting. A minimal-pair negation test is the fair way to compare
+BERTurk with TF-IDF, and we have not run it yet.
+
 **Voice.** Speech recognition works in clean and noisy-ward audio and fails in hard audio. The
 floor removes the worst outcome (a critical ranked routine) at the cost of many routine requests
 raised to soon. The negation error shows that voice needs a human safeguard: the recording.
@@ -392,7 +440,11 @@ raised to soon. The negation error shows that voice needs a human safeguard: the
    hear than these voices.
 5. **Small subsets.** Each tone group in the fresh set has 34 critical texts, so one text moves
    a percentage by about three points.
-6. **No real deployment.** We did not measure what matters most: whether sorting requests
+6. **Negation untested.** The test sets hold almost no negated requests, and the probe in
+   Section 6 shows the main engine confuses them.
+7. **A worn test set.** Thirteen variants have been scored on the fresh set. Choices were made
+   on the development set, but the more often a test set is looked at, the less blind it is.
+8. **No real deployment.** We did not measure what matters most: whether sorting requests
    changes response times or outcomes on a real ward.
 
 ---
@@ -403,10 +455,11 @@ A small, explainable engine can sort Turkish ward requests well enough to put 96
 emergencies at the top of a nurse's board, on data written blind to its design, and it does so
 more safely than the two existing engines we could test. The results hold on home ground only.
 
-Next steps, in order of value: nurse validation of the grid and about 100 labels; a voice check
-that flags transcripts containing the positive form of a critical phrase ("nefes alıyor") for
-the nurse to listen to; a fine-tuned Turkish BERT model and an ensemble of TF-IDF and embeddings,
-which miss different texts; and, eventually, real requests from a real ward.
+Next steps, in order of value: nurse validation of the grid and about 100 labels; a
+minimal-pair negation test, which is where BERTurk should beat TF-IDF; a new blind test set
+before any further tuning; a voice check that flags transcripts containing the positive form of
+a critical phrase ("nefes alıyor") for the nurse to listen to; and, eventually, real requests
+from a real ward.
 
 ---
 
