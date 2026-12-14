@@ -2,6 +2,7 @@
 
     python -m triage.evaluate                # report on the held-back 20% of the training bank
     python -m triage.evaluate --final        # also the Claude test bank and the tone sets
+    python -m triage.evaluate --negation     # dev + the negation contrast set only
 
 Critical recall comes first, as the plan requires. Every run is saved to experiments/ with
 its data fingerprint, settings and scores so results can be reproduced.
@@ -33,6 +34,8 @@ class Example:
     cell: str
     slot: tuple
     tone: str | None = None
+    group: str | None = None    # contrast group (test/negation): affirmed, negated, resolved
+    variant: str | None = None
 
     @property
     def urgency(self) -> str:
@@ -47,6 +50,7 @@ def load_examples(bank: str) -> list[Example]:
             examples.append(Example(
                 text=r["text"], cell=f"{r['category']}/{r['urgency']}",
                 slot=(r["category"], r["urgency"], r["topic"], r["speaker"]), tone=r.get("tone"),
+                group=r.get("group"), variant=r.get("variant"),
             ))
     return examples
 
@@ -114,6 +118,33 @@ def evaluate(triage: Triage, examples: list[Example]) -> dict:
     }
 
 
+CONTRASTS = ("negated", "resolved")
+
+
+def evaluate_negation(triage: Triage, examples: list[Example]) -> dict[str, dict]:
+    """Contrast groups: an affirmed request and its negated and resolved twins.
+
+    Besides the usual metrics per variant, counts inversions: groups where a twin that says
+    the problem is absent or over is ranked MORE urgent than the request that states it.
+    """
+    reports = {v: evaluate(triage, [e for e in examples if e.variant == v])
+               for v in ("affirmed", *CONTRASTS)}
+    results = triage.run_many([e.text for e in examples])
+    rank = {(e.group, e.variant): URGENCY_RANK[r.urgency] for e, r in zip(examples, results)}
+    pred = {(e.group, e.variant): r.cell for e, r in zip(examples, results)}
+    text = {(e.group, e.variant): e.text for e in examples}
+    groups = sorted({e.group for e in examples})
+    for v in CONTRASTS:
+        pairs = [g for g in groups if (g, "affirmed") in rank and (g, v) in rank]
+        inverted = [g for g in pairs if rank[(g, v)] > rank[(g, "affirmed")]]
+        reports[v]["inversion_rate"] = round(len(inverted) / len(pairs), 4) if pairs else None
+        reports[v]["inversions"] = [
+            {"group": g, "affirmed": text[(g, "affirmed")], "affirmed_pred": pred[(g, "affirmed")],
+             "twin": text[(g, v)], "twin_pred": pred[(g, v)]} for g in inverted
+        ]
+    return reports
+
+
 def _pct(value: float | None) -> str:
     return "n/a" if value is None else f"{value:.1%}"
 
@@ -132,6 +163,10 @@ def print_report(title: str, m: dict, show: int) -> None:
     print("Urgency (true->predicted): " + ", ".join(f"{k} {v}" for k, v in m["urgency_confusion"].items()))
     weakest = sorted(m["per_cell_recall"].items(), key=lambda kv: kv[1])[:6]
     print("Weakest cells: " + ", ".join(f"{c} {r:.0%}" for c, r in weakest))
+    if "inversion_rate" in m:
+        print(f"Inversions (twin ranked above its affirmed request): {_pct(m['inversion_rate'])}")
+        for inv in m["inversions"][:show]:
+            print(f"  {inv['affirmed_pred']}: {inv['affirmed']}  <  {inv['twin_pred']}: {inv['twin']}")
     if m["missed_critical"]:
         print(f"Missed criticals ({len(m['missed_critical'])}):")
         for miss in m["missed_critical"][:show]:
@@ -149,6 +184,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--final", action="store_true",
                         help="also evaluate on the test banks; only once settings are fixed")
+    parser.add_argument("--negation", action="store_true",
+                        help="also evaluate on test/negation (contrast groups); no other test bank")
     parser.add_argument("--C", type=float, default=10.0)
     parser.add_argument("--model", default="tfidf", help='"tfidf" or "emb:<hugging face id>"')
     parser.add_argument("--show", type=int, default=10, help="missed criticals to print")
@@ -175,6 +212,9 @@ def main() -> None:
             reports["test/fresh"] = evaluate(triage, fresh)
             for tone_name in ("calm", "neutral", "urgent"):
                 reports[f"test/fresh: {tone_name}"] = evaluate(triage, [e for e in fresh if e.tone == tone_name])
+    if args.negation:
+        for variant, metrics in evaluate_negation(triage, load_examples("test/negation")).items():
+            reports[f"test/negation: {variant}"] = metrics
     for title, metrics in reports.items():
         print_report(title, metrics, args.show)
 
@@ -183,11 +223,13 @@ def main() -> None:
     record = {
         "time": stamp, "model": model.name, "settings": {**model.settings, "tone_bank": args.with_tone_bank},
         "pipeline": triage.version,
-        "data": {b: fingerprint(b) for b in ("train/gemini", "train/gemini_tone", "test/claude", "test/tone", "test/fresh")},
+        "data": {b: fingerprint(b) for b in ("train/gemini", "train/gemini_tone", "test/claude", "test/tone", "test/fresh",
+                                                "test/negation")},
         "split": {"dev_fraction": 0.2, "seed": 0, "train": len(train), "dev": len(dev)},
         "reports": reports,
     }
-    out = EXPERIMENTS_DIR / f"{stamp}_{model.name}{'_tone' if args.with_tone_bank else ''}.json"
+    suffix = ("_tone" if args.with_tone_bank else "") + ("_neg" if args.negation else "")
+    out = EXPERIMENTS_DIR / f"{stamp}_{model.name}{suffix}.json"
     out.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\nSaved {out}")
 
