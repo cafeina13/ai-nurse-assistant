@@ -373,6 +373,64 @@ texts (2.6%); before the fix they reached 4.3% (TF-IDF alone).
   TF-IDF 96.1% before and after, false criticals 4.7% → 3.8%); on `test/claude` TF-IDF lost
   4.5 points (86.8% → 82.3%) and the hybrid 1.4 (94.8% → 93.4%).
 
+
+### 2.9 Negation veto, learned status and Turkish morphology (2026-12-15, in progress)
+
+**Why.** After 2.8, fine-tuned BERTurk alone read negation best (4.3% negated → critical) but
+caught only 89% of criticals; the protocol and rules restore recall and bring negated criticals
+back. The aim: keep the layers' recall and let BERTurk's reading of negation count.
+
+**New blind sets** (written before any of the tuning below, scored once at the end):
+- `test/negation_v2` (348 texts, 116 contrast groups): same spec and anchors as `test/negation`,
+  new slots (speaker, tone and spelling combined differently), written by a fresh Claude
+  Sonnet agent and Claude Haiku, which had not written test data before. All negated and
+  resolved texts are labeled routine (for falls and bleeding the writers added a small other
+  need).
+- `test/fresh_v2` (420 texts, 140 slots × calm/neutral/urgent): the recipe of `test/fresh`,
+  same two writers, and a spec without the topic example sentences, so the test wording cannot
+  echo the examples the training generator was given.
+
+`test/negation` (the first blind set) is now a development set: its errors guide the changes.
+Caveat: all test sets are written by language models from one spec, so a new blind set may
+resemble the old one more than real ward messages would; gains on the dev set may carry over
+to the new blind set too easily.
+
+**Tools.**
+- *Replay* (`evaluate --dump-probs`, model `replay:<folder>`): BERTurk is trained on Kaggle once
+  and its cell probabilities for every dev and test text are saved; the pipeline around it
+  (protocol, rules, veto) then runs on a laptop. Replayed runs match direct runs exactly.
+- *Negation veto* (`evaluate --veto BELOW`, `triage/pipeline.py`): a critical from any layer
+  drops to soon (never lower; the card is flagged for the nurse and never interrupts) when the
+  classifier inside the hybrid puts all critical cells together below BELOW.
+- *Learned status* (`--status tfidf`): a TF-IDF classifier trained on the affirmed / negated /
+  resolved labels of `train/gemini_negation` must also read the problem as absent or over. No
+  word list: earlier word-list cues were dropped as too narrow. Falls and bleeding are lowered
+  only when the status reads "did not happen", never "is over"; self-harm is never lowered.
+- *Morphology* (`triage/morph.py`, model `morph:<spec>`): Zemberek (zemberek-python) normalizes
+  informal typing ("daralmiyo" → "daralmıyor") and analyzes every word; the analysis goes into
+  the model input next to the text, so the model learns from words and grammar together.
+  Zemberek tells negation (daral-ma: `neg`) from inability (al-ama: `unable`), which word lists
+  could not. Cached for all 10,222 bank texts (0.2% of words unanalyzed).
+
+**Development results** (dev sets only: the training dev split, `test/claude`, `test/tone`,
+`test/fresh`, `test/negation`; BERTurk uncased with tone and negation banks, hybrid + rules):
+
+| Veto | fresh crit. recall | calm criticals | negated → crit. | resolved → crit. |
+|---|---|---|---|---|
+| none | 95.1% | 96.4% | 10.3% | 16.7% |
+| below 0.3, no status | 91.2% | 82.1% | 7.8% | 6.5% |
+| below 0.3, learned status | 95.1% | 96.4% | 6.0% | 6.5% |
+
+- Without the status model the veto costs recall, most on calm criticals; with it, no dev set
+  lost a critical.
+- BERTurk 128k as the base was worse (negated 11.2%).
+- What remains are texts BERTurk itself is confident are critical ("cevap veriyo, uyanık"), which
+  no veto can fix.
+- Morphology with TF-IDF gave no negation gain (alone: 24.1% → 25.9% negated → critical): a bag
+  of character pieces cannot tie a `neg` tag to its verb. BERTurk with morphology: running.
+
+**Blind results:** pending (`test/negation_v2`, `test/fresh_v2`, once, with fixed settings).
+
 ---
 
 ## 3. Voice results
