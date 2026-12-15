@@ -306,7 +306,9 @@ def main() -> None:
               + ("_blind2" if args.blind_v2 else "")
               + (f"_veto{args.veto}" if args.veto is not None else "")
               + (f"_status{args.status_above}" if args.veto is not None and args.status else ""))
-    out = EXPERIMENTS_DIR / f"{stamp}_{model.name}{suffix}.json"
+    name = model.name if len(model.name) <= 100 else (  # Windows paths: git refuses very long names
+        model.name[:80] + "-" + hashlib.sha256(model.name.encode()).hexdigest()[:8])
+    out = EXPERIMENTS_DIR / f"{stamp}_{name}{suffix}.json"  # the full name is inside the record
     out.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\nSaved {out}")
 
