@@ -467,8 +467,8 @@ matched the development runs):
   within the limits; critical recall on the new general set is not.
 - **The old fresh number was optimistic.** The same engines scored 95.1% on `test/fresh` and
   90.2% on `test/fresh_v2` (102 criticals each set: 97 vs 92 caught). `test/fresh` had guided 13+
-  variants, and its writer saw the topic examples the training generator also saw; the new set
-  had neither. Calm criticals: 88.2% (dev: 96.4%).
+  variants; the new set guided none, and its spec left out the topic examples (whether the
+  first writer saw them is not recorded). Calm criticals: 88.2% (dev: 96.4%).
 - **Missed criticals (10 of 102):** four are "vague but alarmed" (unclear/critical → soon, e.g.
   "Babam çok kötü görünüyor"), the slot both writers flagged as a judgment call; two worsening
   breathlessness ("nefes darlığı hızla kötüleşiyor", "oksijen veriliyor ama nefesim daha da
