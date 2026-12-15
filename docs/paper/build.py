@@ -20,7 +20,7 @@ from xml.sax.saxutils import escape
 
 HERE = Path(__file__).resolve().parent
 TABLE_WIDTH = 5040  # one column, in twentieths of a point (3.5 in)
-NOTE = re.compile(r"(\[(?!\d)[A-Z][^\]]{2,}\])")
+NOTE = re.compile(r"(\[(?!\d)(?!Online\])[A-Z][^\]]{2,}\])")  # "[Online]" in references is not a note
 INLINE = re.compile(r"(\*\*.+?\*\*|\*.+?\*)")
 
 
@@ -46,6 +46,7 @@ def run(text: str, *, bold=False, italic=False, small_caps=False, size=None, hig
 def runs(text: str, size=None, **base) -> str:
     """Inline markup to runs: **bold**, *italic*, highlighted [Notes]."""
     out = []
+    text = text.replace("\\*", "\x00")  # an escaped asterisk is a literal "*", e.g. "*SEM"
     for part in INLINE.split(text):
         if not part:
             continue
@@ -56,7 +57,8 @@ def runs(text: str, size=None, **base) -> str:
             part, style["italic"] = part[1:-1], True
         for piece in NOTE.split(part):
             if piece:
-                out.append(run(piece, size=size, highlight=bool(NOTE.fullmatch(piece)), **style))
+                out.append(run(piece.replace("\x00", "*"), size=size,
+                               highlight=bool(NOTE.fullmatch(piece)), **style))
     return "".join(out)
 
 
@@ -74,23 +76,30 @@ def drop_cap(text: str) -> str:
     return cap + body
 
 
-def cell(text: str, width: int, align: str, header: bool) -> str:
+def cell(text: str, width: int, align: str, header: bool, keep: bool = False) -> str:
     borders = ('<w:top w:val="double" w:sz="6" w:space="0" w:color="auto"/><w:left w:val="nil"/>'
                '<w:bottom w:val="single" w:sz="6" w:space="0" w:color="auto"/><w:right w:val="nil"/>'
                if header else '<w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/>')
     return (f'<w:tc><w:tcPr><w:tcW w:w="{width}" w:type="dxa"/><w:tcBorders>{borders}</w:tcBorders>'
-            f'<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="{align}"/></w:pPr>'
+            f'<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr>{"<w:keepNext/>" if keep else ""}<w:jc w:val="{align}"/></w:pPr>'
             f'{runs(text, size=16)}</w:p></w:tc>')
 
 
 def table(caption: str, number: int, rows: list[list[str]], aligns: list[str]) -> str:
-    longest = [max(len(re.sub(r"\*", "", r[i])) for r in rows) + 2 for i in range(len(rows[0]))]
-    widths = [max(560, round(TABLE_WIDTH * n / sum(longest))) for n in longest]
+    plain = [[re.sub(r"\*", "", c) for c in r] for r in rows]
+    longest = [max(len(r[i]) for r in plain) + 2 for i in range(len(rows[0]))]
+    # Every column is at least as wide as its longest word (8 pt: about 95 twips a character),
+    # so "5,600" or "Setting" never breaks; the rest is shared by content length.
+    floor = [max(len(w) for r in plain for w in r[i].split() or [""]) * 95 + 200 for i in range(len(rows[0]))]
+    spare = TABLE_WIDTH - sum(floor)
+    widths = ([f + round(spare * n / sum(longest)) for f, n in zip(floor, longest)] if spare > 0
+              else [round(TABLE_WIDTH * f / sum(floor)) for f in floor])
     widths[0] += TABLE_WIDTH - sum(widths)
     grid = "".join(f'<w:gridCol w:w="{w}"/>' for w in widths)
     body = "".join(
-        "<w:tr>" + "".join(cell(t, w, a, i == 0) for t, w, a in zip(r, widths, aligns)) + "</w:tr>"
-        for i, r in enumerate(rows))
+        '<w:tr><w:trPr><w:cantSplit/></w:trPr>'  # a table stays together with its header
+        + "".join(cell(t, w, a, i == 0, keep=i < len(rows) - 1) for t, w, a in zip(r, widths, aligns))
+        + "</w:tr>" for i, r in enumerate(rows))
     tbl = (f'<w:tbl><w:tblPr><w:tblW w:w="{TABLE_WIDTH}" w:type="dxa"/><w:jc w:val="center"/>'
            '<w:tblBorders><w:top w:val="single" w:sz="12" w:space="0" w:color="808080"/>'
            '<w:bottom w:val="single" w:sz="12" w:space="0" w:color="808080"/></w:tblBorders>'
@@ -143,7 +152,8 @@ def build_body(lines: list[str]) -> str:
             out.append(table(caption, tables, rows, ["left"] + ["center" if a == "right" else a for a in aligns[1:]]))
             continue
         elif in_refs and re.match(r"\d+\. ", line):
-            out.append(para("References", runs(line.split(". ", 1)[1])))
+            ref = line.split(". ", 1)[1]  # a long URL stretches a justified line: align those left
+            out.append(para("References", runs(ref), '<w:jc w:val="left"/>' if "http" in ref else ""))
         elif first_section and not drop_done:
             out.append(drop_cap(line))
             drop_done = True
