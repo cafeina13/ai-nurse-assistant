@@ -160,7 +160,7 @@ def main() -> None:
 
     results.mkdir(parents=True, exist_ok=True)
     result = kaggle("kernels", "output", kernel_ref, "-p", str(results), "-o",
-                    "--file-pattern", r"\.(json|jsonl|log)$", check=False)
+                    "--file-pattern", r"\.(json|jsonl|log)$", "--page-size", "200", check=False)  # default page: 20 files
     print(result.stdout.strip()[-1500:] or result.stderr.strip())
     copied = 0
     for path in results.rglob("*.json"):
