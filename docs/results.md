@@ -484,6 +484,10 @@ matched the development runs):
 
 ## 3. Voice results
 
+> **Not a claim (2026-12-15).** Every number below comes from synthetic voices. Real ward audio
+> (elderly, weak or accented patients, real noise) will be much harder, so the paper and README
+> state no voice performance; voice is listed as future work.
+
 Speech to text ran on Kaggle T4s (faster-whisper); the laptop only re-scores the saved
 transcripts, so changing the triage engine needs no new speech run. Runs 1 and 2 read
 `test/claude` + `test/tone` aloud (614 texts); run 3 reads `test/fresh` (420 texts). Records:

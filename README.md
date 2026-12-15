@@ -6,7 +6,7 @@ the bedside ("nefes alamıyorum", "su alabilir miyim"); the engine sorts it into
 It sorts and flags; it never diagnoses, never advises patients and never asks them follow-up
 questions. Synthetic data only; not validated by nurses.
 
-**Results** (fresh test set, 420 texts written blind to the design):
+**Results** (first fresh test set, 420 texts written blind to the design):
 
 | Engine | Critical recall | False criticals |
 |---|---:|---:|
@@ -14,19 +14,22 @@ questions. Synthetic data only; not validated by nurses.
 | Llama 3.1 8B, zero-shot | 61.8% | 3.1% |
 | Dousery (Turkish medical triage model) | calls ~80% of all requests urgent | |
 
-Spoken by synthetic voices and transcribed with Whisper: 95.1% critical recall in clean audio,
-94.6% with ward noise, 80.4% in hard audio.
-
-The best engine so far puts the same protocol over an ensemble of TF-IDF and two embedding models
-(turkish-embedding-model, bge-m3): same critical recall, false criticals down to 2.5%. The demo
+On that set, the same protocol over an ensemble of TF-IDF and two embedding models
+(turkish-embedding-model, bge-m3) kept the critical recall with false criticals down to 2.5%. The demo
 still runs the TF-IDF hybrid, which needs no GPU or large models.
 
-**Negation: reduced, not solved.** On a second blind test set of contrast groups ("nefesim
-daralıyor" / "nefesim daralmıyor" / "daralmıştı, geçti"), every engine first ranked 35-47% of
-negated symptoms critical. Gemini-written negation examples for training and negation-aware rules
-(a negative suffix or "yok/geçti" right after a red-flag phrase stops it) cut this to 6.0% for
-fine-tuned BERTurk and 10.3% for the hybrid BERTurk engine, which keeps 96.9% critical recall.
-BERTurk alone meets the 5% limit but catches only 89% of criticals. Details: docs/results.md 2.8.
+**Negation and the second blind sets: a working baseline, room for improvement.** On a blind set
+of contrast groups ("nefesim daralıyor" / "nefesim daralmıyor" / "daralmıştı, geçti"), every
+engine first ranked 35-47% of negated symptoms critical. Negation examples for training,
+negation-aware rules and a veto (fine-tuned BERTurk, confirmed by a learned affirmed / negated /
+resolved model, may lower a critical to soon) brought this to 6.9% on a second blind negation set.
+On a second blind general set written after all tuning, the final engine (BERTurk inside the
+protocol hybrid, with the veto) catches **90.2%** of criticals with 3.1% false criticals: below
+the 95% target, and about five points under the first fresh set, which had guided development.
+Details: docs/results.md 2.8 and 2.9.
+
+**Voice** was tried with synthetic voices and Whisper only. Real ward audio (elderly, weak or
+accented speech) will be much harder, so we make no claim about voice; it is future work.
 
 - [docs/results.md](docs/results.md): every number, with the experiment record or command behind it
 - [docs/report.md](docs/report.md): the full write-up (methods, discussion, limitations)
@@ -62,9 +65,14 @@ Text banks (`data/textbank/`) hold Turkish wordings per grid cell, topic and spe
   standing in for urgency.
 - `test/tone/`: the same idea as a test (54 texts).
 - `test/fresh/`: 420 texts written by a separate model instance that saw only the slot
-  specification, never our rules, protocol or errors. The final test set.
+  specification, never our rules, protocol or errors. The first blind test set; it guided 13+
+  variants, so it is no longer blind.
 - `test/negation/`: 116 contrast groups (affirmed, negated, resolved) over 29 symptom topics,
-  written blind by two Claude models (`opus.jsonl`, `sonnet.jsonl`). Scored once, never tuned on.
+  written blind by two Claude models (`opus.jsonl`, `sonnet.jsonl`). Scored once per
+  configuration on 2026-12-14; a development set since then.
+- `test/fresh_v2/`, `test/negation_v2/`: the second blind sets (420 and 348 texts), written by
+  Claude Sonnet and Claude Haiku from the spec and slots stored beside them, after all tuning.
+  Scored once, with settings fixed in advance.
 - `train/gemini_negation/`, `dev/gemini_negation/`: Gemini-written contrast groups for training
   and for checking negation fixes (`uv run python -m wardgen.gemini_contrast`).
 
@@ -93,12 +101,15 @@ uv run python -m triage.evaluate --with-tone-bank --with-negation-bank --negatio
 uv run python -m triage.evaluate --with-tone-bank --with-negation-bank --negation --model hybrid-critical:tfidf   # blind negation set (once)
 uv run python -m triage.evaluate --with-tone-bank --negation --no-rules --model tfidf   # the model on its own
 uv run python -m triage.evaluate --with-tone-bank --negation --plain-rules --model tfidf   # rules without the negation check
+# final engine A, replayed from BERTurk probabilities saved on Kaggle (evaluate --dump-probs):
+uv run python -m triage.evaluate --with-tone-bank --with-negation-bank --veto 0.3 --status tfidf --final --blind-v2 --negation test/negation_v2 --model "hybrid-critical:replay:data/generated/probs/bert-bert-base-turkish-uncased-e4-lr3e-05"
 uv run python -m compare.report data/generated/compare_fresh --with-tone-bank --model hybrid-critical:tfidf
 ```
 
 The `compare.report` command needs the competitors' answers, which a Kaggle run downloads to
 `data/generated/` (not in the repo). GPU work (embeddings, BERTurk, competitors, voice) runs
-on Kaggle: `triage.kaggle_triage`,
+on Kaggle: `triage.kaggle_triage` (with `--dump-probs`, the pipeline then runs locally on the
+saved probabilities through `replay:`),
 `compare.kaggle_compare`, `voice.kaggle_job`.
 
 ## Tests
