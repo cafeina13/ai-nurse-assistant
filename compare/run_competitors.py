@@ -26,9 +26,7 @@ ENGINES = {
 
 def load_texts(banks: Path) -> list[dict]:
     rows = []
-    for bank in ("claude", "tone", "fresh"):
-        if not (banks / bank).exists():
-            continue
+    for bank in sorted(p.name for p in banks.iterdir() if p.is_dir()):  # whichever sets were sent
         for path in sorted((banks / bank).glob("*.jsonl")):
             for line in path.read_text(encoding="utf-8").splitlines():
                 row = json.loads(line)

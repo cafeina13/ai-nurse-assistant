@@ -111,6 +111,10 @@ def main() -> None:
         "test/fresh": [k for k, r in enumerate(rows) if r["bank"] == "test/fresh"],
         **{f"test/fresh: {t}": [k for k, r in enumerate(rows) if r["bank"] == "test/fresh" and r.get("tone") == t]
            for t in ("calm", "neutral", "urgent")},
+        # The second blind general set (2026-12-15), written after all tuning.
+        "test/fresh_v2": [k for k, r in enumerate(rows) if r["bank"] == "test/fresh_v2"],
+        **{f"test/fresh_v2: {t}": [k for k, r in enumerate(rows) if r["bank"] == "test/fresh_v2" and r.get("tone") == t]
+           for t in ("calm", "neutral", "urgent")},
     }
     for title, idx in subsets.items():
         if not idx:
