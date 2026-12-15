@@ -73,6 +73,8 @@ def stage_code() -> Path:
         shutil.copytree(REPO / package, folder / package, ignore=ignore)
     shutil.copytree(REPO / "data" / "wardgen", folder / "data" / "wardgen", ignore=ignore)
     shutil.copytree(REPO / "data" / "config", folder / "data" / "config")
+    if (REPO / "data" / "morph").exists():  # Zemberek analyses for morph: models (triage/morph.py)
+        shutil.copytree(REPO / "data" / "morph", folder / "data" / "morph")
     for bank in ("train/gemini", "train/gemini_tone", "test/claude", "test/tone", "test/fresh",
                  "test/negation", "test/negation_v2", "train/gemini_negation", "dev/gemini_negation"):
         if (REPO / "data" / "textbank" / bank).exists():
