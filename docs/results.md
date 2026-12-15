@@ -429,7 +429,30 @@ to the new blind set too easily.
 - Morphology with TF-IDF gave no negation gain (alone: 24.1% → 25.9% negated → critical): a bag
   of character pieces cannot tie a `neg` tag to its verb. BERTurk with morphology: running.
 
-**Blind results:** pending (`test/negation_v2`, `test/fresh_v2`, once, with fixed settings).
+- Morphology inside BERTurk did not lower negated criticals either (uncased alone 4.3% → 6.0%;
+  with veto 6.0% → 6.9%), but made BERTurk 128k catch more criticals (training dev split 95.2%,
+  `test/claude` 94.8%). What remains are texts that state the opposite of the alarm ("cevap
+  veriyor, uyanık") rather than negate it: there is no `neg` to see.
+- Averaging two BERTurk models (uncased + 128k with morphology) gave the best recall and the
+  fewest false criticals, with negated criticals at 7.8%.
+
+**Stopping point.** The remaining errors are rare wordings, and some are ambiguous on the ward
+("uyandı" can itself be urgent for a patient in a coma); tuning further on them would trade
+the common case for edge cases. Settings were frozen on 2026-12-15, before any blind scoring.
+
+**Frozen settings** (both reported; neither chosen after seeing blind scores). Both use the
+tone and negation banks, negation-aware rules and protocol, and a status model `tfidf`
+(threshold 0.5):
+
+| | Classifier inside `hybrid-critical` | Veto below |
+|---|---|---|
+| A | BERTurk uncased | 0.3 |
+| B | average of BERTurk uncased and BERTurk 128k with morphology | 0.5 |
+
+One Kaggle job trains both models once and saves their probabilities; A and B are then scored
+once by replay on `test/fresh_v2` and `test/negation_v2`.
+
+**Blind results:** pending.
 
 ---
 
