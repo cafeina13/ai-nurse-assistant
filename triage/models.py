@@ -197,8 +197,41 @@ class EnsembleModel:
         return out
 
 
+class ReplayModel:
+    """Plays back cell probabilities saved by `evaluate --dump-probs` (one JSONL per bank).
+
+    A fine-tuned model is trained on Kaggle once; the pipeline around it (protocol, rules,
+    veto) can then be tried on a laptop without a GPU. Only texts that were dumped can be
+    replayed; any other text is an error, never a guess.
+    """
+
+    def __init__(self, folder: str):
+        from pathlib import Path
+        import json
+
+        self.folder = Path(folder)
+        self.probs: dict[str, dict[str, float]] = {}
+        for path in sorted(self.folder.glob("*.jsonl")):
+            for line in path.read_text(encoding="utf-8").splitlines():
+                row = json.loads(line)
+                self.probs[row["text"]] = row["proba"]
+        if not self.probs:
+            raise FileNotFoundError(f"no dumped probabilities in {self.folder}")
+        self.name = f"replay({self.folder.name})"
+        self.settings = {"replay": self.folder.name}
+
+    def fit(self, texts: list[str], cells: list[str]) -> "ReplayModel":
+        return self  # trained where the probabilities were dumped
+
+    def predict_proba(self, texts: list[str]) -> list[dict[str, float]]:
+        missing = [t for t in texts if t not in self.probs]
+        if missing:
+            raise KeyError(f"{len(missing)} text(s) not in {self.folder}, e.g. {missing[0]!r}")
+        return [self.probs[t] for t in texts]
+
+
 def make_model(spec: str, C: float = 10.0):
-    """"tfidf", "emb:<hugging face id>", "bert:<hugging face id>", "protocol",
+    """"tfidf", "emb:<hugging face id>", "bert:<hugging face id>", "protocol", "replay:<folder>",
     "hybrid-<mode>:<classifier spec>" or "ens:<spec>+<spec>+..."."""
     if spec.startswith("ens:"):  # ens:tfidf+emb:BAAI/bge-m3
         return EnsembleModel([make_model(s, C=C) for s in spec[4:].split("+")])
@@ -208,6 +241,8 @@ def make_model(spec: str, C: float = 10.0):
         return EmbeddingModel(spec[4:], C=C)
     if spec.startswith("bert:"):
         return BertModel(spec[5:])
+    if spec.startswith("replay:"):  # replay:data/generated/probs/<model name>
+        return ReplayModel(spec[len("replay:"):])
     if spec == "protocol":
         from triage.protocol import ProtocolModel
         return ProtocolModel()

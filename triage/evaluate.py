@@ -174,6 +174,27 @@ def print_report(title: str, m: dict, show: int) -> None:
             print(f"  {miss['true']} -> {miss['pred']}: {miss['text']}")
 
 
+# Every bank a replayed model may be asked about. test/negation_v2 is the second blind negation
+# set: its probabilities are saved with the rest but only scored once the settings are fixed.
+DUMP_BANKS = ("test/claude", "test/tone", "test/fresh", "test/negation", "test/negation_v2",
+              "dev/gemini_negation")
+
+
+def dump_probs(model, banks: dict[str, list[Example]]) -> None:
+    # On Kaggle next to the experiments folder (downloaded with it); locally under data/generated.
+    root = (EXPERIMENTS_DIR.parent if "TRIAGE_EXPERIMENTS" in os.environ
+            else Path(__file__).resolve().parent.parent / "data" / "generated")
+    folder = root / "probs" / model.name
+    folder.mkdir(parents=True, exist_ok=True)
+    for bank, examples in banks.items():
+        texts = list(dict.fromkeys(e.text for e in examples))
+        rows = [{"text": t, "proba": {c: round(p, 6) for c, p in proba.items()}}
+                for t, proba in zip(texts, model.predict_proba(texts))]
+        path = folder / (bank.replace("/", "_") + ".jsonl")
+        path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+        print(f"dumped {len(rows)} texts to {path}")
+
+
 def fingerprint(bank: str) -> str:
     h = hashlib.sha256()
     for path in sorted((TEXTBANK_DIR / bank).glob("*.jsonl")):
@@ -186,14 +207,18 @@ def main() -> None:
     parser.add_argument("--final", action="store_true",
                         help="also evaluate on the test banks; only once settings are fixed")
     parser.add_argument("--negation", nargs="?", const="test/negation", metavar="BANK",
-                        help="also evaluate on contrast groups: test/negation (blind, the default) "
-                             "or dev/gemini_negation (where negation fixes are checked)")
+                        help="also evaluate on contrast groups: test/negation (the default; blind until "
+                             "2026-12-14, now where negation fixes are checked), test/negation_v2 (the "
+                             "second blind set, scored once) or dev/gemini_negation")
     parser.add_argument("--with-negation-bank", action="store_true",
                         help="also train on train/gemini_negation (negated and resolved symptoms)")
     parser.add_argument("--no-rules", action="store_true",
                         help="turn the safety rules off, to see what the model does on its own")
     parser.add_argument("--plain-rules", action="store_true",
                         help="rules and protocol without the negation check (results before 2026-12-14)")
+    parser.add_argument("--dump-probs", action="store_true",
+                        help="save the model's cell probabilities for every dev and test text to "
+                             "probs/<model>/<bank>.jsonl next to the experiments folder, for replay:")
     parser.add_argument("--C", type=float, default=10.0)
     parser.add_argument("--model", default="tfidf", help='"tfidf" or "emb:<hugging face id>"')
     parser.add_argument("--show", type=int, default=10, help="missed criticals to print")
@@ -229,6 +254,9 @@ def main() -> None:
             reports[f"{args.negation}: {variant}"] = metrics
     for title, metrics in reports.items():
         print_report(title, metrics, args.show)
+    if args.dump_probs:
+        dump_probs(model, {"dev": dev, **{b: load_examples(b) for b in DUMP_BANKS
+                                           if (TEXTBANK_DIR / b).exists()}})
 
     EXPERIMENTS_DIR.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -240,12 +268,12 @@ def main() -> None:
                                                                "negation-aware")},
         "pipeline": triage.version,
         "data": {b: fingerprint(b) for b in ("train/gemini", "train/gemini_tone", "test/claude", "test/tone", "test/fresh",
-                                                "test/negation", "train/gemini_negation", "dev/gemini_negation")},
+                                                "test/negation", "test/negation_v2", "train/gemini_negation", "dev/gemini_negation")},
         "split": {"dev_fraction": 0.2, "seed": 0, "train": len(train), "dev": len(dev)},
         "reports": reports,
     }
     suffix = (("_tone" if args.with_tone_bank else "") + ("+negbank" if args.with_negation_bank else "")
-              + {None: "", "test/negation": "_neg"}.get(args.negation, "_negdev")
+              + {None: "", "test/negation": "_neg", "test/negation_v2": "_neg2"}.get(args.negation, "_negdev")
               + ("_norules" if args.no_rules else "_plainrules" if args.plain_rules else ""))
     out = EXPERIMENTS_DIR / f"{stamp}_{model.name}{suffix}.json"
     out.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")

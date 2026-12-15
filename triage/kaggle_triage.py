@@ -74,7 +74,7 @@ def stage_code() -> Path:
     shutil.copytree(REPO / "data" / "wardgen", folder / "data" / "wardgen", ignore=ignore)
     shutil.copytree(REPO / "data" / "config", folder / "data" / "config")
     for bank in ("train/gemini", "train/gemini_tone", "test/claude", "test/tone", "test/fresh",
-                 "test/negation", "train/gemini_negation", "dev/gemini_negation"):
+                 "test/negation", "test/negation_v2", "train/gemini_negation", "dev/gemini_negation"):
         if (REPO / "data" / "textbank" / bank).exists():
             shutil.copytree(REPO / "data" / "textbank" / bank, folder / "data" / "textbank" / bank)
     return folder
@@ -157,7 +157,7 @@ def main() -> None:
 
     results.mkdir(parents=True, exist_ok=True)
     result = kaggle("kernels", "output", kernel_ref, "-p", str(results), "-o",
-                    "--file-pattern", r"\.(json|log)$", check=False)
+                    "--file-pattern", r"\.(json|jsonl|log)$", check=False)
     print(result.stdout.strip()[-1500:] or result.stderr.strip())
     copied = 0
     for path in results.rglob("*.json"):
@@ -166,6 +166,10 @@ def main() -> None:
             if not target.exists():
                 shutil.copy2(path, target)
                 copied += 1
+    for folder in results.rglob("probs"):  # evaluate --dump-probs: cell probabilities for replay:
+        for model_dir in folder.iterdir():
+            shutil.copytree(model_dir, REPO / "data" / "generated" / "probs" / model_dir.name, dirs_exist_ok=True)
+            print(f"probabilities for replay: data/generated/probs/{model_dir.name}")
     print(f"Results in {results}; {copied} experiment record(s) copied to experiments/")
 
 
