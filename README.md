@@ -35,7 +35,9 @@ accented speech) will be much harder, so we make no claim about voice; it is fut
 - [docs/report.md](docs/report.md): the full write-up (methods, discussion, limitations)
 - [docs/literature.md](docs/literature.md): literature review (English and Turkish triage, nurse calls, negation)
 - [docs/paper/](docs/paper/): the course paper in the journal template; edit `paper.md`, then
-  `uv run python docs/paper/build.py --template <template.docx>` rebuilds `paper.docx`
+  `uv run python docs/paper/build.py --template <template.docx>` rebuilds `paper.docx` and
+  `uv run --with reportlab python docs/paper/build_pdf.py` rebuilds `paper.pdf` in the same layout
+  (Windows Times New Roman fonts; tables that do not fit move to the top of the next column)
 
 ## Setup
 
