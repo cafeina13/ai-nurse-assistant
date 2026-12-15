@@ -24,6 +24,9 @@ BUTTON_CELLS = {
 # Topics whose routine wording becomes soon for a patient who cannot walk alone (rule 6).
 # The pipeline sees no topic, so it applies the rule to the whole Physical help/Routine cell.
 CONTEXT_CELL = "physical_help/routine"
+# Criticals the negation veto never lowers: a fall or bleeding that is over still needs a nurse
+# to look, and any talk of self-harm stays critical (labeling guide).
+VETO_EXEMPT = frozenset({"fall_injury/critical", "emotional/critical"})
 
 
 class CellModel(Protocol):
@@ -37,6 +40,11 @@ class CellModel(Protocol):
 class Settings:
     uncertain_below: float = 0.5  # model confidence under this flags the card for the nurse
     interrupt_above: float = 0.9  # model confidence for a critical to interrupt on its own
+    # Negation veto (off when None): a critical from any layer drops to soon when the veto model
+    # puts all critical cells together below veto_below and, if a status model is given, that
+    # model says the problem is absent or over with at least status_above.
+    veto_below: float | None = None
+    status_above: float = 0.5
 
 
 @dataclass
@@ -55,11 +63,17 @@ class TriageResult:
 
 class Triage:
     def __init__(self, model: CellModel, rules: list[Rule] | None = None,
-                 settings: Settings = Settings()):
+                 settings: Settings = Settings(), veto: CellModel | None = None, status=None):
         self.model = model
         self.rules = load_rules() if rules is None else rules
         self.settings = settings
-        self.version = f"rules:{len(self.rules)}+model:{model.name}"
+        # The veto model reads negation well but misses criticals alone (fine-tuned BERTurk);
+        # in a hybrid it is the classifier inside, so it may overrule the protocol and the rules.
+        self.veto = veto if settings.veto_below is not None else None
+        self.status = status if self.veto else None
+        self.version = f"rules:{len(self.rules)}+model:{model.name}" + (
+            f"+veto:{self.veto.name}<{settings.veto_below}" if self.veto else "") + (
+            f"+status:{status.name}>={settings.status_above}" if self.status else "")
 
     def run(self, text: str, channel: str = "text", mobility: str | None = None) -> TriageResult:
         return self.run_many([text], [channel], [mobility])[0]
@@ -71,19 +85,25 @@ class Triage:
         free_text = [i for i, ch in enumerate(channels) if ch != "button"]
         probas = (dict(zip(free_text, self.model.predict_proba([texts[i] for i in free_text])))
                   if free_text else {})  # only buttons: nothing for the model to read
+        vetoes = (dict(zip(free_text, self.veto.predict_proba([texts[i] for i in free_text])))
+                  if free_text and self.veto else {})
+        absent = (dict(zip(free_text, self.status.absent_proba([texts[i] for i in free_text])))
+                  if free_text and self.status else {})
 
         results = []
         for i, text in enumerate(texts):
             if channels[i] == "button":
                 result = TriageResult(BUTTON_CELLS[text], None, [f"button: {text}"])
             else:
-                result = self._from_text(text, probas[i])
+                result = self._from_text(text, probas[i], vetoes.get(i), absent.get(i))
             self._apply_context(result, mobilities[i])
             result.version = self.version
             results.append(result)
         return results
 
-    def _from_text(self, text: str, proba: dict[str, float]) -> TriageResult:
+    def _from_text(self, text: str, proba: dict[str, float],
+                   veto_proba: dict[str, float] | None = None,
+                   absent: float | None = None) -> TriageResult:
         model_cell, confidence = max(proba.items(), key=lambda kv: kv[1])
         model_critical = model_cell.endswith("/critical")
         result = TriageResult(model_cell, confidence, [f"model: {model_cell} ({confidence:.2f})"])
@@ -100,7 +120,25 @@ class Triage:
         # the rule and the model agree, or the model alone is very sure.
         result.interrupt = model_critical and (
             bool(hits) or confidence >= self.settings.interrupt_above)
+        if veto_proba is not None:
+            self._apply_veto(result, veto_proba, absent)
         return result
+
+    def _apply_veto(self, result: TriageResult, veto_proba: dict[str, float], absent: float | None) -> None:
+        if result.urgency != "critical" or result.cell in VETO_EXEMPT:
+            return
+        p_critical = sum(p for cell, p in veto_proba.items() if cell.endswith("/critical"))
+        if p_critical >= self.settings.veto_below:
+            return
+        if absent is not None and absent < self.settings.status_above:
+            return
+        status = "" if absent is None else f", absent or over {absent:.2f}"
+        veto_cell = max(veto_proba, key=veto_proba.get)
+        # Never below soon: the text named a red flag, so a nurse still looks within minutes.
+        cell = veto_cell if veto_cell.endswith("/soon") else result.cell.replace("/critical", "/soon")
+        result.reasons.append(f"veto: {self.veto.name} P(critical) {p_critical:.2f}{status}: "
+                              f"{result.cell} -> {cell}")
+        result.cell, result.interrupt, result.uncertain = cell, False, True
 
     @staticmethod
     def _apply_context(result: TriageResult, mobility: str | None) -> None:

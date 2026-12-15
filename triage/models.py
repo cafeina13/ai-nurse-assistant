@@ -230,8 +230,56 @@ class ReplayModel:
         return [self.probs[t] for t in texts]
 
 
+class MorphModel:
+    """Any classifier, reading each text together with its morphology (triage/morph.py).
+
+    The input becomes "<text> [SEP] <word analyses>", so the model learns from the words and
+    their grammar at once ("daralmak verb neg prog1"), not through a separate filter.
+    """
+
+    def __init__(self, inner):
+        self.inner = inner
+        if hasattr(inner, "max_length"):  # the analyses roughly triple the length
+            inner.max_length = 192
+            inner.settings["max_length"] = 192
+        self.name = f"morph({inner.name})"
+        self.settings = {"morph": "zemberek", "inner": inner.settings}
+
+    @staticmethod
+    def _with_morph(texts: list[str]) -> list[str]:
+        from triage.morph import tags
+        return [f"{t} [SEP] {tags(t)}" for t in texts]
+
+    def fit(self, texts: list[str], cells: list[str]) -> "MorphModel":
+        self.inner.fit(self._with_morph(texts), cells)
+        return self
+
+    def predict_proba(self, texts: list[str]) -> list[dict[str, float]]:
+        return self.inner.predict_proba(self._with_morph(texts))
+
+
+class StatusModel:
+    """Says whether a text states its problem as present, absent or over (learned, no word list).
+
+    Trained on the variant labels of the contrast bank (affirmed / negated / resolved); the
+    negation veto asks it how likely the problem is absent or over.
+    """
+
+    def __init__(self, inner):
+        self.inner = inner
+        self.name = f"status({inner.name})"
+        self.settings = {"status": inner.settings}
+
+    def fit(self, texts: list[str], variants: list[str]) -> "StatusModel":
+        self.inner.fit(texts, variants)
+        return self
+
+    def absent_proba(self, texts: list[str]) -> list[float]:
+        return [p.get("negated", 0.0) + p.get("resolved", 0.0) for p in self.inner.predict_proba(texts)]
+
+
 def make_model(spec: str, C: float = 10.0):
-    """"tfidf", "emb:<hugging face id>", "bert:<hugging face id>", "protocol", "replay:<folder>",
+    """"tfidf", "emb:<hugging face id>", "bert:<hugging face id>", "protocol", "replay:<folder>", "morph:<spec>",
     "hybrid-<mode>:<classifier spec>" or "ens:<spec>+<spec>+..."."""
     if spec.startswith("ens:"):  # ens:tfidf+emb:BAAI/bge-m3
         return EnsembleModel([make_model(s, C=C) for s in spec[4:].split("+")])
@@ -241,6 +289,8 @@ def make_model(spec: str, C: float = 10.0):
         return EmbeddingModel(spec[4:], C=C)
     if spec.startswith("bert:"):
         return BertModel(spec[5:])
+    if spec.startswith("morph:"):  # morph:bert:dbmdz/bert-base-turkish-uncased
+        return MorphModel(make_model(spec[len("morph:"):], C=C))
     if spec.startswith("replay:"):  # replay:data/generated/probs/<model name>
         return ReplayModel(spec[len("replay:"):])
     if spec == "protocol":

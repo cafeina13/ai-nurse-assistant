@@ -61,3 +61,47 @@ def test_results_carry_a_version():
 def test_settings_change_thresholds():
     strict = Triage(FixedModel("unclear/critical", 0.8), settings=Settings(interrupt_above=0.75))
     assert strict.run("bir şey oldu").interrupt
+
+
+
+class FixedStatus:
+    name = "fixed-status"
+
+    def __init__(self, absent: float):
+        self.absent = absent
+
+    def absent_proba(self, texts):
+        return [self.absent for _ in texts]
+
+
+def veto_run(model_cell="breathing/critical", veto_cell="breathing/routine", veto_confidence=0.97,
+             status=None):
+    """The main model says critical; the veto model (BERTurk in practice) says veto_cell."""
+    triage = Triage(FixedModel(model_cell, 0.9), settings=Settings(veto_below=0.1),
+                    veto=FixedModel(veto_cell, veto_confidence), status=status)
+    return triage.run("nefesim daralmıyor")
+
+
+def test_veto_lowers_a_critical_to_soon_and_flags_it():
+    result = veto_run()
+    assert result.cell == "breathing/soon"  # never below soon
+    assert result.uncertain and not result.interrupt
+    assert any(r.startswith("veto:") for r in result.reasons)
+
+
+def test_veto_needs_a_confident_veto_model():
+    assert veto_run(veto_cell="breathing/critical").cell == "breathing/critical"
+
+
+def test_veto_with_a_status_model_needs_it_to_say_absent_or_over():
+    assert veto_run(status=FixedStatus(0.9)).cell == "breathing/soon"
+    assert veto_run(status=FixedStatus(0.2)).cell == "breathing/critical"
+
+
+def test_veto_never_lowers_falls_or_self_harm():
+    assert veto_run(model_cell="fall_injury/critical", veto_cell="fall_injury/soon").cell == "fall_injury/critical"
+
+
+def test_veto_is_off_by_default():
+    triage = Triage(FixedModel("breathing/critical", 0.9), veto=FixedModel("breathing/routine", 0.97))
+    assert triage.run("nefesim daralmıyor").cell == "breathing/critical"

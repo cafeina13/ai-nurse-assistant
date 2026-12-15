@@ -18,8 +18,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from triage.models import make_model
-from triage.pipeline import URGENCY_RANK, Triage
+from triage.models import StatusModel, make_model
+from triage.pipeline import URGENCY_RANK, Settings, Triage
 import triage.rules as triage_rules
 from triage.rules import find_hits, load_rules
 from wardgen.textbank import TEXTBANK_DIR
@@ -219,6 +219,15 @@ def main() -> None:
     parser.add_argument("--dump-probs", action="store_true",
                         help="save the model's cell probabilities for every dev and test text to "
                              "probs/<model>/<bank>.jsonl next to the experiments folder, for replay:")
+    parser.add_argument("--veto", type=float, metavar="BELOW",
+                        help="negation veto: the classifier (inside a hybrid) lowers a critical to soon "
+                             "when the text says the problem is absent or over and it puts all "
+                             "critical cells below BELOW")
+    parser.add_argument("--status", metavar="SPEC",
+                        help="with --veto: a status model (e.g. tfidf or morph:tfidf) trained on the "
+                             "affirmed/negated/resolved labels of train/gemini_negation must also say the "
+                             "problem is absent or over; without it the veto model's confidence decides alone")
+    parser.add_argument("--status-above", type=float, default=0.5)
     parser.add_argument("--C", type=float, default=10.0)
     parser.add_argument("--model", default="tfidf", help='"tfidf" or "emb:<hugging face id>"')
     parser.add_argument("--show", type=int, default=10, help="missed criticals to print")
@@ -235,7 +244,14 @@ def main() -> None:
     if args.with_negation_bank:
         train += load_examples("train/gemini_negation")
     model = make_model(args.model, C=args.C).fit([ex.text for ex in train], [ex.cell for ex in train])
-    triage = Triage(model, [] if args.no_rules else load_rules())
+    status = None
+    if args.status:
+        contrast = load_examples("train/gemini_negation")
+        status = StatusModel(make_model(args.status, C=args.C)).fit([e.text for e in contrast],
+                                                                    [e.variant for e in contrast])
+    triage = Triage(model, [] if args.no_rules else load_rules(),
+                    Settings(veto_below=args.veto, status_above=args.status_above),
+                    veto=getattr(model, "classifier", model), status=status)
 
     reports = {"dev (20% of train/gemini)": evaluate(triage, dev)}
     if args.final:
@@ -265,7 +281,10 @@ def main() -> None:
                                                      "negation_bank": args.with_negation_bank,
                                                      "rules": ("off" if args.no_rules else
                                                                "plain" if args.plain_rules else
-                                                               "negation-aware")},
+                                                               "negation-aware"),
+                                                     "veto_below": args.veto,
+                                                     "status": args.status and {"model": status.name,
+                                                                                "above": args.status_above}},
         "pipeline": triage.version,
         "data": {b: fingerprint(b) for b in ("train/gemini", "train/gemini_tone", "test/claude", "test/tone", "test/fresh",
                                                 "test/negation", "test/negation_v2", "train/gemini_negation", "dev/gemini_negation")},
@@ -274,7 +293,9 @@ def main() -> None:
     }
     suffix = (("_tone" if args.with_tone_bank else "") + ("+negbank" if args.with_negation_bank else "")
               + {None: "", "test/negation": "_neg", "test/negation_v2": "_neg2"}.get(args.negation, "_negdev")
-              + ("_norules" if args.no_rules else "_plainrules" if args.plain_rules else ""))
+              + ("_norules" if args.no_rules else "_plainrules" if args.plain_rules else "")
+              + (f"_veto{args.veto}" if args.veto is not None else "")
+              + (f"_status{args.status_above}" if args.veto is not None and args.status else ""))
     out = EXPERIMENTS_DIR / f"{stamp}_{model.name}{suffix}.json"
     out.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\nSaved {out}")
