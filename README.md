@@ -28,8 +28,10 @@ On a second blind general set written after all tuning, the final engine (BERTur
 protocol hybrid, with the veto) catches **90.2%** of criticals (95% interval 82-96%, resampling
 slots) with 3.1% false criticals: below the 95% target. It caught 95.1% on the first fresh set,
 which had guided development, but with 34 critical slots per set that drop is within chance.
-The veto costs 2 of 102 criticals there, so we would run it off until real requests show how
-common negated alarms are. Details: docs/results.md 2.8-2.10 (`python -m triage.stats`).
+On the same second set Llama 3.1 8B (zero-shot) catches 59.8% and Dousery still calls 82% of
+requests ACİL.
+The veto costs 2 of 102 criticals there, so it is off by default; the demo's log of the nurse's
+"was it really critical?" answers is what would show, in a pilot, whether to switch it on. Details: docs/results.md 2.8-2.10 (`python -m triage.stats`).
 
 **Voice** was tried with synthetic voices and Whisper only. Real ward audio (elderly, weak or
 accented speech) will be much harder, so we make no claim about voice; it is future work.

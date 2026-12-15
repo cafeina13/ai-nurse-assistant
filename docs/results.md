@@ -503,14 +503,23 @@ bootstrap over slots (a fresh slot's three tones, a negation group's three varia
   Under-triage 4.0%.
 - **Veto trade-off:** -2 of 102 real criticals on fresh_v2, no change in false criticals there;
   on negation_v2 it spares 3/116 negated and 14/116 resolved from critical. Recommendation:
-  ship with the veto off until real data shows negated alarms are common.
+  veto off by default (it already is in code and demo); a pilot's log of the nurse's "really
+  critical?" answers would show whether negated requests cause enough false criticals to turn it on.
 - **Negated -> critical in the 64 groups with a critical affirmed request:** A 12.5% (8/64),
   without veto 17.2%; first engine before negation work 70.3%.
 - **Table V denominators:** in `test/negation` 8 resolved texts are labelled critical by design
   (falls, bleeding, self-harm), so resolved rates are over 108. In `negation_v2` all negated and
   resolved texts are non-critical.
-- **Not done (needs Kaggle or people):** Llama/Dousery and the embedding ensemble on fresh_v2,
-  few-shot or stronger LLM baseline, nurse + second labeler with kappa.
+- **Competitors and the ensemble on fresh_v2** (Kaggle, 2026-12-16; raw answers in
+  data/generated/compare_fresh2, scored by `python -m compare.report data/generated/compare_fresh2
+  --with-tone-bank --model hybrid-critical:tfidf`; ensemble record `20261215-233115_*`):
+  Llama 3.1 8B zero-shot 59.8% recall (calm 41.2%, neutral 55.9%, urgent 82.4%), 5.7% false crit,
+  urgency acc 70.7%. Dousery: 344 ACİL / 57 NORMAL / 8 ÇOK ACİL / 11 no level; ACİL = critical
+  100% / 78.6% false crit; ACİL = soon 5.9% / 0.6%; "112" in 255 of 420 answers. Hybrid ensemble
+  (tone + negbank): 91.2% recall, 3.1% false crit, 0.9% false interrupts; negation_v2 affirmed
+  96.9%, negated 17.2%, resolved 17.2%. (compare.report's own TF-IDF hybrid, trained on the full
+  bank without the negation bank: 92.2% / 3.1%.)
+- **Not done (needs people):** few-shot or stronger LLM baseline, nurse + second labeler with kappa.
 
 ---
 
