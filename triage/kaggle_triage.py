@@ -10,6 +10,7 @@ Fine-tuned weights stay in the notebook's output (models/); only reports are dow
 """
 
 import argparse
+import hashlib
 import json
 import shutil
 import sys
@@ -79,6 +80,37 @@ def stage_code() -> Path:
     return folder
 
 
+CODE_DATASET = "ai-nurse-triage-code"
+CODE_MARKER = STAGE / "code.sha256"  # fingerprint of the last code upload
+NEW_VERSION_WAIT = 90  # seconds; the status reads "ready" for the old version while a new one is processed
+
+
+def fingerprint_folder(folder: Path) -> str:
+    digest = hashlib.sha256()
+    for path in sorted(p for p in folder.rglob("*") if p.is_file() and p.name != "dataset-metadata.json"):
+        digest.update(path.relative_to(folder).as_posix().encode())
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def publish_code(user: str) -> str:
+    """Uploads the code dataset only when it changed, so parallel pushes reuse one version.
+
+    Two notebooks pushed while the shared dataset was being versioned again stayed queued for
+    hours (2026-12-14), so an unchanged upload is skipped and a new one gets time to settle.
+    """
+    folder = stage_code()
+    fingerprint = fingerprint_folder(folder)
+    if CODE_MARKER.exists() and CODE_MARKER.read_text(encoding="utf-8").strip() == fingerprint:
+        print(f"code unchanged since the last upload; reusing {user}/{CODE_DATASET}")
+        return f"{user}/{CODE_DATASET}"
+    source = publish_dataset(folder, CODE_DATASET, CODE_DATASET, user)
+    print(f"waiting {NEW_VERSION_WAIT}s for Kaggle to process the new version", flush=True)
+    time.sleep(NEW_VERSION_WAIT)
+    CODE_MARKER.write_text(fingerprint, encoding="utf-8")
+    return source
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--models", default=DEFAULT_MODELS)
@@ -96,7 +128,7 @@ def main() -> None:
     kernel_ref = f"{user}/{slug}"
     results = REPO / "data" / "generated" / ("triage_models" if slug == SLUG else slug)
     if not args.download_only:
-        source = publish_dataset(stage_code(), "ai-nurse-triage-code", "ai-nurse-triage-code", user)
+        source = publish_code(user)
         kernel = STAGE / ("kernel" if slug == SLUG else f"kernel-{slug}")
         kernel.mkdir(parents=True, exist_ok=True)
         extra = [] if args.no_tone_bank else ["--with-tone-bank"]
