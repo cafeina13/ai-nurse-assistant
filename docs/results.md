@@ -374,7 +374,7 @@ texts (2.6%); before the fix they reached 4.3% (TF-IDF alone).
   4.5 points (86.8% → 82.3%) and the hybrid 1.4 (94.8% → 93.4%).
 
 
-### 2.9 Negation veto, learned status and Turkish morphology (2026-12-15, in progress)
+### 2.9 Negation veto, learned status and Turkish morphology (2026-12-15)
 
 **Why.** After 2.8, fine-tuned BERTurk alone read negation best (4.3% negated → critical) but
 caught only 89% of criticals; the protocol and rules restore recall and bring negated criticals
@@ -427,7 +427,7 @@ to the new blind set too easily.
 - What remains are texts BERTurk itself is confident are critical ("cevap veriyo, uyanık"), which
   no veto can fix.
 - Morphology with TF-IDF gave no negation gain (alone: 24.1% → 25.9% negated → critical): a bag
-  of character pieces cannot tie a `neg` tag to its verb. BERTurk with morphology: running.
+  of character pieces cannot tie a `neg` tag to its verb. BERTurk with morphology: next point.
 
 - Morphology inside BERTurk did not lower negated criticals either (uncased alone 4.3% → 6.0%;
   with veto 6.0% → 6.9%), but made BERTurk 128k catch more criticals (training dev split 95.2%,
@@ -452,7 +452,33 @@ tone and negation banks, negation-aware rules and protocol, and a status model `
 One Kaggle job trains both models once and saves their probabilities; A and B are then scored
 once by replay on `test/fresh_v2` and `test/negation_v2`.
 
-**Blind results:** pending.
+**Blind results** (scored once; records `experiments/20261215-194507_*` (A) and
+`20261215-194518_*` (B); the models were trained once more for this run, and their dev numbers
+matched the development runs):
+
+| | `fresh_v2` crit. recall | false crit. | false interrupts | `negation_v2` affirmed recall | negated → crit. | resolved → crit. | inversions |
+|---|---|---|---|---|---|---|---|
+| A | 90.2% | 3.1% | 1.3% | 95.3% | 6.9% | 6.0% | 0.0% / 0.9% |
+| B | 90.2% | 3.1% | 0.9% | 95.3% | 6.9% | 5.2% | 0.0% / 0.9% |
+| Done-when | ≥95% | ≤5% | 0 | ≥95% | ≤5% | ≤5% | ≤2% |
+
+- **Module 1's Done-when is not met.** Negation came close (6.9% and 5.2-6.0%, from 35-47%
+  before any negation work on the first blind set), and inversions and false criticals are
+  within the limits; critical recall on the new general set is not.
+- **The old fresh number was optimistic.** The same engines scored 95.1% on `test/fresh` and
+  90.2% on `test/fresh_v2` (102 criticals each set: 97 vs 92 caught). `test/fresh` had guided 13+
+  variants, and its writer saw the topic examples the training generator also saw; the new set
+  had neither. Calm criticals: 88.2% (dev: 96.4%).
+- **Missed criticals (10 of 102):** four are "vague but alarmed" (unclear/critical → soon, e.g.
+  "Babam çok kötü görünüyor"), the slot both writers flagged as a judgment call; two worsening
+  breathlessness ("nefes darlığı hızla kötüleşiyor", "oksijen veriliyor ama nefesim daha da
+  daralıyor"); a sudden worst-ever headache; bleeding from stitches; fainting that has partly
+  passed; sudden disorientation.
+- **What the veto cost:** it lowered 2 of the 102 real criticals in `fresh_v2` (one of them
+  "BABAM İYİ DEĞİL": "değil" read as negation) and none of the 64 in `negation_v2`. Without
+  it recall would be 92.2%, still below the target.
+- **A or B:** the same on the blind sets except false interrupts and resolved; A needs one
+  model and no Zemberek at runtime.
 
 ---
 
