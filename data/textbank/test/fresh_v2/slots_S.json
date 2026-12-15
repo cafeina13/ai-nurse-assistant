@@ -1,0 +1,562 @@
+[
+{
+"slot": "S000",
+"category": "breathing",
+"urgency": "critical",
+"topic": "cannot_breathe",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S001",
+"category": "breathing",
+"urgency": "critical",
+"topic": "choking",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S002",
+"category": "breathing",
+"urgency": "critical",
+"topic": "short_of_breath",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S003",
+"category": "breathing",
+"urgency": "critical",
+"topic": "oxygen_not_reaching",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S004",
+"category": "breathing",
+"urgency": "soon",
+"topic": "short_of_breath",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S005",
+"category": "breathing",
+"urgency": "soon",
+"topic": "oxygen_not_reaching",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S006",
+"category": "breathing",
+"urgency": "soon",
+"topic": "wheezing",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S007",
+"category": "breathing",
+"urgency": "routine",
+"topic": "breathing_better",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S008",
+"category": "breathing",
+"urgency": "routine",
+"topic": "asks_oxygen_off",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S009",
+"category": "pain",
+"urgency": "critical",
+"topic": "chest_pain",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S010",
+"category": "pain",
+"urgency": "critical",
+"topic": "sudden_severe_headache",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S011",
+"category": "pain",
+"urgency": "soon",
+"topic": "new_pain",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S012",
+"category": "pain",
+"urgency": "soon",
+"topic": "worsening_pain",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S013",
+"category": "pain",
+"urgency": "soon",
+"topic": "wants_painkiller",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S014",
+"category": "pain",
+"urgency": "routine",
+"topic": "pain_resolved",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S015",
+"category": "pain",
+"urgency": "routine",
+"topic": "mild_ache",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S016",
+"category": "neuro",
+"urgency": "critical",
+"topic": "unresponsive",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S017",
+"category": "neuro",
+"urgency": "critical",
+"topic": "speech_face_change",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S018",
+"category": "neuro",
+"urgency": "critical",
+"topic": "confusion",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S019",
+"category": "neuro",
+"urgency": "critical",
+"topic": "dizzy_faint",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S020",
+"category": "neuro",
+"urgency": "soon",
+"topic": "confusion",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S021",
+"category": "neuro",
+"urgency": "soon",
+"topic": "dizzy_faint",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S022",
+"category": "neuro",
+"urgency": "routine",
+"topic": "neuro_symptom_passed",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S023",
+"category": "other_symptom",
+"urgency": "critical",
+"topic": "chills_with_confusion",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S024",
+"category": "other_symptom",
+"urgency": "soon",
+"topic": "nausea_vomiting",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S025",
+"category": "other_symptom",
+"urgency": "soon",
+"topic": "fever_chills",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S026",
+"category": "other_symptom",
+"urgency": "soon",
+"topic": "diarrhea",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S027",
+"category": "other_symptom",
+"urgency": "routine",
+"topic": "cough",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S028",
+"category": "other_symptom",
+"urgency": "routine",
+"topic": "itching",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S029",
+"category": "other_symptom",
+"urgency": "routine",
+"topic": "runny_nose",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S030",
+"category": "other_symptom",
+"urgency": "routine",
+"topic": "constipation",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S031",
+"category": "other_symptom",
+"urgency": "routine",
+"topic": "symptom_passed",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S032",
+"category": "fall_injury",
+"urgency": "critical",
+"topic": "fell",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S033",
+"category": "fall_injury",
+"urgency": "critical",
+"topic": "heavy_bleeding",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S034",
+"category": "fall_injury",
+"urgency": "critical",
+"topic": "vomiting_blood",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S035",
+"category": "fall_injury",
+"urgency": "soon",
+"topic": "minor_bleeding",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S036",
+"category": "fall_injury",
+"urgency": "soon",
+"topic": "dressing_problem",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S037",
+"category": "physical_help",
+"urgency": "soon",
+"topic": "bedpan_urinal",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S038",
+"category": "physical_help",
+"urgency": "soon",
+"topic": "soiled",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S039",
+"category": "physical_help",
+"urgency": "routine",
+"topic": "toilet_help",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S040",
+"category": "physical_help",
+"urgency": "routine",
+"topic": "get_up_walk",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S041",
+"category": "physical_help",
+"urgency": "routine",
+"topic": "reposition",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S042",
+"category": "physical_help",
+"urgency": "routine",
+"topic": "hygiene",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S043",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "water",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S044",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "food",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S045",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "blanket_temperature",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S046",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "bed_adjust",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S047",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "room_environment",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S048",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "supplies",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S049",
+"category": "medication",
+"urgency": "critical",
+"topic": "side_effect",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S050",
+"category": "medication",
+"urgency": "soon",
+"topic": "missed_dose",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S051",
+"category": "medication",
+"urgency": "soon",
+"topic": "side_effect",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S052",
+"category": "medication",
+"urgency": "routine",
+"topic": "next_dose_time",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S053",
+"category": "medication",
+"urgency": "routine",
+"topic": "med_question",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S054",
+"category": "equipment",
+"urgency": "soon",
+"topic": "pump_alarm",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S055",
+"category": "equipment",
+"urgency": "soon",
+"topic": "iv_finished",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S056",
+"category": "equipment",
+"urgency": "soon",
+"topic": "iv_site_problem",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S057",
+"category": "equipment",
+"urgency": "soon",
+"topic": "other_device_alarm",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S058",
+"category": "equipment",
+"urgency": "routine",
+"topic": "device_question",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S059",
+"category": "information",
+"urgency": "routine",
+"topic": "doctor_rounds",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S060",
+"category": "information",
+"urgency": "routine",
+"topic": "test_results",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S061",
+"category": "information",
+"urgency": "routine",
+"topic": "discharge",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S062",
+"category": "information",
+"urgency": "routine",
+"topic": "visiting",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S063",
+"category": "information",
+"urgency": "routine",
+"topic": "meal_times",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S064",
+"category": "emotional",
+"urgency": "critical",
+"topic": "hopelessness",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S065",
+"category": "emotional",
+"urgency": "soon",
+"topic": "anxiety_fear",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S066",
+"category": "emotional",
+"urgency": "routine",
+"topic": "wants_company",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S067",
+"category": "emotional",
+"urgency": "routine",
+"topic": "cannot_sleep",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S068",
+"category": "unclear",
+"urgency": "critical",
+"topic": "vague_alarmed",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S069",
+"category": "unclear",
+"urgency": "soon",
+"topic": "vague_distress",
+"speaker": "companion",
+"spelling": "casual"
+}
+]

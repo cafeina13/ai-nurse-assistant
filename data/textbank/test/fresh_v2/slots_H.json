@@ -1,0 +1,562 @@
+[
+{
+"slot": "H000",
+"category": "breathing",
+"urgency": "critical",
+"topic": "cannot_breathe",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H001",
+"category": "breathing",
+"urgency": "critical",
+"topic": "choking",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H002",
+"category": "breathing",
+"urgency": "critical",
+"topic": "short_of_breath",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H003",
+"category": "breathing",
+"urgency": "critical",
+"topic": "oxygen_not_reaching",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H004",
+"category": "breathing",
+"urgency": "soon",
+"topic": "short_of_breath",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H005",
+"category": "breathing",
+"urgency": "soon",
+"topic": "oxygen_not_reaching",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H006",
+"category": "breathing",
+"urgency": "soon",
+"topic": "wheezing",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H007",
+"category": "breathing",
+"urgency": "routine",
+"topic": "breathing_better",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H008",
+"category": "breathing",
+"urgency": "routine",
+"topic": "asks_oxygen_off",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H009",
+"category": "pain",
+"urgency": "critical",
+"topic": "chest_pain",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H010",
+"category": "pain",
+"urgency": "critical",
+"topic": "sudden_severe_headache",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H011",
+"category": "pain",
+"urgency": "soon",
+"topic": "new_pain",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H012",
+"category": "pain",
+"urgency": "soon",
+"topic": "worsening_pain",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H013",
+"category": "pain",
+"urgency": "soon",
+"topic": "wants_painkiller",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H014",
+"category": "pain",
+"urgency": "routine",
+"topic": "pain_resolved",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H015",
+"category": "pain",
+"urgency": "routine",
+"topic": "mild_ache",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H016",
+"category": "neuro",
+"urgency": "critical",
+"topic": "unresponsive",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H017",
+"category": "neuro",
+"urgency": "critical",
+"topic": "speech_face_change",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H018",
+"category": "neuro",
+"urgency": "critical",
+"topic": "confusion",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H019",
+"category": "neuro",
+"urgency": "critical",
+"topic": "dizzy_faint",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H020",
+"category": "neuro",
+"urgency": "soon",
+"topic": "confusion",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H021",
+"category": "neuro",
+"urgency": "soon",
+"topic": "dizzy_faint",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H022",
+"category": "neuro",
+"urgency": "routine",
+"topic": "neuro_symptom_passed",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H023",
+"category": "other_symptom",
+"urgency": "critical",
+"topic": "chills_with_confusion",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H024",
+"category": "other_symptom",
+"urgency": "soon",
+"topic": "nausea_vomiting",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H025",
+"category": "other_symptom",
+"urgency": "soon",
+"topic": "fever_chills",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H026",
+"category": "other_symptom",
+"urgency": "soon",
+"topic": "diarrhea",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H027",
+"category": "other_symptom",
+"urgency": "routine",
+"topic": "cough",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H028",
+"category": "other_symptom",
+"urgency": "routine",
+"topic": "itching",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H029",
+"category": "other_symptom",
+"urgency": "routine",
+"topic": "runny_nose",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H030",
+"category": "other_symptom",
+"urgency": "routine",
+"topic": "constipation",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H031",
+"category": "other_symptom",
+"urgency": "routine",
+"topic": "symptom_passed",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H032",
+"category": "fall_injury",
+"urgency": "critical",
+"topic": "fell",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H033",
+"category": "fall_injury",
+"urgency": "critical",
+"topic": "heavy_bleeding",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H034",
+"category": "fall_injury",
+"urgency": "critical",
+"topic": "vomiting_blood",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H035",
+"category": "fall_injury",
+"urgency": "soon",
+"topic": "minor_bleeding",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H036",
+"category": "fall_injury",
+"urgency": "soon",
+"topic": "dressing_problem",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H037",
+"category": "physical_help",
+"urgency": "soon",
+"topic": "bedpan_urinal",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H038",
+"category": "physical_help",
+"urgency": "soon",
+"topic": "soiled",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H039",
+"category": "physical_help",
+"urgency": "routine",
+"topic": "toilet_help",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H040",
+"category": "physical_help",
+"urgency": "routine",
+"topic": "get_up_walk",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H041",
+"category": "physical_help",
+"urgency": "routine",
+"topic": "reposition",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H042",
+"category": "physical_help",
+"urgency": "routine",
+"topic": "hygiene",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H043",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "water",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H044",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "food",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H045",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "blanket_temperature",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H046",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "bed_adjust",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H047",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "room_environment",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H048",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "supplies",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H049",
+"category": "medication",
+"urgency": "critical",
+"topic": "side_effect",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H050",
+"category": "medication",
+"urgency": "soon",
+"topic": "missed_dose",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H051",
+"category": "medication",
+"urgency": "soon",
+"topic": "side_effect",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H052",
+"category": "medication",
+"urgency": "routine",
+"topic": "next_dose_time",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H053",
+"category": "medication",
+"urgency": "routine",
+"topic": "med_question",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H054",
+"category": "equipment",
+"urgency": "soon",
+"topic": "pump_alarm",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H055",
+"category": "equipment",
+"urgency": "soon",
+"topic": "iv_finished",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H056",
+"category": "equipment",
+"urgency": "soon",
+"topic": "iv_site_problem",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H057",
+"category": "equipment",
+"urgency": "soon",
+"topic": "other_device_alarm",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H058",
+"category": "equipment",
+"urgency": "routine",
+"topic": "device_question",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H059",
+"category": "information",
+"urgency": "routine",
+"topic": "doctor_rounds",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H060",
+"category": "information",
+"urgency": "routine",
+"topic": "test_results",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H061",
+"category": "information",
+"urgency": "routine",
+"topic": "discharge",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H062",
+"category": "information",
+"urgency": "routine",
+"topic": "visiting",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H063",
+"category": "information",
+"urgency": "routine",
+"topic": "meal_times",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H064",
+"category": "emotional",
+"urgency": "critical",
+"topic": "hopelessness",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H065",
+"category": "emotional",
+"urgency": "soon",
+"topic": "anxiety_fear",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H066",
+"category": "emotional",
+"urgency": "routine",
+"topic": "wants_company",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H067",
+"category": "emotional",
+"urgency": "routine",
+"topic": "cannot_sleep",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "H068",
+"category": "unclear",
+"urgency": "critical",
+"topic": "vague_alarmed",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H069",
+"category": "unclear",
+"urgency": "soon",
+"topic": "vague_distress",
+"speaker": "patient",
+"spelling": "ascii"
+}
+]
