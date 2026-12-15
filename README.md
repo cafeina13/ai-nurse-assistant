@@ -20,13 +20,16 @@ still runs the TF-IDF hybrid, which needs no GPU or large models.
 
 **Negation and the second blind sets: a working baseline, room for improvement.** On a blind set
 of contrast groups ("nefesim daralıyor" / "nefesim daralmıyor" / "daralmıştı, geçti"), every
-engine first ranked 35-47% of negated symptoms critical. Negation examples for training,
+engine with safety rules first ranked 34-47% of negated symptoms critical. Negation examples for training,
 negation-aware rules and a veto (fine-tuned BERTurk, confirmed by a learned affirmed / negated /
-resolved model, may lower a critical to soon) brought this to 6.9% on a second blind negation set.
+resolved model, may lower a critical to soon) brought this to 6.9% on a second blind negation set,
+where the first engine ranks 46.6% of the same texts critical.
 On a second blind general set written after all tuning, the final engine (BERTurk inside the
-protocol hybrid, with the veto) catches **90.2%** of criticals with 3.1% false criticals: below
-the 95% target, and about five points under the first fresh set, which had guided development.
-Details: docs/results.md 2.8 and 2.9.
+protocol hybrid, with the veto) catches **90.2%** of criticals (95% interval 82-96%, resampling
+slots) with 3.1% false criticals: below the 95% target. It caught 95.1% on the first fresh set,
+which had guided development, but with 34 critical slots per set that drop is within chance.
+The veto costs 2 of 102 criticals there, so we would run it off until real requests show how
+common negated alarms are. Details: docs/results.md 2.8-2.10 (`python -m triage.stats`).
 
 **Voice** was tried with synthetic voices and Whisper only. Real ward audio (elderly, weak or
 accented speech) will be much harder, so we make no claim about voice; it is future work.

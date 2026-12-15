@@ -465,7 +465,7 @@ matched the development runs):
 - **Module 1's Done-when is not met.** Negation came close (6.9% and 5.2-6.0%, from 35-47%
   before any negation work on the first blind set), and inversions and false criticals are
   within the limits; critical recall on the new general set is not.
-- **The old fresh number was optimistic.** The same engines scored 95.1% on `test/fresh` and
+- **The old fresh number was optimistic** (corrected in 2.10: the drop is within chance). The same engines scored 95.1% on `test/fresh` and
   90.2% on `test/fresh_v2` (102 criticals each set: 97 vs 92 caught). `test/fresh` had guided 13+
   variants; the new set guided none, and its spec left out the topic examples (whether the
   first writer saw them is not recorded). Calm criticals: 88.2% (dev: 96.4%).
@@ -479,6 +479,38 @@ matched the development runs):
   it recall would be 92.2%, still below the target.
 - **A or B:** the same on the blind sets except false interrupts and resolved; A needs one
   model and no Zemberek at runtime.
+
+### 2.10 Checks after an outside review of the paper (2026-12-15)
+
+An AI review of the paper asked for intervals, the veto's trade-off, a ringing share and
+same-set comparisons. `python -m triage.stats` replays the frozen engines from the saved
+probabilities (no GPU, nothing tuned) and writes `experiments/stats_20261215.json`. Intervals:
+bootstrap over slots (a fresh slot's three tones, a negation group's three variants), 10,000 draws.
+
+| Engine | fresh_v2 crit. recall (95% CI) | False crit. | False interr. | neg2 negated → crit. | neg2 resolved → crit. |
+|---|---|---|---|---|---|
+| A (final) | 90.2% (82.3-96.1) | 3.1% | 1.3% | 6.9% (2.6-12.1) | 6.0% |
+| B | 90.2% (82.3-97.1) | 3.1% | 0.9% | 6.9% | 5.2% |
+| A, veto off | 92.2% (86.3-97.1) | 3.1% | 1.3% | 9.5% | 18.1% |
+| B, veto off | 92.2% (85.3-98.0) | 3.1% | 0.9% | 11.2% | 17.2% |
+| TF-IDF hybrid (first engine, demo) | 91.2% (84.3-97.1) | 3.8% | 0.9% | 29.3% | 18.1% |
+| TF-IDF hybrid before negation work (rebuilt) | 93.1% (86.3-99.0) | 3.5% | 0.9% | 46.6% | 35.3% |
+
+- **fresh -> fresh_v2 drop is within chance.** A: 95.1% -> 90.2%; slot-bootstrap interval of
+  the difference -3.9 to +13.7 points, 17% of draws at or below zero (34 critical slots per set).
+  Earlier wording ("the old fresh number was optimistic by five points") overstated it.
+- **Criticals that ring (A, fresh_v2):** 67.7% ring, 22.6% top the board silently, 9.8% missed.
+  Under-triage 4.0%.
+- **Veto trade-off:** -2 of 102 real criticals on fresh_v2, no change in false criticals there;
+  on negation_v2 it spares 3/116 negated and 14/116 resolved from critical. Recommendation:
+  ship with the veto off until real data shows negated alarms are common.
+- **Negated -> critical in the 64 groups with a critical affirmed request:** A 12.5% (8/64),
+  without veto 17.2%; first engine before negation work 70.3%.
+- **Table V denominators:** in `test/negation` 8 resolved texts are labelled critical by design
+  (falls, bleeding, self-harm), so resolved rates are over 108. In `negation_v2` all negated and
+  resolved texts are non-critical.
+- **Not done (needs Kaggle or people):** Llama/Dousery and the embedding ensemble on fresh_v2,
+  few-shot or stronger LLM baseline, nurse + second labeler with kappa.
 
 ---
 
