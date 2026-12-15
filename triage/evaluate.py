@@ -177,7 +177,7 @@ def print_report(title: str, m: dict, show: int) -> None:
 # Every bank a replayed model may be asked about. test/negation_v2 is the second blind negation
 # set: its probabilities are saved with the rest but only scored once the settings are fixed.
 DUMP_BANKS = ("test/claude", "test/tone", "test/fresh", "test/negation", "test/negation_v2",
-              "dev/gemini_negation")
+              "test/fresh_v2", "dev/gemini_negation")
 
 
 def dump_probs(model, banks: dict[str, list[Example]]) -> None:
@@ -206,6 +206,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--final", action="store_true",
                         help="also evaluate on the test banks; only once settings are fixed")
+    parser.add_argument("--blind-v2", action="store_true",
+                        help="also score the second blind general set, test/fresh_v2 (2026-12-15); "
+                             "once, with fixed settings")
     parser.add_argument("--negation", nargs="?", const="test/negation", metavar="BANK",
                         help="also evaluate on contrast groups: test/negation (the default; blind until "
                              "2026-12-14, now where negation fixes are checked), test/negation_v2 (the "
@@ -265,6 +268,11 @@ def main() -> None:
             reports["test/fresh"] = evaluate(triage, fresh)
             for tone_name in ("calm", "neutral", "urgent"):
                 reports[f"test/fresh: {tone_name}"] = evaluate(triage, [e for e in fresh if e.tone == tone_name])
+    if args.blind_v2:
+        fresh_v2 = load_examples("test/fresh_v2")
+        reports["test/fresh_v2"] = evaluate(triage, fresh_v2)
+        for tone_name in ("calm", "neutral", "urgent"):
+            reports[f"test/fresh_v2: {tone_name}"] = evaluate(triage, [e for e in fresh_v2 if e.tone == tone_name])
     if args.negation:
         for variant, metrics in evaluate_negation(triage, load_examples(args.negation)).items():
             reports[f"{args.negation}: {variant}"] = metrics
@@ -287,13 +295,15 @@ def main() -> None:
                                                                                 "above": args.status_above}},
         "pipeline": triage.version,
         "data": {b: fingerprint(b) for b in ("train/gemini", "train/gemini_tone", "test/claude", "test/tone", "test/fresh",
-                                                "test/negation", "test/negation_v2", "train/gemini_negation", "dev/gemini_negation")},
+                                                "test/negation", "test/negation_v2", "test/fresh_v2", "train/gemini_negation",
+                                                "dev/gemini_negation")},
         "split": {"dev_fraction": 0.2, "seed": 0, "train": len(train), "dev": len(dev)},
         "reports": reports,
     }
     suffix = (("_tone" if args.with_tone_bank else "") + ("+negbank" if args.with_negation_bank else "")
               + {None: "", "test/negation": "_neg", "test/negation_v2": "_neg2"}.get(args.negation, "_negdev")
               + ("_norules" if args.no_rules else "_plainrules" if args.plain_rules else "")
+              + ("_blind2" if args.blind_v2 else "")
               + (f"_veto{args.veto}" if args.veto is not None else "")
               + (f"_status{args.status_above}" if args.veto is not None and args.status else ""))
     out = EXPERIMENTS_DIR / f"{stamp}_{model.name}{suffix}.json"
