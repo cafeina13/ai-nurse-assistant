@@ -67,11 +67,11 @@ def test_settings_change_thresholds():
 class FixedStatus:
     name = "fixed-status"
 
-    def __init__(self, absent: float):
-        self.absent = absent
+    def __init__(self, negated: float, resolved: float = 0.0):
+        self.proba = {"affirmed": 1 - negated - resolved, "negated": negated, "resolved": resolved}
 
-    def absent_proba(self, texts):
-        return [self.absent for _ in texts]
+    def status_proba(self, texts):
+        return [self.proba for _ in texts]
 
 
 def veto_run(model_cell="breathing/critical", veto_cell="breathing/routine", veto_confidence=0.97,
@@ -98,8 +98,16 @@ def test_veto_with_a_status_model_needs_it_to_say_absent_or_over():
     assert veto_run(status=FixedStatus(0.2)).cell == "breathing/critical"
 
 
-def test_veto_never_lowers_falls_or_self_harm():
-    assert veto_run(model_cell="fall_injury/critical", veto_cell="fall_injury/soon").cell == "fall_injury/critical"
+def test_veto_never_lowers_self_harm():
+    assert veto_run(model_cell="emotional/critical", veto_cell="emotional/routine",
+                    status=FixedStatus(0.9)).cell == "emotional/critical"
+
+
+def test_veto_lowers_a_fall_or_bleeding_only_when_it_did_not_happen():
+    fall = dict(model_cell="fall_injury/critical", veto_cell="fall_injury/soon")
+    assert veto_run(**fall, status=FixedStatus(0.8, 0.1)).cell == "fall_injury/soon"  # "kan kusmadım"
+    assert veto_run(**fall, status=FixedStatus(0.1, 0.8)).cell == "fall_injury/critical"  # "düştüm, kalktım"
+    assert veto_run(**fall).cell == "fall_injury/critical"  # no status model: cannot tell them apart
 
 
 def test_veto_is_off_by_default():

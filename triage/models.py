@@ -274,8 +274,9 @@ class StatusModel:
         self.inner.fit(texts, variants)
         return self
 
-    def absent_proba(self, texts: list[str]) -> list[float]:
-        return [p.get("negated", 0.0) + p.get("resolved", 0.0) for p in self.inner.predict_proba(texts)]
+    def status_proba(self, texts: list[str]) -> list[dict[str, float]]:
+        """{"affirmed": p, "negated": p, "resolved": p} per text."""
+        return self.inner.predict_proba(texts)
 
 
 def make_model(spec: str, C: float = 10.0):

@@ -24,9 +24,12 @@ BUTTON_CELLS = {
 # Topics whose routine wording becomes soon for a patient who cannot walk alone (rule 6).
 # The pipeline sees no topic, so it applies the rule to the whole Physical help/Routine cell.
 CONTEXT_CELL = "physical_help/routine"
-# Criticals the negation veto never lowers: a fall or bleeding that is over still needs a nurse
-# to look, and any talk of self-harm stays critical (labeling guide).
-VETO_EXEMPT = frozenset({"fall_injury/critical", "emotional/critical"})
+# Criticals the negation veto never lowers: any talk of self-harm stays critical.
+VETO_EXEMPT = frozenset({"emotional/critical"})
+# A fall or bleeding that is over still needs a nurse to look (labeling guide), so these are
+# lowered only when the status model reads the problem as not having happened at all
+# ("kan kusmadım"), not as over ("düşmüştüm ama kalktım").
+VETO_IF_NEGATED_ONLY = frozenset({"fall_injury/critical"})
 
 
 class CellModel(Protocol):
@@ -87,7 +90,7 @@ class Triage:
                   if free_text else {})  # only buttons: nothing for the model to read
         vetoes = (dict(zip(free_text, self.veto.predict_proba([texts[i] for i in free_text])))
                   if free_text and self.veto else {})
-        absent = (dict(zip(free_text, self.status.absent_proba([texts[i] for i in free_text])))
+        absent = (dict(zip(free_text, self.status.status_proba([texts[i] for i in free_text])))
                   if free_text and self.status else {})
 
         results = []
@@ -103,7 +106,7 @@ class Triage:
 
     def _from_text(self, text: str, proba: dict[str, float],
                    veto_proba: dict[str, float] | None = None,
-                   absent: float | None = None) -> TriageResult:
+                   status: dict[str, float] | None = None) -> TriageResult:
         model_cell, confidence = max(proba.items(), key=lambda kv: kv[1])
         model_critical = model_cell.endswith("/critical")
         result = TriageResult(model_cell, confidence, [f"model: {model_cell} ({confidence:.2f})"])
@@ -121,18 +124,26 @@ class Triage:
         result.interrupt = model_critical and (
             bool(hits) or confidence >= self.settings.interrupt_above)
         if veto_proba is not None:
-            self._apply_veto(result, veto_proba, absent)
+            self._apply_veto(result, veto_proba, status)
         return result
 
-    def _apply_veto(self, result: TriageResult, veto_proba: dict[str, float], absent: float | None) -> None:
+    def _apply_veto(self, result: TriageResult, veto_proba: dict[str, float],
+                    status_proba: dict[str, float] | None) -> None:
         if result.urgency != "critical" or result.cell in VETO_EXEMPT:
             return
         p_critical = sum(p for cell, p in veto_proba.items() if cell.endswith("/critical"))
         if p_critical >= self.settings.veto_below:
             return
-        if absent is not None and absent < self.settings.status_above:
-            return
-        status = "" if absent is None else f", absent or over {absent:.2f}"
+        status = ""
+        if status_proba is not None:
+            negated, resolved = status_proba.get("negated", 0.0), status_proba.get("resolved", 0.0)
+            if negated + resolved < self.settings.status_above:
+                return
+            if result.cell in VETO_IF_NEGATED_ONLY and resolved >= negated:
+                return
+            status = f", negated {negated:.2f} resolved {resolved:.2f}"
+        elif result.cell in VETO_IF_NEGATED_ONLY:
+            return  # without a status model, "it did not happen" and "it is over" look alike
         veto_cell = max(veto_proba, key=veto_proba.get)
         # Never below soon: the text named a red flag, so a nurse still looks within minutes.
         cell = veto_cell if veto_cell.endswith("/soon") else result.cell.replace("/critical", "/soon")
