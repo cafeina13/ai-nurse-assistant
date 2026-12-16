@@ -561,8 +561,39 @@ lost; 3 negated and 14 resolved false criticals spared). For the record, A witho
 
   0.8 rings 8 points more criticals for one more false interrupt in 848; to be set on dev
   before the next (bigger) blind set, not changed for the scored results.
-- **Next, no urgency:** a bigger blind set (100+ critical slots), a stronger but light few-shot
-  opponent (~8B, not Claude/Gemini), nurse validation.
+- **Next, no urgency:** a bigger blind set (100+ critical slots), nurse validation.
+
+### 2.12 Stronger but light opponents: few-shot 8B models (2026-12-16)
+
+An outside review called zero-shot Llama an easy opponent. Same weight class as our engine (8B,
+4-bit GGUF, temperature 0, Kaggle T4): Llama 3.1 8B few-shot, and ytu-ce-cosmos
+Turkish-Llama-8b-Instruct-v0.1 (Llama 3 8B further trained on Turkish; Q4_K_M from its authors)
+zero-shot and few-shot. Few-shot = the zero-shot prompt plus 38 worked examples as earlier chat
+turns (`compare/fewshot.json`, `python -m compare.prompts`): training-bank texts only, by a rule
+fixed before any run (one per cell, 4 calm criticals, 3 negated + 3 resolved from critical
+groups). Run after every engine of ours was frozen, on fresh, fresh_v2 and negation_v2 (1,188 texts
+each; 17-27 min per engine). `python -m compare.report data/generated/compare_opponents`,
+intervals `python -m compare.opponent_stats ...` (`experiments/opponents_20261216.json`).
+
+| Engine | fresh recall | fresh false crit | fresh_v2 recall | fresh_v2 false crit | neg2 affirmed | neg2 negated | neg2 resolved |
+|---|---|---|---|---|---|---|---|
+| Final engine (A) | 95.1% | 3.1% | 90.2% (82.3-96.1) | 3.1% (1.3-5.7) | 95.3% | 6.9% | 6.0% |
+| Llama 3.1 8B few-shot | 90.2% (83.3-96.1) | 12.3% | 89.2% (82.3-95.1) | 13.5% (10.1-17.3) | 82.8% | 6.0% | 0.9% |
+| Cosmos 8B zero-shot | 36.3% | 1.3% | 33.3% | 2.2% | 39.1% | 3.4% | 0.0% |
+| Cosmos 8B few-shot | 89.2% | 12.6% | 85.3% (77.5-92.2) | 13.8% (10.4-17.6) | 81.2% | 6.0% | 1.7% |
+
+- Examples close most of the recall gap and most of the calm bias (fresh calm criticals: Llama
+  85.3%, Cosmos 88.2%; fresh_v2 calm 79.4% / 73.5% against ours 85.3% for the TF-IDF hybrid).
+- False criticals are 4x ours, intervals not overlapping: about one wrong emergency in seven or
+  eight on the board.
+- Negation: as good or better than our final engine on negated/resolved, but 81-83% of affirmed
+  criticals caught in the same groups against 95.3%.
+- Turkish training alone did not help: Cosmos zero-shot is more cautious than Llama zero-shot.
+- Cell accuracy on fresh: Llama few-shot 73.8%, Cosmos few-shot 69.3%, Cosmos zero-shot 53.1%
+  (ours 87.1%). Speed: ~1 s/text on a T4 GPU; our first engine ~2 ms/text on a laptop CPU.
+- Infrastructure: the 2026-12-15 Llama run on fresh_v2 had silently run on CPU (122 min instead of
+  5; Kaggle's Python 3.13 has no cu124 wheel). Answers are valid (temperature 0); the job now uses
+  the cu125 wheel and stops if llama-cpp has no GPU offload.
 
 ---
 

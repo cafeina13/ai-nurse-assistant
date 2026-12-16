@@ -12,6 +12,8 @@ questions. Synthetic data only; not validated by nurses.
 |---|---:|---:|
 | This engine (TF-IDF + safety rules + protocol) | **96.1%** | 3.8% |
 | Llama 3.1 8B, zero-shot | 61.8% | 3.1% |
+| Llama 3.1 8B, few-shot (38 training examples) | 90.2% | 12.3% |
+| Turkish Llama 8B (YTU Cosmos), few-shot | 89.2% | 12.6% |
 | Dousery (Turkish medical triage model) | calls ~80% of all requests urgent | |
 
 On that set, the same protocol over an ensemble of TF-IDF and two embedding models
@@ -30,7 +32,10 @@ interval 82-96%, resampling slots) with 3.1% false criticals: below the 95% targ
 same as the first engine (91.2%), so its gain is in negation. It caught 95.1% on the first fresh
 set, which had guided development, but with 34 critical slots per set that drop is within chance.
 On the same second set Llama 3.1 8B (zero-shot) catches 59.8% and Dousery still calls 82% of
-requests ACİL.
+requests ACİL. Given 38 worked examples from our training banks, Llama 3.1 8B and a Turkish-trained
+8B catch about as many criticals (89.2% and 85.3%) but rank 13.5-13.8% of non-critical requests
+critical, against 3.1%, and need a GPU; on negation they do as well or better (6.0% negated,
+0.9-1.7% resolved) while missing more real criticals in the same groups (81-83% against 95%).
 The veto is a separable module with a trade-off: it costs 2 of 102 real criticals (92.2% without
 it) and spares 3 negated and 14 resolved requests a critical rank (9.5% and 18.1% without it).
 It stays on, as frozen before blind scoring; a ward can switch it off, and the demo's log of the
