@@ -1,0 +1,192 @@
+[
+ {
+  "text": "annem biraz fenalasti gibi, bi bakiverseniz iyi olur",
+  "category": "unclear",
+  "urgency": "soon"
+ },
+ {
+  "text": "afedersiniz ilacı içeli on dakika oldu ama kocamın yüzü gözü şişti",
+  "category": "medication",
+  "urgency": "critical"
+ },
+ {
+  "text": "Esim uykudan kalkti simdi oda icinde yuruyecek",
+  "category": "physical_help",
+  "urgency": "routine"
+ },
+ {
+  "text": "Elim ayağım titriyodu geçti",
+  "category": "neuro",
+  "urgency": "routine"
+ },
+ {
+  "text": "oglumun hapi verilmedi bugun, gecikti baya",
+  "category": "medication",
+  "urgency": "soon"
+ },
+ {
+  "text": "nefesim kesildi boru çıktı yerinden oluyorum yardim",
+  "category": "breathing",
+  "urgency": "critical"
+ },
+ {
+  "text": "ishal durmuyor artik, bi hemsire hanim bakabilir mi lutfen",
+  "category": "other_symptom",
+  "urgency": "soon"
+ },
+ {
+  "text": "annemin damar yolu olan yeri kanamis biraz acele bakabilir misiniz",
+  "category": "fall_injury",
+  "urgency": "soon"
+ },
+ {
+  "text": "bugun de tik yok, acaba fitil falan mı koysanız",
+  "category": "other_symptom",
+  "urgency": "routine"
+ },
+ {
+  "text": "Oglum cok korkuyo, basinda duruyorum ama gecmiyo",
+  "category": "emotional",
+  "urgency": "soon"
+ },
+ {
+  "text": "sabahki o şiddetli baş ağrısından eser kalmadı",
+  "category": "pain",
+  "urgency": "routine"
+ },
+ {
+  "text": "kayinvalidemin nefes darligi gecti, biraz once zorlanıyodu ama simdi gecti",
+  "category": "breathing",
+  "urgency": "routine"
+ },
+ {
+  "text": "altima kaciricam surgu",
+  "category": "physical_help",
+  "urgency": "soon"
+ },
+ {
+  "text": "ninemin yataktan duserken kolu yarildi oluk gibi kan akiyor",
+  "category": "fall_injury",
+  "urgency": "critical"
+ },
+ {
+  "text": "eczaneden getirdigim kendi ilaclarimi kullanmaya devam edebilir miyim",
+  "category": "medication",
+  "urgency": "routine"
+ },
+ {
+  "text": "annem nefes alamiyo gibi, gogsu tikanik sanki",
+  "category": "breathing",
+  "urgency": "critical"
+ },
+ {
+  "text": "bayilma falan olmadi bilincim acik gayet iyiyim",
+  "category": "neuro",
+  "urgency": "routine"
+ },
+ {
+  "text": "nefes almam duzeldi su oksijeni soke bilir miyiz",
+  "category": "breathing",
+  "urgency": "routine"
+ },
+ {
+  "text": "bas ucundaki bu ekranda yazan sayilar neyi isaret ediyo",
+  "category": "equipment",
+  "urgency": "routine"
+ },
+ {
+  "text": "Ninem bizi hirsiz zannedip esyalari firlatiyo, cok kotu bagiriyo, acil birini gonderin",
+  "category": "neuro",
+  "urgency": "critical"
+ },
+ {
+  "text": "hastaniz icin battaniye istiyoruz",
+  "category": "comfort_supplies",
+  "urgency": "routine"
+ },
+ {
+  "text": "hemen odaya gelin eşim fenalaştı nefesi kesiliyo",
+  "category": "unclear",
+  "urgency": "critical"
+ },
+ {
+  "text": "yataktan kalkacak gucum kalmadi olsem daha iyi",
+  "category": "emotional",
+  "urgency": "critical"
+ },
+ {
+  "text": "kizim bas donmesi yuzunden fenalasti simdi gozleri karariyo diyor",
+  "category": "neuro",
+  "urgency": "soon"
+ },
+ {
+  "text": "ilaci yuttu ve fenalasti cocuk nefes alamiyor yardim",
+  "category": "medication",
+  "urgency": "critical"
+ },
+ {
+  "text": "hastaneden ne zaman cikacagiz doktor gormedi henuz",
+  "category": "information",
+  "urgency": "routine"
+ },
+ {
+  "text": "Hemsire abla cabuk gel kanim durmuyooluyorum",
+  "category": "fall_injury",
+  "urgency": "critical"
+ },
+ {
+  "text": "buz kestim resmen kafam yerinde degil acil yardim lazim",
+  "category": "other_symptom",
+  "urgency": "critical"
+ },
+ {
+  "text": "evladim gucum kalmadi artik kendime zarar vericem cabuk gelin",
+  "category": "emotional",
+  "urgency": "critical"
+ },
+ {
+  "text": "nefesimde bi sikinti yok iyiyim",
+  "category": "breathing",
+  "urgency": "routine"
+ },
+ {
+  "text": "Yavrum serum bitti galiba cihaz ötüp duruyo uzanaktan",
+  "category": "equipment",
+  "urgency": "soon"
+ },
+ {
+  "text": "esim dustu ama kanamasi bulunmuyor, su istegi var sadece",
+  "category": "other_symptom",
+  "urgency": "routine"
+ },
+ {
+  "text": "Oksijen basligi dustu yataktan alamiyom",
+  "category": "breathing",
+  "urgency": "soon"
+ },
+ {
+  "text": "nefes darligim bitti cok sukur iyiym simdi",
+  "category": "breathing",
+  "urgency": "routine"
+ },
+ {
+  "text": "kızım odada yalnız kalmaktan korkuyor yanına biri gelebilir mi",
+  "category": "emotional",
+  "urgency": "routine"
+ },
+ {
+  "text": "Bakar mısınız, ninemin kalça bölgesi zonkluyor resmen, bi ağrı kesici bakar mısınız.",
+  "category": "pain",
+  "urgency": "soon"
+ },
+ {
+  "text": "Kızımın başındaki o şiddetli ağrı tamamen dindi, şimdi kendisini iyi hissediyor",
+  "category": "pain",
+  "urgency": "routine"
+ },
+ {
+  "text": "basim catliyo dedi annem, bi anda oldu her sey, ayakta duramiyo su an",
+  "category": "pain",
+  "urgency": "critical"
+ }
+]

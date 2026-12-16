@@ -32,8 +32,19 @@ def sh(cmd):
     print("$", cmd, flush=True)
     subprocess.run(cmd, shell=True, check=True)
 
-# Prebuilt CUDA wheel: no compiling on Kaggle's clock.
-sh("pip install -q llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124")
+def gpu_ok():
+    probe = "import llama_cpp, sys; sys.exit(0 if llama_cpp.llama_supports_gpu_offload() else 1)"
+    return subprocess.run([sys.executable, "-c", probe]).returncode == 0
+
+# Prebuilt CUDA wheel first (no compiling on Kaggle's clock). The cu124 index stops at Python 3.12;
+# on newer Pythons pip silently built a CPU-only copy and one run took 122 min instead of 5.
+subprocess.run("pip install -q --only-binary=:all: llama-cpp-python "
+               "--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu125", shell=True)
+if not gpu_ok():
+    sh('CMAKE_ARGS="-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=75" pip install -q --force-reinstall '
+       '--no-cache-dir llama-cpp-python')
+if not gpu_ok():
+    sys.exit("llama-cpp has no GPU offload; stopping instead of running on CPU")
 code = Path(next(glob.iglob("/kaggle/input/**/compare/run_competitors.py", recursive=True))).parent.parent
 gpus = len(subprocess.check_output(["nvidia-smi", "-L"], text=True).strip().splitlines())
 work = Path("/kaggle/working")
@@ -63,7 +74,7 @@ if failed:
 def stage_code(banks: tuple[str, ...] = ("claude", "tone", "fresh")) -> Path:
     folder = STAGE / "code"
     shutil.rmtree(folder, ignore_errors=True)
-    shutil.copytree(REPO / "compare", folder / "compare", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(REPO / "compare", folder / "compare", ignore=shutil.ignore_patterns("__pycache__"))  # with fewshot.json
     (folder / "data" / "config").mkdir(parents=True)
     shutil.copy2(REPO / "data" / "config" / "grid.yaml", folder / "data" / "config" / "grid.yaml")
     for bank in banks:
