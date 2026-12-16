@@ -20,18 +20,21 @@ still runs the TF-IDF hybrid, which needs no GPU or large models.
 
 **Negation and the second blind sets: a working baseline, room for improvement.** On a blind set
 of contrast groups ("nefesim daralıyor" / "nefesim daralmıyor" / "daralmıştı, geçti"), every
-engine with safety rules first ranked 34-47% of negated symptoms critical. Negation examples for training,
-negation-aware rules and a veto (fine-tuned BERTurk, confirmed by a learned affirmed / negated /
-resolved model, may lower a critical to soon) brought this to 6.9% on a second blind negation set,
-where the first engine ranks 46.6% of the same texts critical.
-On a second blind general set written after all tuning, the final engine (BERTurk inside the
-protocol hybrid, with the veto) catches **90.2%** of criticals (95% interval 82-96%, resampling
-slots) with 3.1% false criticals: below the 95% target. It caught 95.1% on the first fresh set,
-which had guided development, but with 34 critical slots per set that drop is within chance.
+engine with safety rules first ranked 34-47% of negated symptoms critical. The final engine
+(fine-tuned BERTurk inside the protocol hybrid, with negation training examples and
+negation-aware rules) ranks 9.5% of negated requests critical on a second blind negation set,
+where the first engine ranks 46.6% before and 29.3% after the same negation work.
+On a second blind general set written after all tuning, it catches **92.2%** of criticals (95%
+interval 86-97%, resampling slots) with 3.1% false criticals: below the 95% target, and about the
+same as the first engine (91.2%), so its gain is in negation. It caught 95.1% on the first fresh
+set, which had guided development, but with 34 critical slots per set that drop is within chance.
 On the same second set Llama 3.1 8B (zero-shot) catches 59.8% and Dousery still calls 82% of
 requests ACİL.
-The veto costs 2 of 102 criticals there, so it is off by default; the demo's log of the nurse's
-"was it really critical?" answers is what would show, in a pilot, whether to switch it on. Details: docs/results.md 2.8-2.10 (`python -m triage.stats`).
+An optional veto (BERTurk, confirmed by a learned affirmed / negated / resolved model, may lower a
+critical to soon) brings negated criticals to 6.9% but loses 2 of 102 real criticals, so it is off
+in the final engine; the demo's log of the nurse's "was it really critical?" answers is what
+would show, in a pilot, whether to switch it on. Details: docs/results.md 2.8-2.11
+(`python -m triage.stats`).
 
 **Voice** was tried with synthetic voices and Whisper only. Real ward audio (elderly, weak or
 accented speech) will be much harder, so we make no claim about voice; it is future work.

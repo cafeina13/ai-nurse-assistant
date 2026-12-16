@@ -521,6 +521,42 @@ bootstrap over slots (a fresh slot's three tones, a negation group's three varia
   bank without the negation bank: 92.2% / 3.1%.)
 - **Not done (needs people):** few-shot or stronger LLM baseline, nurse + second labeler with kappa.
 
+### 2.11 Main system: setting A without the veto (user decision 2026-12-16)
+
+A and B were frozen with the veto on. After the blind scores showed the veto losing 2 of 102 real
+criticals, the user chose **A without the veto** as the main system (recall comes first); the veto
+stays an optional module. This choice was made after seeing blind results, and the paper says so
+and reports both. Numbers from `python -m triage.stats` (`experiments/stats_20261216.json`):
+
+- **fresh_v2:** recall 92.2% (94/102; slot-bootstrap 86.3-97.1%, Wilson 85.3-96.0%), false crit
+  3.1%, false interrupts 1.3%, under-triage 3.6%. Criticals: 67.6% ring, 24.5% silent on top,
+  7.8% missed. fresh (first set): 95.1% / 3.5%. Drop fresh -> fresh_v2: -4.9 to +10.8 points
+  (27% of draws at or below zero).
+- **negation_v2:** affirmed recall 95.3%; negated 9.5% (4.3-15.5); resolved 18.1% (11.2-25.0);
+  in the 64 critical groups 17.2% (11/64); inversions 0% negated, 1.7% resolved. Of the 21
+  resolved -> critical, 10 are falls, vomited blood and "wanting to die" (critical by engine
+  design, labelled routine by these writers); most others are past fainting, unresponsiveness or
+  swelling the rules did not read as over.
+- **Missed criticals (8):** three vague-but-alarmed (unclear/critical), breathlessness worsening
+  under oxygen, bleeding stitches, sudden worst-ever headache, a faint partly recovered from,
+  sudden disorientation.
+- **Ring cutoff (dev only; `Settings.interrupt_above`, frozen at 0.9):** a critical rings when the
+  classifier says critical and a rule agrees or confidence >= cutoff.
+
+| Cutoff | Criticals ringing | Silent on top | False interrupts |
+|---|---|---|---|
+| 0.5 | 90.4% | 2.9% | 5.4% |
+| 0.6 | 88.2% | 5.1% | 5.2% |
+| 0.7 | 84.9% | 8.5% | 2.7% |
+| 0.8 | 80.9% | 12.5% | 2.1% |
+| **0.9** | **72.8%** | **20.6%** | **2.0%** |
+| 0.95 | 62.5% | 30.9% | 2.0% |
+
+  0.8 rings 8 points more criticals for one more false interrupt in 848; to be set on dev
+  before the next (bigger) blind set, not changed for the scored results.
+- **Next, no urgency:** a bigger blind set (100+ critical slots), a stronger but light few-shot
+  opponent (~8B, not Claude/Gemini), nurse validation.
+
 ---
 
 ## 3. Voice results
