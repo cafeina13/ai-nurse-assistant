@@ -521,12 +521,13 @@ bootstrap over slots (a fresh slot's three tones, a negation group's three varia
   bank without the negation bank: 92.2% / 3.1%.)
 - **Not done (needs people):** few-shot or stronger LLM baseline, nurse + second labeler with kappa.
 
-### 2.11 Main system: setting A without the veto (user decision 2026-12-16)
+### 2.11 Final engine: setting A as frozen, veto on (user decision 2026-12-16)
 
-A and B were frozen with the veto on. After the blind scores showed the veto losing 2 of 102 real
-criticals, the user chose **A without the veto** as the main system (recall comes first); the veto
-stays an optional module. This choice was made after seeing blind results, and the paper says so
-and reports both. Numbers from `python -m triage.stats` (`experiments/stats_20261216.json`):
+A and B were frozen with the veto on before blind scoring. Switching the veto off after seeing
+the blind scores would be choosing on the test set, so the final engine stays **A with the
+veto**; the veto is reported as a separable module with its trade-off (2 of 102 real criticals
+lost; 3 negated and 14 resolved false criticals spared). For the record, A without the veto
+(`python -m triage.stats`, `experiments/stats_20261216.json`):
 
 - **fresh_v2:** recall 92.2% (94/102; slot-bootstrap 86.3-97.1%, Wilson 85.3-96.0%), false crit
   3.1%, false interrupts 1.3%, under-triage 3.6%. Criticals: 67.6% ring, 24.5% silent on top,
@@ -540,13 +541,19 @@ and reports both. Numbers from `python -m triage.stats` (`experiments/stats_2026
 - **Missed criticals (8):** three vague-but-alarmed (unclear/critical), breathlessness worsening
   under oxygen, bleeding stitches, sudden worst-ever headache, a faint partly recovered from,
   sudden disorientation.
-- **Ring cutoff (dev only; `Settings.interrupt_above`, frozen at 0.9):** a critical rings when the
-  classifier says critical and a rule agrees or confidence >= cutoff.
+- **A as frozen (with veto), fresh_v2:** recall 90.2% (82.3-96.1), under-triage 4.0%; 67.7% of
+  criticals ring, 22.6% silent on top, 9.8% missed; drop from fresh -3.9 to +13.7 points (17% of
+  draws at or below zero); negation_v2 inversions 0% negated, 0.9% resolved; 8/64 negated in
+  critical groups. Ten misses: the eight above plus "Annemin nefes darlığı hızla kötüleşiyor" and
+  "BABAM İYİ DEĞİL, HİÇ İYİ GÖRÜNMÜYOR, HEMEN GELİN!!" (the veto read "değil" as negation).
+- **Ring cutoff (dev only, final engine with veto; `Settings.interrupt_above`, frozen at 0.9):** a
+  critical rings when the classifier says critical and a rule agrees or confidence >= cutoff.
+  Without the veto the table is the same except 5.4% / 5.2% false interrupts at 0.5 / 0.6.
 
 | Cutoff | Criticals ringing | Silent on top | False interrupts |
 |---|---|---|---|
-| 0.5 | 90.4% | 2.9% | 5.4% |
-| 0.6 | 88.2% | 5.1% | 5.2% |
+| 0.5 | 90.4% | 2.9% | 5.3% |
+| 0.6 | 88.2% | 5.1% | 5.1% |
 | 0.7 | 84.9% | 8.5% | 2.7% |
 | 0.8 | 80.9% | 12.5% | 2.1% |
 | **0.9** | **72.8%** | **20.6%** | **2.0%** |
