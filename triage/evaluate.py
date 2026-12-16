@@ -177,14 +177,14 @@ def print_report(title: str, m: dict, show: int) -> None:
 # Every bank a replayed model may be asked about. test/negation_v2 is the second blind negation
 # set: its probabilities are saved with the rest but only scored once the settings are fixed.
 DUMP_BANKS = ("test/claude", "test/tone", "test/fresh", "test/negation", "test/negation_v2",
-              "test/fresh_v2", "dev/gemini_negation")
+              "test/fresh_v2", "test/fresh_v3", "dev/gemini_negation", "dev/gemini_boundary")
 
 
-def dump_probs(model, banks: dict[str, list[Example]]) -> None:
+def dump_probs(model, banks: dict[str, list[Example]], folder_name: str | None = None) -> None:
     # On Kaggle next to the experiments folder (downloaded with it); locally under data/generated.
     root = (EXPERIMENTS_DIR.parent if "TRIAGE_EXPERIMENTS" in os.environ
             else Path(__file__).resolve().parent.parent / "data" / "generated")
-    folder = root / "probs" / model.name
+    folder = root / "probs" / (folder_name or model.name)  # a new name never overwrites a frozen model's replay
     folder.mkdir(parents=True, exist_ok=True)
     for bank, examples in banks.items():
         texts = list(dict.fromkeys(e.text for e in examples))
@@ -215,6 +215,9 @@ def main() -> None:
                              "second blind set, scored once) or dev/gemini_negation")
     parser.add_argument("--with-negation-bank", action="store_true",
                         help="also train on train/gemini_negation (negated and resolved symptoms)")
+    parser.add_argument("--with-boundary-bank", action="store_true",
+                        help="also train on train/gemini_boundary (soon/critical pairs for vague alarm and "
+                             "sudden confusion, 2026-12-16)")
     parser.add_argument("--no-rules", action="store_true",
                         help="turn the safety rules off, to see what the model does on its own")
     parser.add_argument("--plain-rules", action="store_true",
@@ -246,6 +249,8 @@ def main() -> None:
         train += load_examples("train/gemini_tone")
     if args.with_negation_bank:
         train += load_examples("train/gemini_negation")
+    if args.with_boundary_bank:
+        train += load_examples("train/gemini_boundary")
     model = make_model(args.model, C=args.C).fit([ex.text for ex in train], [ex.cell for ex in train])
     status = None
     if args.status:
@@ -257,6 +262,8 @@ def main() -> None:
                     veto=getattr(model, "classifier", model), status=status)
 
     reports = {"dev (20% of train/gemini)": evaluate(triage, dev)}
+    if (TEXTBANK_DIR / "dev" / "gemini_boundary").exists():  # where the boundary bank is checked
+        reports["dev/gemini_boundary"] = evaluate(triage, load_examples("dev/gemini_boundary"))
     if args.final:
         tone = load_examples("test/tone")
         reports["test/claude"] = evaluate(triage, load_examples("test/claude"))
@@ -280,13 +287,15 @@ def main() -> None:
         print_report(title, metrics, args.show)
     if args.dump_probs:
         dump_probs(model, {"dev": dev, **{b: load_examples(b) for b in DUMP_BANKS
-                                           if (TEXTBANK_DIR / b).exists()}})
+                                           if (TEXTBANK_DIR / b).exists()}},
+                   model.name + ("+boundary" if args.with_boundary_bank else ""))
 
     EXPERIMENTS_DIR.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     record = {
         "time": stamp, "model": model.name, "settings": {**model.settings, "tone_bank": args.with_tone_bank,
                                                      "negation_bank": args.with_negation_bank,
+                                                     "boundary_bank": args.with_boundary_bank,
                                                      "rules": ("off" if args.no_rules else
                                                                "plain" if args.plain_rules else
                                                                "negation-aware"),
@@ -295,12 +304,14 @@ def main() -> None:
                                                                                 "above": args.status_above}},
         "pipeline": triage.version,
         "data": {b: fingerprint(b) for b in ("train/gemini", "train/gemini_tone", "test/claude", "test/tone", "test/fresh",
-                                                "test/negation", "test/negation_v2", "test/fresh_v2", "train/gemini_negation",
-                                                "dev/gemini_negation")},
+                                                "test/negation", "test/negation_v2", "test/fresh_v2", "test/fresh_v3",
+                                                "train/gemini_negation", "dev/gemini_negation",
+                                                "train/gemini_boundary", "dev/gemini_boundary")},
         "split": {"dev_fraction": 0.2, "seed": 0, "train": len(train), "dev": len(dev)},
         "reports": reports,
     }
     suffix = (("_tone" if args.with_tone_bank else "") + ("+negbank" if args.with_negation_bank else "")
+              + ("+boundary" if args.with_boundary_bank else "")
               + {None: "", "test/negation": "_neg", "test/negation_v2": "_neg2"}.get(args.negation, "_negdev")
               + ("_norules" if args.no_rules else "_plainrules" if args.plain_rules else "")
               + ("_blind2" if args.blind_v2 else "")

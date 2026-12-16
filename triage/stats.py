@@ -94,13 +94,15 @@ def rate(rows: list[tuple[str, bool]]) -> dict:
             "slot_bootstrap": bootstrap([(c, int(h), 1) for c, h in rows])}
 
 
-def build(spec, veto, tone, negbank, aware) -> Triage:
+def build(spec, veto, tone, negbank, aware, boundary=False) -> Triage:
     triage_rules.NEGATION_AWARE = aware
     train, _ = split_dev(load_examples("train/gemini"))
     if tone:
         train += load_examples("train/gemini_tone")
     if negbank:
         train += load_examples("train/gemini_negation")
+    if boundary:  # soon/critical pairs for vague alarm and sudden confusion (2026-12-16)
+        train += load_examples("train/gemini_boundary")
     model = make_model(spec).fit([e.text for e in train], [e.cell for e in train])
     status = None
     if veto is not None:
