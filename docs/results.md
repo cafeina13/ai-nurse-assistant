@@ -593,9 +593,60 @@ intervals `python -m compare.opponent_stats ...` (`experiments/opponents_2026121
 - Turkish training alone did not help: Cosmos zero-shot is more cautious than Llama zero-shot.
 - Cell accuracy on fresh: Llama few-shot 73.8%, Cosmos few-shot 69.3%, Cosmos zero-shot 53.1%
   (ours 87.1%). Speed: ~1 s/text on a T4 GPU; our first engine ~2 ms/text on a laptop CPU.
+- Paired slot bootstrap, final engine (A) minus opponent (`experiments/opponents_paired_20261216.json`):
+  Llama few-shot recall +4.9 (-2.9 to +12.8) on fresh, +1.0 (-7.8 to +9.8) on fresh_v2; false crit
+  -9.1 (-12.6 to -5.7) and -10.4 (-13.8 to -7.2). Cosmos few-shot recall +5.9 / +4.9 (both within
+  chance), false crit -9.4 / -10.7 (both clear).
 - Infrastructure: the 2026-12-15 Llama run on fresh_v2 had silently run on CPU (122 min instead of
   5; Kaggle's Python 3.13 has no cu124 wheel). Answers are valid (temperature 0); the job now uses
   the cu125 wheel and stops if llama-cpp has no GPU offload.
+
+### 2.13 Third blind general set, three times the critical slots (2026-12-16)
+
+`test/fresh_v3`: 208 slots (102 critical: each of the 17 critical topics 3 times per writer; 106
+non-critical: each topic once per writer) x calm/neutral/urgent = 624 texts (306 critical). Spec =
+fresh_v2's (heading fixed; "a repeated topic is a different person in a different situation").
+Written by four fresh agents (Sonnet a/b, Haiku a/b, 52 slots each) that read only the spec and
+their slots. Checks: labels match slots, no duplicates, no Turkish letters in ascii texts (one
+"ördek" fixed by hand); 5 short texts are identical to older ones ("annem nefes alamiyo"), kept.
+Committed (ba5308e) before any scoring.
+
+**Frozen weights, not retrained:** `python -m triage.kaggle_frozen --banks test/fresh_v3` loads
+the weights saved by the Kaggle notebook ai-nurse-triage-final (the source of every replay file)
+and recomputes fresh_v2 as a check: max |p - saved p| 9.6e-4 (uncased) and 0 (128k), same top
+cell on every text.
+
+**Scored once** (`python -m triage.stats`; opponents `python -m compare.opponent_stats
+data/generated/compare_fresh3 --name opponents_fresh3`):
+
+| Engine | Recall (slot 95% CI) | False crit | False interr | Under-triage | Ring / silent / missed |
+|---|---|---|---|---|---|
+| **A (final)** | **88.2% (83.0-92.8)** | 2.8% | 0.6% | 7.0% | 70.6 / 17.6 / 11.8% |
+| A, veto off | 88.6% (83.3-93.1) | 2.8% | 0.6% | 6.9% | |
+| B | 88.6% (83.7-93.1) | 3.5% | 0.6% | 7.0% | |
+| B, veto off | 88.9% (84.0-93.1) | 3.5% | 0.6% | 6.9% | |
+| First engine (TF-IDF hybrid) | 90.5% (86.3-94.4) | 4.1% | 0.3% | 7.2% | 67.3 / 23.2 / 9.5% |
+| Before negation work | 90.8% (86.6-94.8) | 5.0% | 0.3% | 6.7% | |
+| Llama 3.1 8B zero-shot | 45.8% (39.2-52.3) | 3.1% | | | |
+| Llama 3.1 8B few-shot | 81.7% (76.1-86.9) | 11.9% | | | |
+| Cosmos 8B few-shot | 78.8% (73.9-83.7) | 14.1% | | | |
+| Dousery ACİL = crit / = soon | 100% / 5.2% | 84.3% / 1.9% | | | |
+
+- **Paired, A minus opponent:** Llama few-shot recall +6.5 (0.0 to +13.1), false crit -9.1
+  (-12.6 to -6.0); Cosmos few-shot +9.5 (+3.3 to +15.7), -11.3 (-15.1 to -7.5); Llama zero-shot
+  +42.5 (+35.3 to +49.7), -0.3 (within chance).
+- **Where A misses (36):** unclear/critical 4/18 caught (vague but alarmed -> unclear/soon;
+  without that cell 92.4%); neuro/critical 58/72 (sudden confusion -> neuro/soon; recovered
+  faint); breathing 68/72, fall/bleeding 52/54, pain 35/36, medication 17/18, emotional and
+  other_symptom 18/18. Calm 84.3%, neutral 90.2%, urgent 90.2%; Haiku texts 85.0%, Sonnet 91.5%.
+- **Calm criticals:** few-shot Llama 68.6%, Cosmos 65.7%, zero-shot Llama 29.4%.
+- Dousery: 552 ACİL, 22 ÇOK ACİL, 43 NORMAL of 624; "112" in 442 answers. Cell accuracy:
+  ours 86.9% (compare.report's TF-IDF), Llama few-shot 68.6%, Cosmos few-shot 63.6%, zero-shot 49.8%.
+- Opponent run: 12.5-20.4 min per engine on the T4s (GPU check passed).
+- **Reading:** across three blind sets the final engine is at 88-90% recall, below the 95% target,
+  with the misses concentrated on two judgment-call lines of the grid (vague-but-alarmed, sudden
+  confusion); with the larger set our recall advantage over the few-shot 8B models is now
+  measurable, and the false-critical advantage holds on every set.
 
 ---
 

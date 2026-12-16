@@ -41,7 +41,12 @@ The veto is a separable module with a trade-off: it costs 2 of 102 real critical
 it) and spares 3 negated and 14 resolved requests a critical rank (9.5% and 18.1% without it).
 It stays on, as frozen before blind scoring; a ward can switch it off, and the demo's log of the
 nurse's "was it really critical?" answers would show in a pilot which setting serves that ward.
-Details: docs/results.md 2.8-2.11 (`python -m triage.stats`).
+A third blind general set (624 texts, three times the critical slots, scored once on the frozen
+weights) gives the final engine **88.2%** recall (83-93%) with 2.8% false criticals; few-shot Llama
+3.1 8B and Turkish Llama 8B catch 81.7% and 78.8% with 11.9% and 14.1% false criticals (paired
+slot bootstrap: our engine +6.5 and +9.5 points recall, -9 and -11 points false criticals).
+Most misses are vague-but-alarmed requests and sudden confusion, both judgment-call lines in the grid.
+Details: docs/results.md 2.8-2.13 (`python -m triage.stats`).
 
 **Voice** was tried with synthetic voices and Whisper only. Real ward audio (elderly, weak or
 accented speech) will be much harder, so we make no claim about voice; it is future work.
