@@ -46,7 +46,11 @@ weights) gives the final engine **88.2%** recall (83-93%) with 2.8% false critic
 3.1 8B and Turkish Llama 8B catch 81.7% and 78.8% with 11.9% and 14.1% false criticals (paired
 slot bootstrap: our engine +6.5 and +9.5 points recall, -9 and -11 points false criticals).
 Most misses are vague-but-alarmed requests and sudden confusion, both judgment-call lines in the grid.
-Details: docs/results.md 2.8-2.13 (`python -m triage.stats`).
+Gemini-written training pairs for these two lines (`--with-boundary-bank`) raise recall on the old
+sets afterwards (95.1/90.2/88.2% → 98.0/92.2/90.5%, about 0.7 points more false criticals), mostly
+on sudden confusion; not blind, since these sets' errors were studied first, so the final engine stays
+as frozen until a new blind set.
+Details: docs/results.md 2.8-2.14 (`python -m triage.stats`).
 
 **Voice** was tried with synthetic voices and Whisper only. Real ward audio (elderly, weak or
 accented speech) will be much harder, so we make no claim about voice; it is future work.
@@ -97,6 +101,8 @@ Text banks (`data/textbank/`) hold Turkish wordings per grid cell, topic and spe
   Scored once, with settings fixed in advance.
 - `train/gemini_negation/`, `dev/gemini_negation/`: Gemini-written contrast groups for training
   and for checking negation fixes (`uv run python -m wardgen.gemini_contrast`).
+- `train/gemini_boundary/`, `dev/gemini_boundary/`: Gemini-written pairs, one message on each side
+  of the soon/critical line for sudden confusion and vague alarm (`uv run python -m wardgen.gemini_boundary`).
 
 Every number in `data/config/ward.yaml` is a labeled assumption. The request grid (categories, urgency
 levels and example topics per cell) lives in `data/config/grid.yaml`.

@@ -648,6 +648,42 @@ data/generated/compare_fresh3 --name opponents_fresh3`):
   confusion); with the larger set our recall advantage over the few-shot 8B models is now
   measurable, and the false-critical advantage holds on every set.
 
+### 2.14 Training pairs for the two hard cells, scored after the fact (2026-12-16)
+
+**Not blind.** The errors of these sets were studied (2.13) before this data was written. The
+final engine stays A as frozen; this shows where a fix acts, and needs a new blind set to be claimed.
+
+Cause (2.13): outside unclear/critical and neuro/critical, A caught 96.4% (dev), 94.4% (fresh_v2)
+and 96.3% (fresh_v3) of criticals. The training data had 6 texts of sudden confusion.
+
+Data: `data/wardgen/gemini_boundary.py` (Gemini 3.5 Flash Lite, prompt from the grid's cell
+definitions only, no test text). Each pair is one writer, tone and spelling, written once on each
+side: new vs sudden confusion, vague distress vs vague alarm. Prompt v2: urgent soon messages also
+ask for someone now; v1's urgent pairs made "hemen" a critical-only word (1 soon / 51 critical) and
+were rewritten. `train/gemini_boundary` 320 texts, `dev/gemini_boundary` 80 texts.
+Training: `--with-boundary-bank`; BERTurk retrained on Kaggle (`ai-nurse-triage-boundary`), replay in
+`probs/<model>+boundary`, the frozen replay untouched.
+
+Development (A vs A + boundary): dev recall 254/272 → 258/272, false criticals 57/848 → 59/848,
+dev neuro 55/64 → 61/64, tone calm criticals 27/28 → 26/28, negated/resolved dev → critical 3/10 →
+2/10 of 127; boundary dev criticals 34/40 caught (soon → critical 6/40).
+
+Old sets, scored afterwards (`experiments/boundary_posthoc_20261216.txt`):
+
+| Engine | fresh recall | fresh_v2 recall | fresh_v3 recall | v3 false crit. | neg_v2 negated / resolved |
+|---|---:|---:|---:|---:|---:|
+| A (frozen) | 95.1% | 90.2% | 88.2% | 2.8% | 6.9% / 6.0% |
+| A + boundary | 98.0% | 92.2% | 90.5% | 3.5% | 6.9% / 5.2% |
+| First engine | 96.1% | 91.2% | 90.5% | 4.1% | 29.3% / 18.1% |
+| First engine + boundary | 98.0% | 93.1% | 91.5% | 4.1% | 28.4% / 18.1% |
+
+fresh_v3 cells, A → A + boundary: neuro 58/72 → 64/72, unclear 4/18 → 6/18, calm criticals 86/102
+→ 87/102; fresh_v2: neuro 22/24 → 24/24, unclear 2/6 → 3/6.
+
+Reading: the gain is in sudden confusion; vague alarm barely moves, because that line is a
+labeling judgement the writers did not share. Cost about 0.7 points of false criticals, none in
+negation. Other critical cells stay at about 96%.
+
 ---
 
 ## 3. Voice results
