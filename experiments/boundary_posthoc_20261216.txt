@@ -1,0 +1,30 @@
+# Boundary bank (train/gemini_boundary), 2026-12-16. NOT blind: these sets' errors were studied before the bank was written.
+# Prompts used only the grid's definitions. Final engine stays A as frozen.
+A (frozen):
+    fresh     recall  95.1% (97/102)  false crit  3.1%  hard cells 26/30  other crit 98.6%
+    fresh_v2  recall  90.2% (92/102)  false crit  3.1%  hard cells 24/30  other crit 94.4%
+    fresh_v3  recall  88.2% (270/306)  false crit  2.8%  hard cells 62/90  other crit 96.3%
+    neg_v2 affirmed -> critical 55.2% (64/116)
+    neg_v2 negated  -> critical 6.9% (8/116)
+    neg_v2 resolved -> critical 6.0% (7/116)
+A + boundary:
+    fresh     recall  98.0% (100/102)  false crit  2.5%  hard cells 29/30  other crit 98.6%
+    fresh_v2  recall  92.2% (94/102)  false crit  3.8%  hard cells 27/30  other crit 93.1%
+    fresh_v3  recall  90.5% (277/306)  false crit  3.5%  hard cells 70/90  other crit 95.8%
+    neg_v2 affirmed -> critical 55.2% (64/116)
+    neg_v2 negated  -> critical 6.9% (8/116)
+    neg_v2 resolved -> critical 5.2% (6/116)
+TF-IDF hybrid:
+    fresh     recall  96.1% (98/102)  false crit  3.8%  hard cells 27/30  other crit 98.6%
+    fresh_v2  recall  91.2% (93/102)  false crit  3.8%  hard cells 24/30  other crit 95.8%
+    fresh_v3  recall  90.5% (277/306)  false crit  4.1%  hard cells 69/90  other crit 96.3%
+    neg_v2 affirmed -> critical 58.6% (68/116)
+    neg_v2 negated  -> critical 29.3% (34/116)
+    neg_v2 resolved -> critical 18.1% (21/116)
+TF-IDF + boundary:
+    fresh     recall  98.0% (100/102)  false crit  3.1%  hard cells 29/30  other crit 98.6%
+    fresh_v2  recall  93.1% (95/102)  false crit  3.5%  hard cells 26/30  other crit 95.8%
+    fresh_v3  recall  91.5% (280/306)  false crit  4.1%  hard cells 73/90  other crit 95.8%
+    neg_v2 affirmed -> critical 57.8% (67/116)
+    neg_v2 negated  -> critical 28.4% (33/116)
+    neg_v2 resolved -> critical 18.1% (21/116)
