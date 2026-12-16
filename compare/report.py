@@ -120,6 +120,10 @@ def main() -> None:
         "test/fresh_v2": [k for k, r in enumerate(rows) if r["bank"] == "test/fresh_v2"],
         **{f"test/fresh_v2: {t}": [k for k, r in enumerate(rows) if r["bank"] == "test/fresh_v2" and r.get("tone") == t]
            for t in ("calm", "neutral", "urgent")},
+        # The third blind general set (2026-12-16): 102 critical slots.
+        "test/fresh_v3": [k for k, r in enumerate(rows) if r["bank"] == "test/fresh_v3"],
+        **{f"test/fresh_v3: {t}": [k for k, r in enumerate(rows) if r["bank"] == "test/fresh_v3" and r.get("tone") == t]
+           for t in ("calm", "neutral", "urgent")},
     }
     for title, idx in subsets.items():
         if not idx:

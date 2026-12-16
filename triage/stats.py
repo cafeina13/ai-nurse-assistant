@@ -44,7 +44,7 @@ ENGINES = {
     "TF-IDF hybrid": ("hybrid-critical:tfidf", None, True, True, True),
     "TF-IDF hybrid, before negation work": ("hybrid-critical:tfidf", None, True, False, False),
 }
-GENERAL = ("test/fresh", "test/fresh_v2")
+GENERAL = ("test/fresh", "test/fresh_v2", "test/fresh_v3")  # fresh_v3: third blind set, 2026-12-16
 NEGATION = ("test/negation", "test/negation_v2")
 REPS = 10_000
 
