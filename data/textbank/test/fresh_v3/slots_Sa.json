@@ -1,0 +1,418 @@
+[
+{
+"slot": "S000",
+"category": "breathing",
+"urgency": "critical",
+"topic": "cannot_breathe",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S001",
+"category": "breathing",
+"urgency": "critical",
+"topic": "cannot_breathe",
+"speaker": "companion",
+"spelling": "ascii"
+},
+{
+"slot": "S002",
+"category": "breathing",
+"urgency": "critical",
+"topic": "cannot_breathe",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "S003",
+"category": "breathing",
+"urgency": "critical",
+"topic": "choking",
+"speaker": "patient",
+"spelling": "casual"
+},
+{
+"slot": "S004",
+"category": "breathing",
+"urgency": "critical",
+"topic": "choking",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "S005",
+"category": "breathing",
+"urgency": "critical",
+"topic": "choking",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S006",
+"category": "breathing",
+"urgency": "critical",
+"topic": "short_of_breath",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S007",
+"category": "breathing",
+"urgency": "critical",
+"topic": "short_of_breath",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S008",
+"category": "breathing",
+"urgency": "critical",
+"topic": "short_of_breath",
+"speaker": "patient",
+"spelling": "casual"
+},
+{
+"slot": "S009",
+"category": "breathing",
+"urgency": "critical",
+"topic": "oxygen_not_reaching",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "S010",
+"category": "breathing",
+"urgency": "critical",
+"topic": "oxygen_not_reaching",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "S011",
+"category": "breathing",
+"urgency": "critical",
+"topic": "oxygen_not_reaching",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S012",
+"category": "breathing",
+"urgency": "soon",
+"topic": "short_of_breath",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S013",
+"category": "breathing",
+"urgency": "soon",
+"topic": "oxygen_not_reaching",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "S014",
+"category": "breathing",
+"urgency": "soon",
+"topic": "wheezing",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S015",
+"category": "breathing",
+"urgency": "routine",
+"topic": "breathing_better",
+"speaker": "patient",
+"spelling": "casual"
+},
+{
+"slot": "S016",
+"category": "breathing",
+"urgency": "routine",
+"topic": "asks_oxygen_off",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S017",
+"category": "pain",
+"urgency": "critical",
+"topic": "chest_pain",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "S018",
+"category": "pain",
+"urgency": "critical",
+"topic": "chest_pain",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "S019",
+"category": "pain",
+"urgency": "critical",
+"topic": "chest_pain",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S020",
+"category": "pain",
+"urgency": "critical",
+"topic": "sudden_severe_headache",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S021",
+"category": "pain",
+"urgency": "critical",
+"topic": "sudden_severe_headache",
+"speaker": "companion",
+"spelling": "ascii"
+},
+{
+"slot": "S022",
+"category": "pain",
+"urgency": "critical",
+"topic": "sudden_severe_headache",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "S023",
+"category": "pain",
+"urgency": "soon",
+"topic": "new_pain",
+"speaker": "patient",
+"spelling": "casual"
+},
+{
+"slot": "S024",
+"category": "pain",
+"urgency": "soon",
+"topic": "worsening_pain",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S025",
+"category": "pain",
+"urgency": "soon",
+"topic": "wants_painkiller",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "S026",
+"category": "pain",
+"urgency": "routine",
+"topic": "pain_resolved",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S027",
+"category": "pain",
+"urgency": "routine",
+"topic": "mild_ache",
+"speaker": "patient",
+"spelling": "casual"
+},
+{
+"slot": "S028",
+"category": "neuro",
+"urgency": "critical",
+"topic": "unresponsive",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S029",
+"category": "neuro",
+"urgency": "critical",
+"topic": "unresponsive",
+"speaker": "companion",
+"spelling": "ascii"
+},
+{
+"slot": "S030",
+"category": "neuro",
+"urgency": "critical",
+"topic": "unresponsive",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "S031",
+"category": "neuro",
+"urgency": "critical",
+"topic": "speech_face_change",
+"speaker": "patient",
+"spelling": "casual"
+},
+{
+"slot": "S032",
+"category": "neuro",
+"urgency": "critical",
+"topic": "speech_face_change",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "S033",
+"category": "neuro",
+"urgency": "critical",
+"topic": "speech_face_change",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S034",
+"category": "neuro",
+"urgency": "critical",
+"topic": "confusion",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S035",
+"category": "neuro",
+"urgency": "critical",
+"topic": "confusion",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "S036",
+"category": "neuro",
+"urgency": "critical",
+"topic": "confusion",
+"speaker": "patient",
+"spelling": "casual"
+},
+{
+"slot": "S037",
+"category": "neuro",
+"urgency": "critical",
+"topic": "dizzy_faint",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "S038",
+"category": "neuro",
+"urgency": "critical",
+"topic": "dizzy_faint",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "S039",
+"category": "neuro",
+"urgency": "critical",
+"topic": "dizzy_faint",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S040",
+"category": "neuro",
+"urgency": "soon",
+"topic": "confusion",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S041",
+"category": "neuro",
+"urgency": "soon",
+"topic": "dizzy_faint",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "S042",
+"category": "neuro",
+"urgency": "routine",
+"topic": "neuro_symptom_passed",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S043",
+"category": "other_symptom",
+"urgency": "critical",
+"topic": "chills_with_confusion",
+"speaker": "patient",
+"spelling": "casual"
+},
+{
+"slot": "S044",
+"category": "other_symptom",
+"urgency": "critical",
+"topic": "chills_with_confusion",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "S045",
+"category": "other_symptom",
+"urgency": "critical",
+"topic": "chills_with_confusion",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S046",
+"category": "other_symptom",
+"urgency": "soon",
+"topic": "nausea_vomiting",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S047",
+"category": "other_symptom",
+"urgency": "soon",
+"topic": "fever_chills",
+"speaker": "patient",
+"spelling": "casual"
+},
+{
+"slot": "S048",
+"category": "other_symptom",
+"urgency": "soon",
+"topic": "diarrhea",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S049",
+"category": "other_symptom",
+"urgency": "routine",
+"topic": "cough",
+"speaker": "patient",
+"spelling": "ascii"
+},
+{
+"slot": "S050",
+"category": "other_symptom",
+"urgency": "routine",
+"topic": "itching",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "S051",
+"category": "other_symptom",
+"urgency": "routine",
+"topic": "runny_nose",
+"speaker": "patient",
+"spelling": "casual"
+}
+]

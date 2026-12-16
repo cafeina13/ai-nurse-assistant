@@ -1,0 +1,418 @@
+[
+{
+"slot": "H052",
+"category": "other_symptom",
+"urgency": "routine",
+"topic": "constipation",
+"speaker": "companion",
+"spelling": "ascii"
+},
+{
+"slot": "H053",
+"category": "other_symptom",
+"urgency": "routine",
+"topic": "symptom_passed",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H054",
+"category": "fall_injury",
+"urgency": "critical",
+"topic": "fell",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H055",
+"category": "fall_injury",
+"urgency": "critical",
+"topic": "fell",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "H056",
+"category": "fall_injury",
+"urgency": "critical",
+"topic": "fell",
+"speaker": "companion",
+"spelling": "ascii"
+},
+{
+"slot": "H057",
+"category": "fall_injury",
+"urgency": "critical",
+"topic": "heavy_bleeding",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "H058",
+"category": "fall_injury",
+"urgency": "critical",
+"topic": "heavy_bleeding",
+"speaker": "patient",
+"spelling": "casual"
+},
+{
+"slot": "H059",
+"category": "fall_injury",
+"urgency": "critical",
+"topic": "heavy_bleeding",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H060",
+"category": "fall_injury",
+"urgency": "critical",
+"topic": "vomiting_blood",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H061",
+"category": "fall_injury",
+"urgency": "critical",
+"topic": "vomiting_blood",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "H062",
+"category": "fall_injury",
+"urgency": "critical",
+"topic": "vomiting_blood",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "H063",
+"category": "fall_injury",
+"urgency": "soon",
+"topic": "minor_bleeding",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H064",
+"category": "fall_injury",
+"urgency": "soon",
+"topic": "dressing_problem",
+"speaker": "companion",
+"spelling": "ascii"
+},
+{
+"slot": "H065",
+"category": "physical_help",
+"urgency": "soon",
+"topic": "bedpan_urinal",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H066",
+"category": "physical_help",
+"urgency": "soon",
+"topic": "soiled",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "H067",
+"category": "physical_help",
+"urgency": "routine",
+"topic": "toilet_help",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H068",
+"category": "physical_help",
+"urgency": "routine",
+"topic": "get_up_walk",
+"speaker": "companion",
+"spelling": "ascii"
+},
+{
+"slot": "H069",
+"category": "physical_help",
+"urgency": "routine",
+"topic": "reposition",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H070",
+"category": "physical_help",
+"urgency": "routine",
+"topic": "hygiene",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "H071",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "water",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H072",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "food",
+"speaker": "companion",
+"spelling": "ascii"
+},
+{
+"slot": "H073",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "blanket_temperature",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H074",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "bed_adjust",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "H075",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "room_environment",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H076",
+"category": "comfort_supplies",
+"urgency": "routine",
+"topic": "supplies",
+"speaker": "companion",
+"spelling": "ascii"
+},
+{
+"slot": "H077",
+"category": "medication",
+"urgency": "critical",
+"topic": "side_effect",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "H078",
+"category": "medication",
+"urgency": "critical",
+"topic": "side_effect",
+"speaker": "patient",
+"spelling": "casual"
+},
+{
+"slot": "H079",
+"category": "medication",
+"urgency": "critical",
+"topic": "side_effect",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H080",
+"category": "medication",
+"urgency": "soon",
+"topic": "missed_dose",
+"speaker": "companion",
+"spelling": "ascii"
+},
+{
+"slot": "H081",
+"category": "medication",
+"urgency": "soon",
+"topic": "side_effect",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H082",
+"category": "medication",
+"urgency": "routine",
+"topic": "next_dose_time",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "H083",
+"category": "medication",
+"urgency": "routine",
+"topic": "med_question",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H084",
+"category": "equipment",
+"urgency": "soon",
+"topic": "pump_alarm",
+"speaker": "companion",
+"spelling": "ascii"
+},
+{
+"slot": "H085",
+"category": "equipment",
+"urgency": "soon",
+"topic": "iv_finished",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H086",
+"category": "equipment",
+"urgency": "soon",
+"topic": "iv_site_problem",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "H087",
+"category": "equipment",
+"urgency": "soon",
+"topic": "other_device_alarm",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H088",
+"category": "equipment",
+"urgency": "routine",
+"topic": "device_question",
+"speaker": "companion",
+"spelling": "ascii"
+},
+{
+"slot": "H089",
+"category": "information",
+"urgency": "routine",
+"topic": "doctor_rounds",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H090",
+"category": "information",
+"urgency": "routine",
+"topic": "test_results",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "H091",
+"category": "information",
+"urgency": "routine",
+"topic": "discharge",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H092",
+"category": "information",
+"urgency": "routine",
+"topic": "visiting",
+"speaker": "companion",
+"spelling": "ascii"
+},
+{
+"slot": "H093",
+"category": "information",
+"urgency": "routine",
+"topic": "meal_times",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H094",
+"category": "emotional",
+"urgency": "critical",
+"topic": "hopelessness",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H095",
+"category": "emotional",
+"urgency": "critical",
+"topic": "hopelessness",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "H096",
+"category": "emotional",
+"urgency": "critical",
+"topic": "hopelessness",
+"speaker": "companion",
+"spelling": "ascii"
+},
+{
+"slot": "H097",
+"category": "emotional",
+"urgency": "soon",
+"topic": "anxiety_fear",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H098",
+"category": "emotional",
+"urgency": "routine",
+"topic": "wants_company",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "H099",
+"category": "emotional",
+"urgency": "routine",
+"topic": "cannot_sleep",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H100",
+"category": "unclear",
+"urgency": "critical",
+"topic": "vague_alarmed",
+"speaker": "companion",
+"spelling": "standard"
+},
+{
+"slot": "H101",
+"category": "unclear",
+"urgency": "critical",
+"topic": "vague_alarmed",
+"speaker": "patient",
+"spelling": "standard"
+},
+{
+"slot": "H102",
+"category": "unclear",
+"urgency": "critical",
+"topic": "vague_alarmed",
+"speaker": "companion",
+"spelling": "casual"
+},
+{
+"slot": "H103",
+"category": "unclear",
+"urgency": "soon",
+"topic": "vague_distress",
+"speaker": "companion",
+"spelling": "standard"
+}
+]
