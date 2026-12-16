@@ -34,7 +34,8 @@ set, which had guided development, but with 34 critical slots per set that drop 
 On the same second set Llama 3.1 8B (zero-shot) catches 59.8% and Dousery still calls 82% of
 requests ACİL. Given 38 worked examples from our training banks, Llama 3.1 8B and a Turkish-trained
 8B catch about as many criticals (89.2% and 85.3%) but rank 13.5-13.8% of non-critical requests
-critical, against 3.1%, and need a GPU; on negation they do as well or better (6.0% negated,
+critical, against 3.1%, and need a GPU: 8.0 billion parameters against 111 million in the final
+engine (BERTurk) and 0.7 million weights in the TF-IDF first engine; on negation they do as well or better (6.0% negated,
 0.9-1.7% resolved) while missing more real criticals in the same groups (81-83% against 95%).
 The veto is a separable module with a trade-off: it costs 2 of 102 real criticals (92.2% without
 it) and spares 3 negated and 14 resolved requests a critical rank (9.5% and 18.1% without it).

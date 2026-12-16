@@ -565,8 +565,10 @@ lost; 3 negated and 14 resolved false criticals spared). For the record, A witho
 
 ### 2.12 Stronger but light opponents: few-shot 8B models (2026-12-16)
 
-An outside review called zero-shot Llama an easy opponent. Same weight class as our engine (8B,
-4-bit GGUF, temperature 0, Kaggle T4): Llama 3.1 8B few-shot, and ytu-ce-cosmos
+An outside review called zero-shot Llama an easy opponent. The smallest common size of open
+instruction-tuned models (8B, 4-bit GGUF, temperature 0, Kaggle T4); for scale, our final engine's
+BERTurk uncased has 110.6M parameters (8.03B / 110.6M = 73x) and the first engine's TF-IDF
+logistic regression 0.68M weights (28 cells x 24,413 features): Llama 3.1 8B few-shot, and ytu-ce-cosmos
 Turkish-Llama-8b-Instruct-v0.1 (Llama 3 8B further trained on Turkish; Q4_K_M from its authors)
 zero-shot and few-shot. Few-shot = the zero-shot prompt plus 38 worked examples as earlier chat
 turns (`compare/fewshot.json`, `python -m compare.prompts`): training-bank texts only, by a rule
