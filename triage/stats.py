@@ -11,9 +11,10 @@ test sets, text by text, and reports for each:
   - the same with the negation veto switched off, to show what the veto costs and gains;
   - on the negation sets, negated -> critical also for the groups whose affirmed request is
     critical (64 of 116).
-  - for the main system (A with the veto off, chosen 2026-12-16), the bootstrap of the drop from
-    the first to the second fresh set, its missed criticals, and on the development set only how
-    the ring cutoff (Settings.interrupt_above) trades criticals that ring against false interrupts.
+  - the bootstrap of the drop from the first to the second fresh set for A, B and A without the
+    veto, every engine's missed criticals, and for the final engine (A as frozen, with the veto) on
+    the development set only how the ring cutoff (Settings.interrupt_above) trades criticals that
+    ring against false interrupts.
 Nothing here tunes anything: settings are the frozen ones from docs/results.md 2.9.
 """
 
@@ -27,7 +28,7 @@ from triage.evaluate import EXPERIMENTS_DIR, load_examples, split_dev
 from triage.models import StatusModel, make_model
 from triage.pipeline import URGENCY_RANK, Settings, Triage
 
-MAIN = "A without veto"  # the main system (user decision 2026-12-16); the veto is an optional module
+MAIN = "A"  # the final engine: setting A as frozen before blind scoring, veto on
 RING_CUTOFFS = (0.5, 0.6, 0.7, 0.8, 0.9, 0.95)
 import triage.rules as triage_rules
 from triage.rules import load_rules
@@ -175,7 +176,7 @@ def main() -> None:
                              **{b: negation(triage, b) for b in NEGATION}}
             print(f"done: {label}")
     # Is the drop from the first to the second fresh set more than chance? Bootstrap the difference.
-    for label, (name, veto) in {"A": ("A", 0.3), "B": ("B", 0.5), MAIN: ("A", None)}.items():
+    for label, (name, veto) in {"A": ("A", 0.3), "B": ("B", 0.5), "A without veto": ("A", None)}.items():
         spec, _, tone, negbank, aware = ENGINES[name]
         triage = build(spec, veto, tone, negbank, aware)
         if label == MAIN:
