@@ -1,0 +1,551 @@
+{
+ "Llama 3.1 8B few-shot": {
+  "test/fresh final engine minus opponent": {
+   "critical_recall": {
+    "ours_minus_opponent": 0.049,
+    "slot_bootstrap_95": [
+     -0.0294,
+     0.1275
+    ]
+   },
+   "false_critical": {
+    "ours_minus_opponent": -0.0912,
+    "slot_bootstrap_95": [
+     -0.1258,
+     -0.0566
+    ]
+   }
+  },
+  "test/fresh": {
+   "critical_recall": {
+    "k": 92,
+    "n": 102,
+    "rate": 0.902,
+    "wilson": [
+     0.8289,
+     0.9459
+    ],
+    "slot_bootstrap": [
+     0.8333,
+     0.9608
+    ]
+   },
+   "false_critical": {
+    "k": 39,
+    "n": 318,
+    "rate": 0.1226,
+    "wilson": [
+     0.091,
+     0.1633
+    ],
+    "slot_bootstrap": [
+     0.0849,
+     0.1635
+    ]
+   },
+   "critical_recall_calm": {
+    "k": 29,
+    "n": 34,
+    "rate": 0.8529,
+    "wilson": [
+     0.6987,
+     0.9355
+    ],
+    "slot_bootstrap": [
+     0.7353,
+     0.9706
+    ]
+   }
+  },
+  "test/fresh_v2 final engine minus opponent": {
+   "critical_recall": {
+    "ours_minus_opponent": 0.0098,
+    "slot_bootstrap_95": [
+     -0.0784,
+     0.098
+    ]
+   },
+   "false_critical": {
+    "ours_minus_opponent": -0.1038,
+    "slot_bootstrap_95": [
+     -0.1384,
+     -0.0723
+    ]
+   }
+  },
+  "test/fresh_v2": {
+   "critical_recall": {
+    "k": 91,
+    "n": 102,
+    "rate": 0.8922,
+    "wilson": [
+     0.8171,
+     0.9387
+    ],
+    "slot_bootstrap": [
+     0.8235,
+     0.951
+    ]
+   },
+   "false_critical": {
+    "k": 43,
+    "n": 318,
+    "rate": 0.1352,
+    "wilson": [
+     0.102,
+     0.1772
+    ],
+    "slot_bootstrap": [
+     0.1006,
+     0.173
+    ]
+   },
+   "critical_recall_calm": {
+    "k": 27,
+    "n": 34,
+    "rate": 0.7941,
+    "wilson": [
+     0.632,
+     0.8965
+    ],
+    "slot_bootstrap": [
+     0.6471,
+     0.9118
+    ]
+   }
+  },
+  "test/negation_v2": {
+   "affirmed_recall": {
+    "k": 53,
+    "n": 64,
+    "rate": 0.8281,
+    "wilson": [
+     0.7179,
+     0.9012
+    ],
+    "slot_bootstrap": [
+     0.7344,
+     0.9062
+    ]
+   },
+   "negated_to_critical": {
+    "k": 7,
+    "n": 116,
+    "rate": 0.0603,
+    "wilson": [
+     0.0295,
+     0.1193
+    ],
+    "slot_bootstrap": [
+     0.0172,
+     0.1034
+    ]
+   },
+   "negated_to_critical_in_critical_groups": {
+    "k": 3,
+    "n": 64,
+    "rate": 0.0469,
+    "wilson": [
+     0.0161,
+     0.129
+    ],
+    "slot_bootstrap": [
+     0.0,
+     0.1094
+    ]
+   },
+   "resolved_to_critical": {
+    "k": 1,
+    "n": 116,
+    "rate": 0.0086,
+    "wilson": [
+     0.0015,
+     0.0472
+    ],
+    "slot_bootstrap": [
+     0.0,
+     0.0259
+    ]
+   },
+   "resolved_to_critical_in_critical_groups": {
+    "k": 0,
+    "n": 64,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.0566
+    ],
+    "slot_bootstrap": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "Turkish Llama 8B (Cosmos) zero-shot": {
+  "test/fresh final engine minus opponent": {
+   "critical_recall": {
+    "ours_minus_opponent": 0.5882,
+    "slot_bootstrap_95": [
+     0.4706,
+     0.7059
+    ]
+   },
+   "false_critical": {
+    "ours_minus_opponent": 0.0189,
+    "slot_bootstrap_95": [
+     -0.0063,
+     0.0472
+    ]
+   }
+  },
+  "test/fresh": {
+   "critical_recall": {
+    "k": 37,
+    "n": 102,
+    "rate": 0.3627,
+    "wilson": [
+     0.276,
+     0.4595
+    ],
+    "slot_bootstrap": [
+     0.2451,
+     0.4804
+    ]
+   },
+   "false_critical": {
+    "k": 4,
+    "n": 318,
+    "rate": 0.0126,
+    "wilson": [
+     0.0049,
+     0.0319
+    ],
+    "slot_bootstrap": [
+     0.0031,
+     0.0252
+    ]
+   },
+   "critical_recall_calm": {
+    "k": 10,
+    "n": 34,
+    "rate": 0.2941,
+    "wilson": [
+     0.1683,
+     0.4617
+    ],
+    "slot_bootstrap": [
+     0.1471,
+     0.4412
+    ]
+   }
+  },
+  "test/fresh_v2 final engine minus opponent": {
+   "critical_recall": {
+    "ours_minus_opponent": 0.5686,
+    "slot_bootstrap_95": [
+     0.4412,
+     0.6863
+    ]
+   },
+   "false_critical": {
+    "ours_minus_opponent": 0.0094,
+    "slot_bootstrap_95": [
+     -0.0126,
+     0.0314
+    ]
+   }
+  },
+  "test/fresh_v2": {
+   "critical_recall": {
+    "k": 34,
+    "n": 102,
+    "rate": 0.3333,
+    "wilson": [
+     0.2494,
+     0.4294
+    ],
+    "slot_bootstrap": [
+     0.2353,
+     0.4412
+    ]
+   },
+   "false_critical": {
+    "k": 7,
+    "n": 318,
+    "rate": 0.022,
+    "wilson": [
+     0.0107,
+     0.0447
+    ],
+    "slot_bootstrap": [
+     0.0063,
+     0.0377
+    ]
+   },
+   "critical_recall_calm": {
+    "k": 5,
+    "n": 34,
+    "rate": 0.1471,
+    "wilson": [
+     0.0645,
+     0.3013
+    ],
+    "slot_bootstrap": [
+     0.0294,
+     0.2647
+    ]
+   }
+  },
+  "test/negation_v2": {
+   "affirmed_recall": {
+    "k": 25,
+    "n": 64,
+    "rate": 0.3906,
+    "wilson": [
+     0.2806,
+     0.5131
+    ],
+    "slot_bootstrap": [
+     0.2656,
+     0.5156
+    ]
+   },
+   "negated_to_critical": {
+    "k": 4,
+    "n": 116,
+    "rate": 0.0345,
+    "wilson": [
+     0.0135,
+     0.0853
+    ],
+    "slot_bootstrap": [
+     0.0086,
+     0.069
+    ]
+   },
+   "negated_to_critical_in_critical_groups": {
+    "k": 2,
+    "n": 64,
+    "rate": 0.0312,
+    "wilson": [
+     0.0086,
+     0.107
+    ],
+    "slot_bootstrap": [
+     0.0,
+     0.0781
+    ]
+   },
+   "resolved_to_critical": {
+    "k": 0,
+    "n": 116,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.0321
+    ],
+    "slot_bootstrap": [
+     0.0,
+     0.0
+    ]
+   },
+   "resolved_to_critical_in_critical_groups": {
+    "k": 0,
+    "n": 64,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.0566
+    ],
+    "slot_bootstrap": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "Turkish Llama 8B (Cosmos) few-shot": {
+  "test/fresh final engine minus opponent": {
+   "critical_recall": {
+    "ours_minus_opponent": 0.0588,
+    "slot_bootstrap_95": [
+     -0.0294,
+     0.1471
+    ]
+   },
+   "false_critical": {
+    "ours_minus_opponent": -0.0943,
+    "slot_bootstrap_95": [
+     -0.1384,
+     -0.0535
+    ]
+   }
+  },
+  "test/fresh": {
+   "critical_recall": {
+    "k": 91,
+    "n": 102,
+    "rate": 0.8922,
+    "wilson": [
+     0.8171,
+     0.9387
+    ],
+    "slot_bootstrap": [
+     0.8137,
+     0.9608
+    ]
+   },
+   "false_critical": {
+    "k": 40,
+    "n": 318,
+    "rate": 0.1258,
+    "wilson": [
+     0.0937,
+     0.1668
+    ],
+    "slot_bootstrap": [
+     0.0849,
+     0.173
+    ]
+   },
+   "critical_recall_calm": {
+    "k": 30,
+    "n": 34,
+    "rate": 0.8824,
+    "wilson": [
+     0.7338,
+     0.9533
+    ],
+    "slot_bootstrap": [
+     0.7647,
+     0.9706
+    ]
+   }
+  },
+  "test/fresh_v2 final engine minus opponent": {
+   "critical_recall": {
+    "ours_minus_opponent": 0.049,
+    "slot_bootstrap_95": [
+     -0.0588,
+     0.1569
+    ]
+   },
+   "false_critical": {
+    "ours_minus_opponent": -0.1069,
+    "slot_bootstrap_95": [
+     -0.1415,
+     -0.0723
+    ]
+   }
+  },
+  "test/fresh_v2": {
+   "critical_recall": {
+    "k": 87,
+    "n": 102,
+    "rate": 0.8529,
+    "wilson": [
+     0.7715,
+     0.9088
+    ],
+    "slot_bootstrap": [
+     0.7745,
+     0.9216
+    ]
+   },
+   "false_critical": {
+    "k": 44,
+    "n": 318,
+    "rate": 0.1384,
+    "wilson": [
+     0.1047,
+     0.1807
+    ],
+    "slot_bootstrap": [
+     0.1038,
+     0.1761
+    ]
+   },
+   "critical_recall_calm": {
+    "k": 25,
+    "n": 34,
+    "rate": 0.7353,
+    "wilson": [
+     0.5688,
+     0.854
+    ],
+    "slot_bootstrap": [
+     0.5882,
+     0.8824
+    ]
+   }
+  },
+  "test/negation_v2": {
+   "affirmed_recall": {
+    "k": 52,
+    "n": 64,
+    "rate": 0.8125,
+    "wilson": [
+     0.7003,
+     0.8894
+    ],
+    "slot_bootstrap": [
+     0.7188,
+     0.9062
+    ]
+   },
+   "negated_to_critical": {
+    "k": 7,
+    "n": 116,
+    "rate": 0.0603,
+    "wilson": [
+     0.0295,
+     0.1193
+    ],
+    "slot_bootstrap": [
+     0.0172,
+     0.1034
+    ]
+   },
+   "negated_to_critical_in_critical_groups": {
+    "k": 4,
+    "n": 64,
+    "rate": 0.0625,
+    "wilson": [
+     0.0246,
+     0.15
+    ],
+    "slot_bootstrap": [
+     0.0156,
+     0.125
+    ]
+   },
+   "resolved_to_critical": {
+    "k": 2,
+    "n": 116,
+    "rate": 0.0172,
+    "wilson": [
+     0.0047,
+     0.0607
+    ],
+    "slot_bootstrap": [
+     0.0,
+     0.0431
+    ]
+   },
+   "resolved_to_critical_in_critical_groups": {
+    "k": 1,
+    "n": 64,
+    "rate": 0.0156,
+    "wilson": [
+     0.0028,
+     0.0833
+    ],
+    "slot_bootstrap": [
+     0.0,
+     0.0469
+    ]
+   }
+  }
+ }
+}

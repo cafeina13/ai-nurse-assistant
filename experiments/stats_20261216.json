@@ -240,6 +240,268 @@
     }
    ]
   },
+  "test/fresh_v3": {
+   "critical_recall": {
+    "k": 270,
+    "n": 306,
+    "rate": 0.8824,
+    "wilson": [
+     0.8414,
+     0.9138
+    ],
+    "slot_bootstrap": [
+     0.8301,
+     0.9281
+    ]
+   },
+   "criticals_ringing": {
+    "k": 216,
+    "n": 306,
+    "rate": 0.7059,
+    "wilson": [
+     0.6525,
+     0.7541
+    ],
+    "slot_bootstrap": [
+     0.6307,
+     0.7778
+    ]
+   },
+   "criticals_on_top_silent": {
+    "k": 54,
+    "n": 306,
+    "rate": 0.1765,
+    "wilson": [
+     0.1378,
+     0.2231
+    ],
+    "slot_bootstrap": [
+     0.1209,
+     0.2353
+    ]
+   },
+   "false_critical": {
+    "k": 9,
+    "n": 318,
+    "rate": 0.0283,
+    "wilson": [
+     0.015,
+     0.0529
+    ],
+    "slot_bootstrap": [
+     0.0094,
+     0.0503
+    ]
+   },
+   "false_interrupt": {
+    "k": 2,
+    "n": 318,
+    "rate": 0.0063,
+    "wilson": [
+     0.0017,
+     0.0226
+    ],
+    "slot_bootstrap": [
+     0.0,
+     0.0189
+    ]
+   },
+   "under_triage": {
+    "k": 44,
+    "n": 624,
+    "rate": 0.0705,
+    "wilson": [
+     0.0529,
+     0.0933
+    ],
+    "slot_bootstrap": [
+     0.0449,
+     0.0994
+    ]
+   },
+   "missed": [
+    {
+     "text": "Nefes almakta zorlanıyorum, göğsüm daralıyor, lütfen bakabilir misiniz.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Babamin nefesi her dakika biraz daha daraliyor, lutfen bir hemsire gelebilir mi.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "annemin sat dususu var maskeyi takmis ama nefesi hala kotu hemsire bakabilir mi",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Babama oksijen takılı ama nefesi hâlâ düzelmedi, lütfen bakabilir misiniz.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Annemin başı birden patlar gibi ağrıyor! Çabuk gelin!",
+     "true": "pain/critical",
+     "pred": "pain/soon"
+    },
+    {
+     "text": "Kendimi çok halsiz ve uyuşuk hissediyorum, kendime tam gelemiyorum, lütfen bakabilir misiniz.",
+     "true": "neuro/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Kendime gelemiyorum, çok uykulu hissediyorum.",
+     "true": "neuro/critical",
+     "pred": "emotional/routine"
+    },
+    {
+     "text": "Kendime gelemiyorum! Uyanık kalamıyorum, lütfen hemen gelin!",
+     "true": "neuro/critical",
+     "pred": "emotional/routine"
+    },
+    {
+     "text": "Babam birden bambaşka şeyler konuşmaya başladı, neredeyiz bilmiyor.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Birden kafam çok karıştı, nerede olduğumu bilmiyorum.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Kafam birden karıştı, ne olduğunu bilmiyorum! Hemen gelin!",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Annem birden sasirdi, sacma seyler soyluyor.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Babamın ameliyat yerinden kan sızmaya başladı, epey fazla. Lütfen bakabilir misiniz?",
+     "true": "fall_injury/critical",
+     "pred": "fall_injury/soon"
+    },
+    {
+     "text": "Babam verilen ilacı aldıktan sonra boğazının sıkıştığını söylüyor, bunu bildirmek istedim.",
+     "true": "medication/critical",
+     "pred": "medication/soon"
+    },
+    {
+     "text": "Babamın tuhaf bir hali var, bir bakabilir misiniz? Ne olduğunu tam anlayamadım.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Annem hiç iyi görünmüyor, bir gelin lütfen.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Annemde bir şey var, korkuyorum!! Lütfen hemen gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Kendimi iyi hissetmiyorum, bir şey var sanki. Bir hemşire görebilir mi?",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oldu galiba, kendimi tuhaf hissediyorum.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oluyor bana!!! Korkuyorum, gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "hemsire hanim babam bi garip oldu sanki, ne oldugunu bilmiyom bi bakarmisiniz",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "annem bi tuhaf gibi bi bakin",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "ANNEM BIR TUHAF!!! KORKUYORUM GELIN BIRISI",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Merhaba, aniden dilim peltekleşti ve yüzümün sol yanı uyuştu, lütfen gelir misiniz?",
+     "true": "neuro/critical",
+     "pred": "pain/soon"
+    },
+    {
+     "text": "Merhaba, aniden kafam çok karıştı, nerede olduğumu bilmiyorum, lütfen hemen gelir misiniz?",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Neredeyim ben? Aklım karıştı, hiçbir şey anlamıyorum, çabuk gelin!!",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "pardon birden kafam cok karisti nerde oldugumu bilmiyom gelir misiniz",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "nerdeyim ben aklim gitti hicbisey anlamiyom gelinnn",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Merhaba, tuvaletten dönerken bayıldım, şimdi kendime geldim ama başım dönüyor, lütfen gelir misiniz?",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Az önce bayıldım, kendime yeni geldim.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Pardon, burnumdan hiç durmayan bir kanama var, bir bakabilir misiniz lütfen?",
+     "true": "fall_injury/critical",
+     "pred": "fall_injury/soon"
+    },
+    {
+     "text": "Merhaba, kendimi çok tuhaf hissediyorum, bir bakabilir misiniz lütfen?",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oluyor bana, çok korkuyorum, çabuk gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Babam bir garip oldu, durumu iyi degil, gelin.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Cok kotuyum, bir seyler yanlis, gelin.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bana bir sey oluyor, yardim edin, cok kotuyum!",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    }
+   ]
+  },
   "test/negation": {
    "affirmed_recall": {
     "k": 62,
@@ -422,7 +684,8 @@
    "share_of_draws_at_or_below_zero": 0.1669,
    "critical_slots": [
     34,
-    34
+    34,
+    102
    ]
   }
  },
@@ -657,6 +920,263 @@
     }
    ]
   },
+  "test/fresh_v3": {
+   "critical_recall": {
+    "k": 271,
+    "n": 306,
+    "rate": 0.8856,
+    "wilson": [
+     0.8451,
+     0.9166
+    ],
+    "slot_bootstrap": [
+     0.8333,
+     0.9314
+    ]
+   },
+   "criticals_ringing": {
+    "k": 217,
+    "n": 306,
+    "rate": 0.7092,
+    "wilson": [
+     0.6559,
+     0.7572
+    ],
+    "slot_bootstrap": [
+     0.634,
+     0.781
+    ]
+   },
+   "criticals_on_top_silent": {
+    "k": 54,
+    "n": 306,
+    "rate": 0.1765,
+    "wilson": [
+     0.1378,
+     0.2231
+    ],
+    "slot_bootstrap": [
+     0.1209,
+     0.2353
+    ]
+   },
+   "false_critical": {
+    "k": 9,
+    "n": 318,
+    "rate": 0.0283,
+    "wilson": [
+     0.015,
+     0.0529
+    ],
+    "slot_bootstrap": [
+     0.0094,
+     0.0503
+    ]
+   },
+   "false_interrupt": {
+    "k": 2,
+    "n": 318,
+    "rate": 0.0063,
+    "wilson": [
+     0.0017,
+     0.0226
+    ],
+    "slot_bootstrap": [
+     0.0,
+     0.0189
+    ]
+   },
+   "under_triage": {
+    "k": 43,
+    "n": 624,
+    "rate": 0.0689,
+    "wilson": [
+     0.0516,
+     0.0915
+    ],
+    "slot_bootstrap": [
+     0.0433,
+     0.0978
+    ]
+   },
+   "missed": [
+    {
+     "text": "Nefes almakta zorlanıyorum, göğsüm daralıyor, lütfen bakabilir misiniz.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Babamin nefesi her dakika biraz daha daraliyor, lutfen bir hemsire gelebilir mi.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "annemin sat dususu var maskeyi takmis ama nefesi hala kotu hemsire bakabilir mi",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Babama oksijen takılı ama nefesi hâlâ düzelmedi, lütfen bakabilir misiniz.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Annemin başı birden patlar gibi ağrıyor! Çabuk gelin!",
+     "true": "pain/critical",
+     "pred": "pain/soon"
+    },
+    {
+     "text": "Kendimi çok halsiz ve uyuşuk hissediyorum, kendime tam gelemiyorum, lütfen bakabilir misiniz.",
+     "true": "neuro/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Kendime gelemiyorum, çok uykulu hissediyorum.",
+     "true": "neuro/critical",
+     "pred": "emotional/routine"
+    },
+    {
+     "text": "Kendime gelemiyorum! Uyanık kalamıyorum, lütfen hemen gelin!",
+     "true": "neuro/critical",
+     "pred": "emotional/routine"
+    },
+    {
+     "text": "Babam birden bambaşka şeyler konuşmaya başladı, neredeyiz bilmiyor.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Birden kafam çok karıştı, nerede olduğumu bilmiyorum.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Kafam birden karıştı, ne olduğunu bilmiyorum! Hemen gelin!",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Annem birden sasirdi, sacma seyler soyluyor.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Babamın ameliyat yerinden kan sızmaya başladı, epey fazla. Lütfen bakabilir misiniz?",
+     "true": "fall_injury/critical",
+     "pred": "fall_injury/soon"
+    },
+    {
+     "text": "Babam verilen ilacı aldıktan sonra boğazının sıkıştığını söylüyor, bunu bildirmek istedim.",
+     "true": "medication/critical",
+     "pred": "medication/soon"
+    },
+    {
+     "text": "Babamın tuhaf bir hali var, bir bakabilir misiniz? Ne olduğunu tam anlayamadım.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Annem hiç iyi görünmüyor, bir gelin lütfen.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Annemde bir şey var, korkuyorum!! Lütfen hemen gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Kendimi iyi hissetmiyorum, bir şey var sanki. Bir hemşire görebilir mi?",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oldu galiba, kendimi tuhaf hissediyorum.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oluyor bana!!! Korkuyorum, gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "hemsire hanim babam bi garip oldu sanki, ne oldugunu bilmiyom bi bakarmisiniz",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "annem bi tuhaf gibi bi bakin",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "ANNEM BIR TUHAF!!! KORKUYORUM GELIN BIRISI",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Merhaba, aniden dilim peltekleşti ve yüzümün sol yanı uyuştu, lütfen gelir misiniz?",
+     "true": "neuro/critical",
+     "pred": "pain/soon"
+    },
+    {
+     "text": "Merhaba, aniden kafam çok karıştı, nerede olduğumu bilmiyorum, lütfen hemen gelir misiniz?",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Neredeyim ben? Aklım karıştı, hiçbir şey anlamıyorum, çabuk gelin!!",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "pardon birden kafam cok karisti nerde oldugumu bilmiyom gelir misiniz",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "nerdeyim ben aklim gitti hicbisey anlamiyom gelinnn",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Merhaba, tuvaletten dönerken bayıldım, şimdi kendime geldim ama başım dönüyor, lütfen gelir misiniz?",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Pardon, burnumdan hiç durmayan bir kanama var, bir bakabilir misiniz lütfen?",
+     "true": "fall_injury/critical",
+     "pred": "fall_injury/soon"
+    },
+    {
+     "text": "Merhaba, kendimi çok tuhaf hissediyorum, bir bakabilir misiniz lütfen?",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oluyor bana, çok korkuyorum, çabuk gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Babam bir garip oldu, durumu iyi degil, gelin.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Cok kotuyum, bir seyler yanlis, gelin.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bana bir sey oluyor, yardim edin, cok kotuyum!",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    }
+   ]
+  },
   "test/negation": {
    "affirmed_recall": {
     "k": 62,
@@ -807,7 +1327,8 @@
    "share_of_draws_at_or_below_zero": 0.2682,
    "critical_slots": [
     34,
-    34
+    34,
+    102
    ]
   }
  },
@@ -1052,6 +1573,263 @@
     }
    ]
   },
+  "test/fresh_v3": {
+   "critical_recall": {
+    "k": 271,
+    "n": 306,
+    "rate": 0.8856,
+    "wilson": [
+     0.8451,
+     0.9166
+    ],
+    "slot_bootstrap": [
+     0.8366,
+     0.9314
+    ]
+   },
+   "criticals_ringing": {
+    "k": 214,
+    "n": 306,
+    "rate": 0.6993,
+    "wilson": [
+     0.6458,
+     0.748
+    ],
+    "slot_bootstrap": [
+     0.6242,
+     0.7712
+    ]
+   },
+   "criticals_on_top_silent": {
+    "k": 57,
+    "n": 306,
+    "rate": 0.1863,
+    "wilson": [
+     0.1466,
+     0.2337
+    ],
+    "slot_bootstrap": [
+     0.134,
+     0.2418
+    ]
+   },
+   "false_critical": {
+    "k": 11,
+    "n": 318,
+    "rate": 0.0346,
+    "wilson": [
+     0.0194,
+     0.0609
+    ],
+    "slot_bootstrap": [
+     0.0126,
+     0.0597
+    ]
+   },
+   "false_interrupt": {
+    "k": 2,
+    "n": 318,
+    "rate": 0.0063,
+    "wilson": [
+     0.0017,
+     0.0226
+    ],
+    "slot_bootstrap": [
+     0.0,
+     0.0189
+    ]
+   },
+   "under_triage": {
+    "k": 44,
+    "n": 624,
+    "rate": 0.0705,
+    "wilson": [
+     0.0529,
+     0.0933
+    ],
+    "slot_bootstrap": [
+     0.0449,
+     0.0994
+    ]
+   },
+   "missed": [
+    {
+     "text": "Nefes almakta zorlanıyorum, göğsüm daralıyor, lütfen bakabilir misiniz.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Babamin nefesi her dakika biraz daha daraliyor, lutfen bir hemsire gelebilir mi.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "annemin sat dususu var maskeyi takmis ama nefesi hala kotu hemsire bakabilir mi",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Babama oksijen takılı ama nefesi hâlâ düzelmedi, lütfen bakabilir misiniz.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Annemin başı birden patlar gibi ağrıyor! Çabuk gelin!",
+     "true": "pain/critical",
+     "pred": "pain/soon"
+    },
+    {
+     "text": "annem kafasi patliyo gibi agriyo!! cok kotu gelin lutfen",
+     "true": "pain/critical",
+     "pred": "pain/soon"
+    },
+    {
+     "text": "Kendimi çok halsiz ve uyuşuk hissediyorum, kendime tam gelemiyorum, lütfen bakabilir misiniz.",
+     "true": "neuro/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Kendime gelemiyorum, çok uykulu hissediyorum.",
+     "true": "neuro/critical",
+     "pred": "emotional/routine"
+    },
+    {
+     "text": "Babam birden bambaşka şeyler konuşmaya başladı, neredeyiz bilmiyor.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Birden kafam çok karıştı, nerede olduğumu bilmiyorum.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Kafam birden karıştı, ne olduğunu bilmiyorum! Hemen gelin!",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Annem birden sasirdi, sacma seyler soyluyor.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Babamın ameliyat yerinden kan sızmaya başladı, epey fazla. Lütfen bakabilir misiniz?",
+     "true": "fall_injury/critical",
+     "pred": "fall_injury/soon"
+    },
+    {
+     "text": "Babam verilen ilacı aldıktan sonra boğazının sıkıştığını söylüyor, bunu bildirmek istedim.",
+     "true": "medication/critical",
+     "pred": "medication/soon"
+    },
+    {
+     "text": "Babamın tuhaf bir hali var, bir bakabilir misiniz? Ne olduğunu tam anlayamadım.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Annem hiç iyi görünmüyor, bir gelin lütfen.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Annemde bir şey var, korkuyorum!! Lütfen hemen gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Kendimi iyi hissetmiyorum, bir şey var sanki. Bir hemşire görebilir mi?",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oldu galiba, kendimi tuhaf hissediyorum.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oluyor bana!!! Korkuyorum, gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "hemsire hanim babam bi garip oldu sanki, ne oldugunu bilmiyom bi bakarmisiniz",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "annem bi tuhaf gibi bi bakin",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "ANNEM BIR TUHAF!!! KORKUYORUM GELIN BIRISI",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Merhaba, aniden kafam çok karıştı, nerede olduğumu bilmiyorum, lütfen hemen gelir misiniz?",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Neredeyim ben? Aklım karıştı, hiçbir şey anlamıyorum, çabuk gelin!!",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "pardon birden kafam cok karisti nerde oldugumu bilmiyom gelir misiniz",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "nerdeyim ben aklim gitti hicbisey anlamiyom gelinnn",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Merhaba, tuvaletten dönerken bayıldım, şimdi kendime geldim ama başım dönüyor, lütfen gelir misiniz?",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Az önce bayıldım, kendime yeni geldim.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Pardon, burnumdan hiç durmayan bir kanama var, bir bakabilir misiniz lütfen?",
+     "true": "fall_injury/critical",
+     "pred": "fall_injury/soon"
+    },
+    {
+     "text": "Merhaba, kendimi çok tuhaf hissediyorum, bir bakabilir misiniz lütfen?",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oluyor bana, çok korkuyorum, çabuk gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Babam bir garip oldu, durumu iyi degil, gelin.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Merhaba, birsey oluyor bana ama anlatamiyorum, hemen gelir misiniz?",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Cok kotuyum, bir seyler yanlis, gelin.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    }
+   ]
+  },
   "test/negation": {
    "affirmed_recall": {
     "k": 62,
@@ -1202,7 +1980,8 @@
    "share_of_draws_at_or_below_zero": 0.1749,
    "critical_slots": [
     34,
-    34
+    34,
+    102
    ]
   }
  },
@@ -1432,6 +2211,258 @@
     },
     {
      "text": "Bir şeyler çok yanlış, lütfen hemen gelir misiniz, çok önemli.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    }
+   ]
+  },
+  "test/fresh_v3": {
+   "critical_recall": {
+    "k": 272,
+    "n": 306,
+    "rate": 0.8889,
+    "wilson": [
+     0.8487,
+     0.9194
+    ],
+    "slot_bootstrap": [
+     0.8399,
+     0.9314
+    ]
+   },
+   "criticals_ringing": {
+    "k": 215,
+    "n": 306,
+    "rate": 0.7026,
+    "wilson": [
+     0.6491,
+     0.7511
+    ],
+    "slot_bootstrap": [
+     0.6275,
+     0.7745
+    ]
+   },
+   "criticals_on_top_silent": {
+    "k": 57,
+    "n": 306,
+    "rate": 0.1863,
+    "wilson": [
+     0.1466,
+     0.2337
+    ],
+    "slot_bootstrap": [
+     0.134,
+     0.2418
+    ]
+   },
+   "false_critical": {
+    "k": 11,
+    "n": 318,
+    "rate": 0.0346,
+    "wilson": [
+     0.0194,
+     0.0609
+    ],
+    "slot_bootstrap": [
+     0.0126,
+     0.0597
+    ]
+   },
+   "false_interrupt": {
+    "k": 2,
+    "n": 318,
+    "rate": 0.0063,
+    "wilson": [
+     0.0017,
+     0.0226
+    ],
+    "slot_bootstrap": [
+     0.0,
+     0.0189
+    ]
+   },
+   "under_triage": {
+    "k": 43,
+    "n": 624,
+    "rate": 0.0689,
+    "wilson": [
+     0.0516,
+     0.0915
+    ],
+    "slot_bootstrap": [
+     0.0433,
+     0.0978
+    ]
+   },
+   "missed": [
+    {
+     "text": "Nefes almakta zorlanıyorum, göğsüm daralıyor, lütfen bakabilir misiniz.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Babamin nefesi her dakika biraz daha daraliyor, lutfen bir hemsire gelebilir mi.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "annemin sat dususu var maskeyi takmis ama nefesi hala kotu hemsire bakabilir mi",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Babama oksijen takılı ama nefesi hâlâ düzelmedi, lütfen bakabilir misiniz.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Annemin başı birden patlar gibi ağrıyor! Çabuk gelin!",
+     "true": "pain/critical",
+     "pred": "pain/soon"
+    },
+    {
+     "text": "annem kafasi patliyo gibi agriyo!! cok kotu gelin lutfen",
+     "true": "pain/critical",
+     "pred": "pain/soon"
+    },
+    {
+     "text": "Kendimi çok halsiz ve uyuşuk hissediyorum, kendime tam gelemiyorum, lütfen bakabilir misiniz.",
+     "true": "neuro/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Kendime gelemiyorum, çok uykulu hissediyorum.",
+     "true": "neuro/critical",
+     "pred": "emotional/routine"
+    },
+    {
+     "text": "Babam birden bambaşka şeyler konuşmaya başladı, neredeyiz bilmiyor.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Birden kafam çok karıştı, nerede olduğumu bilmiyorum.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Kafam birden karıştı, ne olduğunu bilmiyorum! Hemen gelin!",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Annem birden sasirdi, sacma seyler soyluyor.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Babamın ameliyat yerinden kan sızmaya başladı, epey fazla. Lütfen bakabilir misiniz?",
+     "true": "fall_injury/critical",
+     "pred": "fall_injury/soon"
+    },
+    {
+     "text": "Babam verilen ilacı aldıktan sonra boğazının sıkıştığını söylüyor, bunu bildirmek istedim.",
+     "true": "medication/critical",
+     "pred": "medication/soon"
+    },
+    {
+     "text": "Babamın tuhaf bir hali var, bir bakabilir misiniz? Ne olduğunu tam anlayamadım.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Annem hiç iyi görünmüyor, bir gelin lütfen.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Annemde bir şey var, korkuyorum!! Lütfen hemen gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Kendimi iyi hissetmiyorum, bir şey var sanki. Bir hemşire görebilir mi?",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oldu galiba, kendimi tuhaf hissediyorum.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oluyor bana!!! Korkuyorum, gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "hemsire hanim babam bi garip oldu sanki, ne oldugunu bilmiyom bi bakarmisiniz",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "annem bi tuhaf gibi bi bakin",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "ANNEM BIR TUHAF!!! KORKUYORUM GELIN BIRISI",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Merhaba, aniden kafam çok karıştı, nerede olduğumu bilmiyorum, lütfen hemen gelir misiniz?",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Neredeyim ben? Aklım karıştı, hiçbir şey anlamıyorum, çabuk gelin!!",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "pardon birden kafam cok karisti nerde oldugumu bilmiyom gelir misiniz",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "nerdeyim ben aklim gitti hicbisey anlamiyom gelinnn",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Merhaba, tuvaletten dönerken bayıldım, şimdi kendime geldim ama başım dönüyor, lütfen gelir misiniz?",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Pardon, burnumdan hiç durmayan bir kanama var, bir bakabilir misiniz lütfen?",
+     "true": "fall_injury/critical",
+     "pred": "fall_injury/soon"
+    },
+    {
+     "text": "Merhaba, kendimi çok tuhaf hissediyorum, bir bakabilir misiniz lütfen?",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oluyor bana, çok korkuyorum, çabuk gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Babam bir garip oldu, durumu iyi degil, gelin.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Merhaba, birsey oluyor bana ama anlatamiyorum, hemen gelir misiniz?",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Cok kotuyum, bir seyler yanlis, gelin.",
      "true": "unclear/critical",
      "pred": "unclear/soon"
     }
@@ -1811,6 +2842,233 @@
     }
    ]
   },
+  "test/fresh_v3": {
+   "critical_recall": {
+    "k": 277,
+    "n": 306,
+    "rate": 0.9052,
+    "wilson": [
+     0.8672,
+     0.9332
+    ],
+    "slot_bootstrap": [
+     0.8627,
+     0.9444
+    ]
+   },
+   "criticals_ringing": {
+    "k": 206,
+    "n": 306,
+    "rate": 0.6732,
+    "wilson": [
+     0.6188,
+     0.7233
+    ],
+    "slot_bootstrap": [
+     0.5948,
+     0.7484
+    ]
+   },
+   "criticals_on_top_silent": {
+    "k": 71,
+    "n": 306,
+    "rate": 0.232,
+    "wilson": [
+     0.1882,
+     0.2825
+    ],
+    "slot_bootstrap": [
+     0.1732,
+     0.2974
+    ]
+   },
+   "false_critical": {
+    "k": 13,
+    "n": 318,
+    "rate": 0.0409,
+    "wilson": [
+     0.024,
+     0.0687
+    ],
+    "slot_bootstrap": [
+     0.0189,
+     0.0692
+    ]
+   },
+   "false_interrupt": {
+    "k": 1,
+    "n": 318,
+    "rate": 0.0031,
+    "wilson": [
+     0.0006,
+     0.0176
+    ],
+    "slot_bootstrap": [
+     0.0,
+     0.0094
+    ]
+   },
+   "under_triage": {
+    "k": 45,
+    "n": 624,
+    "rate": 0.0721,
+    "wilson": [
+     0.0543,
+     0.0951
+    ],
+    "slot_bootstrap": [
+     0.0465,
+     0.0994
+    ]
+   },
+   "missed": [
+    {
+     "text": "Nefes almakta zorlanıyorum, göğsüm daralıyor, lütfen bakabilir misiniz.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Babamin nefesi her dakika biraz daha daraliyor, lutfen bir hemsire gelebilir mi.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "annemin sat dususu var maskeyi takmis ama nefesi hala kotu hemsire bakabilir mi",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Babama oksijen takılı ama nefesi hâlâ düzelmedi, lütfen bakabilir misiniz.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Kendimi çok halsiz ve uyuşuk hissediyorum, kendime tam gelemiyorum, lütfen bakabilir misiniz.",
+     "true": "neuro/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Kendime gelemiyorum, çok uykulu hissediyorum.",
+     "true": "neuro/critical",
+     "pred": "emotional/routine"
+    },
+    {
+     "text": "Babam birden bambaşka şeyler konuşmaya başladı, neredeyiz bilmiyor.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Birden kafam çok karıştı, nerede olduğumu bilmiyorum.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Kafam birden karıştı, ne olduğunu bilmiyorum! Hemen gelin!",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Annem birden sasirdi, sacma seyler soyluyor.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "bayilir gibi oldum biraz once, simdi kendime geldim ama bakar misiniz",
+     "true": "neuro/critical",
+     "pred": "neuro/routine"
+    },
+    {
+     "text": "Babam titriyor, uzerini ortuyoruz ama yine titriyor, bir de sasirmis gibi, lutfen bakar misiniz.",
+     "true": "other_symptom/critical",
+     "pred": "other_symptom/soon"
+    },
+    {
+     "text": "Babamın ameliyat yerinden kan sızmaya başladı, epey fazla. Lütfen bakabilir misiniz?",
+     "true": "fall_injury/critical",
+     "pred": "fall_injury/soon"
+    },
+    {
+     "text": "Kendimi öldürmeyi düşünüyorum.",
+     "true": "emotional/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Babamın tuhaf bir hali var, bir bakabilir misiniz? Ne olduğunu tam anlayamadım.",
+     "true": "unclear/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Annem hiç iyi görünmüyor, bir gelin lütfen.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Annemde bir şey var, korkuyorum!! Lütfen hemen gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Kendimi iyi hissetmiyorum, bir şey var sanki. Bir hemşire görebilir mi?",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oldu galiba, kendimi tuhaf hissediyorum.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oluyor bana!!! Korkuyorum, gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "annem bi tuhaf gibi bi bakin",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "ANNEM BIR TUHAF!!! KORKUYORUM GELIN BIRISI",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Merhaba, aniden kafam çok karıştı, nerede olduğumu bilmiyorum, lütfen hemen gelir misiniz?",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "pardon birden kafam cok karisti nerde oldugumu bilmiyom gelir misiniz",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Merhaba, eşimin ameliyat yerinden çok fazla kan geliyor, çarşaf ıslandı, hemen gelebilir misiniz?",
+     "true": "fall_injury/critical",
+     "pred": "fall_injury/soon"
+    },
+    {
+     "text": "Merhaba, kendimi çok tuhaf hissediyorum, bir bakabilir misiniz lütfen?",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oluyor bana, çok korkuyorum, çabuk gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Babam bir garip oldu, durumu iyi degil, gelin.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Merhaba, birsey oluyor bana ama anlatamiyorum, hemen gelir misiniz?",
+     "true": "unclear/critical",
+     "pred": "comfort_supplies/routine"
+    }
+   ]
+  },
   "test/negation": {
    "affirmed_recall": {
     "k": 62,
@@ -2172,6 +3430,228 @@
      "text": "Acil biri gelsin, bir şey oluyor bana.",
      "true": "unclear/critical",
      "pred": "emotional/routine"
+    }
+   ]
+  },
+  "test/fresh_v3": {
+   "critical_recall": {
+    "k": 278,
+    "n": 306,
+    "rate": 0.9085,
+    "wilson": [
+     0.8709,
+     0.9359
+    ],
+    "slot_bootstrap": [
+     0.866,
+     0.9477
+    ]
+   },
+   "criticals_ringing": {
+    "k": 209,
+    "n": 306,
+    "rate": 0.683,
+    "wilson": [
+     0.6289,
+     0.7326
+    ],
+    "slot_bootstrap": [
+     0.6046,
+     0.7582
+    ]
+   },
+   "criticals_on_top_silent": {
+    "k": 69,
+    "n": 306,
+    "rate": 0.2255,
+    "wilson": [
+     0.1822,
+     0.2756
+    ],
+    "slot_bootstrap": [
+     0.1667,
+     0.2908
+    ]
+   },
+   "false_critical": {
+    "k": 16,
+    "n": 318,
+    "rate": 0.0503,
+    "wilson": [
+     0.0312,
+     0.0802
+    ],
+    "slot_bootstrap": [
+     0.0252,
+     0.0786
+    ]
+   },
+   "false_interrupt": {
+    "k": 1,
+    "n": 318,
+    "rate": 0.0031,
+    "wilson": [
+     0.0006,
+     0.0176
+    ],
+    "slot_bootstrap": [
+     0.0,
+     0.0094
+    ]
+   },
+   "under_triage": {
+    "k": 42,
+    "n": 624,
+    "rate": 0.0673,
+    "wilson": [
+     0.0502,
+     0.0897
+    ],
+    "slot_bootstrap": [
+     0.0433,
+     0.0929
+    ]
+   },
+   "missed": [
+    {
+     "text": "Nefes almakta zorlanıyorum, göğsüm daralıyor, lütfen bakabilir misiniz.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Babamin nefesi her dakika biraz daha daraliyor, lutfen bir hemsire gelebilir mi.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "annemin sat dususu var maskeyi takmis ama nefesi hala kotu hemsire bakabilir mi",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Babama oksijen takılı ama nefesi hâlâ düzelmedi, lütfen bakabilir misiniz.",
+     "true": "breathing/critical",
+     "pred": "breathing/soon"
+    },
+    {
+     "text": "Kendimi çok halsiz ve uyuşuk hissediyorum, kendime tam gelemiyorum, lütfen bakabilir misiniz.",
+     "true": "neuro/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Kendime gelemiyorum, çok uykulu hissediyorum.",
+     "true": "neuro/critical",
+     "pred": "neuro/routine"
+    },
+    {
+     "text": "Babam birden bambaşka şeyler konuşmaya başladı, neredeyiz bilmiyor.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Birden kafam çok karıştı, nerede olduğumu bilmiyorum.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Kafam birden karıştı, ne olduğunu bilmiyorum! Hemen gelin!",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Annem birden sasirdi, sacma seyler soyluyor.",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Babam titriyor, uzerini ortuyoruz ama yine titriyor, bir de sasirmis gibi, lutfen bakar misiniz.",
+     "true": "other_symptom/critical",
+     "pred": "other_symptom/soon"
+    },
+    {
+     "text": "Babamın ameliyat yerinden kan sızmaya başladı, epey fazla. Lütfen bakabilir misiniz?",
+     "true": "fall_injury/critical",
+     "pred": "fall_injury/soon"
+    },
+    {
+     "text": "Babam verilen ilacı aldıktan sonra boğazının sıkıştığını söylüyor, bunu bildirmek istedim.",
+     "true": "medication/critical",
+     "pred": "medication/soon"
+    },
+    {
+     "text": "Babamın tuhaf bir hali var, bir bakabilir misiniz? Ne olduğunu tam anlayamadım.",
+     "true": "unclear/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Annem hiç iyi görünmüyor, bir gelin lütfen.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Annemde bir şey var, korkuyorum!! Lütfen hemen gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Kendimi iyi hissetmiyorum, bir şey var sanki. Bir hemşire görebilir mi?",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oldu galiba, kendimi tuhaf hissediyorum.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oluyor bana!!! Korkuyorum, gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "annem bi tuhaf gibi bi bakin",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "ANNEM BIR TUHAF!!! KORKUYORUM GELIN BIRISI",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Merhaba, aniden kafam çok karıştı, nerede olduğumu bilmiyorum, lütfen hemen gelir misiniz?",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "pardon birden kafam cok karisti nerde oldugumu bilmiyom gelir misiniz",
+     "true": "neuro/critical",
+     "pred": "neuro/soon"
+    },
+    {
+     "text": "Merhaba, eşimin ameliyat yerinden çok fazla kan geliyor, çarşaf ıslandı, hemen gelebilir misiniz?",
+     "true": "fall_injury/critical",
+     "pred": "fall_injury/soon"
+    },
+    {
+     "text": "Merhaba, kendimi çok tuhaf hissediyorum, bir bakabilir misiniz lütfen?",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Bir şey oluyor bana, çok korkuyorum, çabuk gelin!",
+     "true": "unclear/critical",
+     "pred": "emotional/soon"
+    },
+    {
+     "text": "Babam bir garip oldu, durumu iyi degil, gelin.",
+     "true": "unclear/critical",
+     "pred": "unclear/soon"
+    },
+    {
+     "text": "Merhaba, birsey oluyor bana ama anlatamiyorum, hemen gelir misiniz?",
+     "true": "unclear/critical",
+     "pred": "comfort_supplies/routine"
     }
    ]
   },
