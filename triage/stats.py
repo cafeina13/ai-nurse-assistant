@@ -11,6 +11,9 @@ test sets, text by text, and reports for each:
   - the same with the negation veto switched off, to show what the veto costs and gains;
   - on the negation sets, negated -> critical also for the groups whose affirmed request is
     critical (64 of 116).
+  - for the main system (A with the veto off, chosen 2026-12-16), the bootstrap of the drop from
+    the first to the second fresh set, its missed criticals, and on the development set only how
+    the ring cutoff (Settings.interrupt_above) trades criticals that ring against false interrupts.
 Nothing here tunes anything: settings are the frozen ones from docs/results.md 2.9.
 """
 
@@ -23,6 +26,9 @@ from datetime import date
 from triage.evaluate import EXPERIMENTS_DIR, load_examples, split_dev
 from triage.models import StatusModel, make_model
 from triage.pipeline import URGENCY_RANK, Settings, Triage
+
+MAIN = "A without veto"  # the main system (user decision 2026-12-16); the veto is an optional module
+RING_CUTOFFS = (0.5, 0.6, 0.7, 0.8, 0.9, 0.95)
 import triage.rules as triage_rules
 from triage.rules import load_rules
 from wardgen.textbank import TEXTBANK_DIR
@@ -116,6 +122,8 @@ def general(triage: Triage, bank: str) -> dict:
         "false_interrupt": rate([(c, r.interrupt) for c, r in other]),
         "under_triage": rate([(c, URGENCY_RANK[r.urgency] < URGENCY_RANK[e.urgency])
                               for e, c, r in zip(ex, ids, res)]),
+        "missed": [{"text": e.text, "true": e.cell, "pred": r.cell}
+                   for e, r in zip(ex, res) if e.urgency == "critical" and r.urgency != "critical"],
     }
 
 
@@ -132,6 +140,27 @@ def negation(triage: Triage, bank: str) -> dict:
             [(c, r.urgency == "critical") for e, c, r in rows if e.group in affirmed_critical])
         out[f"{v}_labelled_critical_by_design"] = sum(
             1 for e in ex if e.variant == v and e.urgency == "critical")
+        rank = {(e.group, e.variant): URGENCY_RANK[r.urgency] for e, r in zip(ex, res)}
+        groups = sorted({e.group for e in ex if (e.group, "affirmed") in rank and (e.group, v) in rank})
+        out[f"{v}_inversions"] = sum(rank[(g, v)] > rank[(g, "affirmed")] for g in groups) / len(groups)
+    return out
+
+
+def ring_sweep(triage: Triage) -> dict:
+    """Development set only: criticals that ring, sit silent on top, and false interrupts per cutoff."""
+    _, dev = split_dev(load_examples("train/gemini"))
+    saved, out = triage.settings, {}
+    for cut in RING_CUTOFFS:
+        triage.settings = Settings(interrupt_above=cut, veto_below=saved.veto_below,
+                                   status_above=saved.status_above)
+        res = triage.run_many([e.text for e in dev])
+        crit = [r for e, r in zip(dev, res) if e.urgency == "critical"]
+        other = [r for e, r in zip(dev, res) if e.urgency != "critical"]
+        out[str(cut)] = {"ring": round(sum(r.interrupt for r in crit) / len(crit), 4),
+                         "silent_on_top": round(sum(r.urgency == "critical" and not r.interrupt
+                                                    for r in crit) / len(crit), 4),
+                         "false_interrupt": round(sum(r.interrupt for r in other) / len(other), 4)}
+    triage.settings = saved
     return out
 
 
@@ -146,8 +175,11 @@ def main() -> None:
                              **{b: negation(triage, b) for b in NEGATION}}
             print(f"done: {label}")
     # Is the drop from the first to the second fresh set more than chance? Bootstrap the difference.
-    for label in ("A", "B"):
-        triage = build(*ENGINES[label])
+    for label, (name, veto) in {"A": ("A", 0.3), "B": ("B", 0.5), MAIN: ("A", None)}.items():
+        spec, _, tone, negbank, aware = ENGINES[name]
+        triage = build(spec, veto, tone, negbank, aware)
+        if label == MAIN:
+            report[label]["ring_cutoff_on_dev"] = ring_sweep(triage)
         draws, sets = [], []
         for bank in GENERAL:
             ex, ids = load_examples(bank), cluster_ids(bank)
