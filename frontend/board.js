@@ -56,10 +56,18 @@ function protocolText(reason) {
   return shown.length ? `protokol: ${shown.join(" + ")}` : "protokol: tanınmadı";
 }
 
-function reasonText(reasons) {
-  // "model: pain/soon (0.91)" -> "model %91" (Turkish puts the percent sign first)
+function modelText(cell, p, cardCell) {
+  // "model: pain/soon (0.91)" -> "model %91" (Turkish puts the percent sign first). When another
+  // layer changed the cell, the percentage belongs to the model's own answer, so name that too.
+  const percent = `%${Math.round(p * 100)}`;
+  if (cell === cardCell) return `model ${percent}`;
+  const [category, urgency] = cell.split("/");
+  return `model: ${CATEGORY[category] || category}, ${(URGENCY[urgency] || urgency).toLowerCase()} ${percent}`;
+}
+
+function reasonText(reasons, cardCell) {
   return reasons.map((r) => r.startsWith("protocol: ") ? protocolText(r) : r)
-                .map((r) => r.replace(/^model: \S+ \(([\d.]+)\)$/, (_, p) => `model %${Math.round(p * 100)}`)
+                .map((r) => r.replace(/^model: (\S+) \(([\d.]+)\)$/, (_, cell, p) => modelText(cell, p, cardCell))
                            .replace(/^rule: /, "kural: ")
                            .replace(/^button: /, "buton: ")
                            .replace(/^context: cannot walk alone$/, "tek başına yürüyemiyor"))
@@ -95,7 +103,7 @@ function renderCard(card) {
     el("div", { class: "where" }, `Oda ${card.room}`, el("small", {}, `Yatak ${card.bed} · ${card.patient}`)),
     el("div", { class: "what" }, badges,
       el("div", { class: "text" }, card.text),
-      el("div", { class: "meta" }, el("span", { class: "wait" }, waitText(card)), status, " · ", reasonText(card.reasons))),
+      el("div", { class: "meta" }, el("span", { class: "wait" }, waitText(card)), status, " · ", reasonText(card.reasons, card.cell))),
     actions);
 }
 

@@ -53,7 +53,9 @@ class Settings:
 @dataclass
 class TriageResult:
     cell: str
-    confidence: float | None  # the model's probability for its cell; None for buttons
+    # The model's probability for its cell (a fixed value when the protocol overrode the
+    # classifier); None for buttons.
+    confidence: float | None
     reasons: list[str] = field(default_factory=list)
     uncertain: bool = False
     interrupt: bool = False
@@ -109,7 +111,9 @@ class Triage:
                    status: dict[str, float] | None = None) -> TriageResult:
         model_cell, confidence = max(proba.items(), key=lambda kv: kv[1])
         model_critical = model_cell.endswith("/critical")
-        result = TriageResult(model_cell, confidence, [f"model: {model_cell} ({confidence:.2f})"])
+        # The reason names the classifier's own answer, also when the protocol overrode it.
+        own_cell, own_confidence = getattr(proba, "classifier", (model_cell, confidence))
+        result = TriageResult(model_cell, confidence, [f"model: {own_cell} ({own_confidence:.2f})"])
         if hasattr(self.model, "explain"):  # the protocol can say which line and facts decided
             result.reasons.append(f"protocol: {self.model.explain(text)}")
         hits = find_hits(text, self.rules)

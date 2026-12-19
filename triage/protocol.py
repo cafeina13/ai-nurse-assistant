@@ -115,6 +115,15 @@ URGENCY_RANK = {"routine": 0, "soon": 1, "critical": 2}
 PROTOCOL_ONLY_CONFIDENCE = 0.6
 
 
+class Overridden(dict):
+    """Probabilities after the protocol overrode the classifier. The confidence in them is a
+    fixed setting, so `classifier` keeps what the classifier itself said, for the reason line."""
+
+    def __init__(self, proba: dict[str, float], classifier: tuple[str, float]):
+        super().__init__(proba)
+        self.classifier = classifier
+
+
 class HybridModel:
     """A learned classifier and the protocol together; `mode` says how they combine.
 
@@ -162,7 +171,8 @@ class HybridModel:
             if take:
                 confidence = (PROTOCOL_ONLY_CONFIDENCE if _urgency(p_cell) == "critical"
                               else max(learned.get(p_cell, 0.0), 0.5))
-                out.append({p_cell: confidence, model_cell: min(learned[model_cell], confidence - 0.01)})
+                out.append(Overridden({p_cell: confidence, model_cell: min(learned[model_cell], confidence - 0.01)},
+                                      classifier=(model_cell, learned[model_cell])))
             else:
                 out.append(learned)
         return out

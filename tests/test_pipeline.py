@@ -113,3 +113,13 @@ def test_veto_lowers_a_fall_or_bleeding_only_when_it_did_not_happen():
 def test_veto_is_off_by_default():
     triage = Triage(FixedModel("breathing/critical", 0.9), veto=FixedModel("breathing/routine", 0.97))
     assert triage.run("nefesim daralmıyor").cell == "breathing/critical"
+
+
+def test_protocol_override_keeps_the_classifiers_own_answer_in_the_reason():
+    from triage.protocol import PROTOCOL_ONLY_CONFIDENCE, HybridModel
+    inner = FixedModel("other_symptom/soon", 0.83)
+    inner.settings = {}
+    result = Triage(HybridModel(inner, mode="critical"), rules=[]).run("koyu renkli kustum, kahve telvesi gibi")
+    assert result.cell == "fall_injury/critical" and not result.interrupt
+    assert result.confidence == PROTOCOL_ONLY_CONFIDENCE  # still below the ringing threshold
+    assert result.reasons[0] == "model: other_symptom/soon (0.83)"
