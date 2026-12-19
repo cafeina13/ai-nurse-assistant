@@ -499,7 +499,7 @@ bootstrap over slots (a fresh slot's three tones, a negation group's three varia
 - **fresh -> fresh_v2 drop is within chance.** A: 95.1% -> 90.2%; slot-bootstrap interval of
   the difference -3.9 to +13.7 points, 17% of draws at or below zero (34 critical slots per set).
   Earlier wording ("the old fresh number was optimistic by five points") overstated it.
-- **Criticals that ring (A, fresh_v2):** 67.7% ring, 22.6% top the board silently, 9.8% missed.
+- **Criticals that ring (A, fresh_v2):** 67.6% ring, 22.5% top the board silently, 9.8% missed.
   Under-triage 4.0%.
 - **Veto trade-off:** -2 of 102 real criticals on fresh_v2, no change in false criticals there;
   on negation_v2 it spares 3/116 negated and 14/116 resolved from critical. Recommendation:
@@ -541,8 +541,8 @@ lost; 3 negated and 14 resolved false criticals spared). For the record, A witho
 - **Missed criticals (8):** three vague-but-alarmed (unclear/critical), breathlessness worsening
   under oxygen, bleeding stitches, sudden worst-ever headache, a faint partly recovered from,
   sudden disorientation.
-- **A as frozen (with veto), fresh_v2:** recall 90.2% (82.3-96.1), under-triage 4.0%; 67.7% of
-  criticals ring, 22.6% silent on top, 9.8% missed; drop from fresh -3.9 to +13.7 points (17% of
+- **A as frozen (with veto), fresh_v2:** recall 90.2% (82.3-96.1), under-triage 4.0%; 67.6% of
+  criticals ring, 22.5% silent on top, 9.8% missed; drop from fresh -3.9 to +13.7 points (17% of
   draws at or below zero); negation_v2 inversions 0% negated, 0.9% resolved; 8/64 negated in
   critical groups. Ten misses: the eight above plus "Annemin nefes darlığı hızla kötüleşiyor" and
   "BABAM İYİ DEĞİL, HİÇ İYİ GÖRÜNMÜYOR, HEMEN GELİN!!" (the veto read "değil" as negation).
@@ -592,7 +592,7 @@ intervals `python -m compare.opponent_stats ...` (`experiments/opponents_2026121
   criticals caught in the same groups against 95.3%.
 - Turkish training alone did not help: Cosmos zero-shot is more cautious than Llama zero-shot.
 - Cell accuracy on fresh: Llama few-shot 73.8%, Cosmos few-shot 69.3%, Cosmos zero-shot 53.1%
-  (ours 87.1%). Speed: ~1 s/text on a T4 GPU; our first engine ~2 ms/text on a laptop CPU.
+  (ours 87.1%). Speed: ~1 s/text on a T4 GPU; our first engine ~2 ms/text in batches on a laptop CPU (one at a time: 2.15).
 - Paired slot bootstrap, final engine (A) minus opponent (`experiments/opponents_paired_20261216.json`):
   Llama few-shot recall +4.9 (-2.9 to +12.8) on fresh, +1.0 (-7.8 to +9.8) on fresh_v2; false crit
   -9.1 (-12.6 to -5.7) and -10.4 (-13.8 to -7.2). Cosmos few-shot recall +5.9 / +4.9 (both within
@@ -683,6 +683,43 @@ fresh_v3 cells, A → A + boundary: neuro 58/72 → 64/72, unclear 4/18 → 6/18
 Reading: the gain is in sudden confusion; vague alarm barely moves, because that line is a
 labeling judgement the writers did not share. Cost about 0.7 points of false criticals, none in
 negation. Other critical cells stay at about 96%.
+
+### 2.15 After-the-fact checks asked for by two reviews of the paper (2026-12-20)
+
+**Not blind, nothing tuned, final engine unchanged.** Records: `experiments/posthoc_20261220.json`
+(`python -m triage.posthoc`), `experiments/latency_20261220.json` (`triage/latency.py`).
+
+**Lower cutoff** (a request is also critical when BERTurk gives all critical cells together >= cut;
+recall / false criticals):
+
+| Cut | dev | fresh_v2 | fresh_v3 | neg_v2 negated |
+|---|---:|---:|---:|---:|
+| as frozen | 93.4 / 6.7% | 90.2 / 3.1% | 88.2 / 2.8% | 6.9% |
+| 0.3 | 95.2 / 7.2% | 93.1 / 4.1% | 90.2 / 3.5% | 8.6% |
+| 0.2 | 97.4 / 8.4% | 95.1 / 5.3% | 91.2 / 4.7% | 11.2% |
+| 0.1 | 98.5 / 10.4% | 96.1 / 7.5% | 95.1 / 9.4% | 12.9% |
+
+**Layers, veto off** (recall / false criticals, fresh_v2 then fresh_v3):
+
+| Layers | BERTurk | TF-IDF |
+|---|---:|---:|
+| classifier alone | 77.5 / 1.6%, 71.9 / 1.6% | 77.5 / 1.9%, 76.1 / 2.2% |
+| + rules | 82.4 / 2.5%, 79.7 / 1.6% | 79.4 / 2.8%, 82.0 / 2.5% |
+| + protocol | 92.2 / 2.8%, 88.6 / 2.8% | 91.2 / 3.5%, 90.5 / 3.8% |
+| + both | 92.2 / 3.1%, 88.6 / 2.8% | 91.2 / 3.8%, 90.5 / 4.1% |
+
+- The protocol carries the recall. The 51 rules add none on top of it on the blind sets; they decide
+  sound: without them 39.2 / 37.3% of criticals ring instead of 67.6 / 70.6% (false interrupts 0.3 / 0%
+  instead of 1.3 / 0.6%).
+- **Final minus first engine**, paired slots: recall -1.0, -1.0, -2.3 points (v3: -4.9 to +0.3), false
+  criticals -0.6, -0.6, -1.3. Nothing established; the final engine's gain is negation.
+- **Speed**, one request at a time, laptop CPU (i7-12650H): first engine 4.9 ms median, final engine
+  120 ms (95th percentile 155 ms), with the frozen weights: same cell as the replay on 420/420.
+- All language-model answers in every run were valid JSON with a valid urgency.
+- **Demo engine**: trained without the negation bank (tone bank only), so it is not exactly the
+  first engine of 2.11. A card raised by the protocol shows a fixed "model %60", not the
+  classifier's own confidence.
+- Reference [4] (PMR-Bench) was revised on arXiv on 2026-12-15 (new title, 20,101 pairs); updated.
 
 ---
 

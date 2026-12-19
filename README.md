@@ -6,7 +6,11 @@ the bedside ("nefes alamıyorum", "su alabilir miyim"); the engine sorts it into
 It sorts and flags; it never diagnoses, never advises patients and never asks them follow-up
 questions. Synthetic data only; not validated by nurses.
 
-**Results** (first fresh test set, 420 texts written blind to the design):
+This is a proof of concept on synthetic text: the labels follow our own guide and no nurse has checked
+them. The final engine's blind numbers are **90.2%** and **88.2%** critical recall with about 3% false
+criticals (below); the table is the first fresh set, blind when first scored, later used for development.
+
+**Results** (first fresh test set, 420 texts; TF-IDF first engine):
 
 | Engine | Critical recall | False criticals |
 |---|---:|---:|
@@ -34,7 +38,7 @@ set, which had guided development, but with 34 critical slots per set that drop 
 On the same second set Llama 3.1 8B (zero-shot) catches 59.8% and Dousery still calls 82% of
 requests ACİL. Given 38 worked examples from our training banks, Llama 3.1 8B and a Turkish-trained
 8B catch about as many criticals (89.2% and 85.3%) but rank 13.5-13.8% of non-critical requests
-critical, against 3.1%, and need a GPU: 8.0 billion parameters against 111 million in the final
+critical, against 3.1%, with 73 times the parameters: 8.0 billion parameters against 111 million in the final
 engine (BERTurk) and 0.7 million weights in the TF-IDF first engine; on negation they do as well or better (6.0% negated,
 0.9-1.7% resolved) while missing more real criticals in the same groups (81-83% against 95%).
 The veto is a separable module with a trade-off: it costs 2 of 102 real criticals (92.2% without
@@ -47,10 +51,14 @@ weights) gives the final engine **88.2%** recall (83-93%) with 2.8% false critic
 slot bootstrap: our engine +6.5 and +9.5 points recall, -9 and -11 points false criticals).
 Most misses are vague-but-alarmed requests and sudden confusion, both judgment-call lines in the grid.
 Gemini-written training pairs for these two lines (`--with-boundary-bank`) raise recall on the old
-sets afterwards (95.1/90.2/88.2% → 98.0/92.2/90.5%, about 0.7 points more false criticals), mostly
+sets afterwards (95.1/90.2/88.2% → 98.0/92.2/90.5%, 0.6-0.7 points more false criticals on the last two), mostly
 on sudden confusion; not blind, since these sets' errors were studied first, so the final engine stays
 as frozen until a new blind set.
-Details: docs/results.md 2.8-2.14 (`python -m triage.stats`).
+After-the-fact checks (`python -m triage.posthoc`): the protocol brings 9-12 points of recall on the blind
+sets, the 51 safety rules none on top of it, but they let about twice as many criticals ring; a lower
+cutoff reaches 95% recall at 5.3% and 9.4% false criticals. One request takes about 120 ms in the final
+engine and 5 ms in the first one on a laptop CPU (`triage/latency.py`).
+Details: docs/results.md 2.8-2.15 (`python -m triage.stats`).
 
 **Voice** was tried with synthetic voices and Whisper only. Real ward audio (elderly, weak or
 accented speech) will be much harder, so we make no claim about voice; it is future work.
@@ -60,8 +68,9 @@ accented speech) will be much harder, so we make no claim about voice; it is fut
 - [docs/literature.md](docs/literature.md): literature review (English and Turkish triage, nurse calls, negation)
 - [docs/paper/](docs/paper/): the course paper in the journal template; edit `paper.md`, then
   `uv run python docs/paper/build.py --template <template.docx>` rebuilds `paper.docx` and
-  `uv run --with reportlab python docs/paper/build_pdf.py` rebuilds `paper.pdf` in the same layout
-  (Windows Times New Roman fonts; tables that do not fit move to the top of the next column)
+  `uv run --with reportlab --with pillow python docs/paper/build_pdf.py` rebuilds `paper.pdf` in the same layout
+  (Windows Times New Roman fonts; tables and figures that do not fit move to the top of the next
+  column); `docs/paper/figures.py` draws the figures
 
 ## Setup
 
