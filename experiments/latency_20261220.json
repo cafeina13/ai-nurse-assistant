@@ -1,0 +1,15 @@
+{
+ "machine": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+ "torch_threads": 10,
+ "bank": "test/fresh_v2",
+ "texts": 420,
+ "first engine (TF-IDF hybrid)": {
+  "median_ms": 4.9,
+  "p95_ms": 7.0
+ },
+ "final engine (A)": {
+  "median_ms": 120.4,
+  "p95_ms": 155.0,
+  "same_cell_as_frozen_replay": "420/420"
+ }
+}
