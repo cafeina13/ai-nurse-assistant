@@ -21,11 +21,11 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame, KeepTogether,
+from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame, Image, KeepTogether,
                                 PageTemplate, Paragraph, Spacer, Table, TableStyle)
 from reportlab.platypus.flowables import ImageAndFlowables
 
-from build import INLINE, NOTE, parse, roman
+from build import FIGURES, INLINE, NOTE, parse, png_size, roman, spans
 
 HERE = Path(__file__).resolve().parent
 FONTS = Path("C:/Windows/Fonts")
@@ -111,11 +111,19 @@ class DropCap(Flowable):
         self.canv.drawString(0, 1.5, self.letter)
 
 
-def table_flowable(caption: str, number: int, rows: list[list[str]], aligns: list[str]) -> Flowable:
+def figure_flowable(name: str, caption: str, number: int) -> Flowable:
+    w, h = png_size(FIGURES / name)
+    width = COL_W * 0.97
+    image = Image(str(FIGURES / name), width=width, height=width * h / w)
+    text = Paragraph(f"Fig. {number}. {markup(caption)}", ParagraphStyle("Fig", parent=CAPTION, alignment=TA_JUSTIFY))
+    return TableBlock([Spacer(1, 4), image, Spacer(1, 4), text, Spacer(1, 10)])
+
+
+def table_flowable(caption: str, number: int, rows: list[list[str]], aligns: list[str], note: str = "") -> Flowable:
     cells = [[Paragraph(markup(c), CELL if j == 0 or aligns[j] == "left" else CELL_C)
               for j, c in enumerate(r)] for r in rows]
     # Widths by content: every column at least its longest word, the rest by text length.
-    plain = [[re.sub(r"\*", "", c) for c in r] for r in rows]
+    plain = [[re.sub(r"\*", "", c) for c in r] for r in rows if not spans(r)]
     word = [max(pdfmetrics.stringWidth(w, "TNR-B", 8) for r in plain for w in (r[j].split() or [""]))
             + 8 for j in range(len(rows[0]))]
     full = [max(pdfmetrics.stringWidth(r[j], "TNR", 8) for r in plain) + 8 for j in range(len(rows[0]))]
@@ -129,10 +137,12 @@ def table_flowable(caption: str, number: int, rows: list[list[str]], aligns: lis
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 0), (-1, -1), 0.6),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 0.6), ("LEFTPADDING", (0, 0), (-1, -1), 3),
         ("RIGHTPADDING", (0, 0), (-1, -1), 3),
+        *(("SPAN", (0, k), (-1, k)) for k, r in enumerate(rows) if spans(r)),
     ]))
     head = [Paragraph(small_caps(f"Table {roman(number)}", 8), CAPTION),
             Paragraph(small_caps(re.sub(r"\*", "", caption), 8), CAPTION), Spacer(1, 2)]
-    return TableBlock(head + [t, Spacer(1, 8)])
+    foot = [Spacer(1, 2), Paragraph(markup(note), CELL)] if note else []
+    return TableBlock(head + [t] + foot + [Spacer(1, 8)])
 
 
 class TableBlock(KeepTogether):
@@ -168,7 +178,7 @@ class FloatDocTemplate(BaseDocTemplate):
 def story(meta: dict, lines: list[str]) -> list[Flowable]:
     out = [Paragraph(f"<i>Abstract</i>—{markup(meta['abstract'])}", ABSTRACT), Spacer(1, 8),
            Paragraph(f"<i>Index Terms</i>—{markup(meta['index_terms'])}", ABSTRACT), Spacer(1, 6)]
-    sections = subsections = tables = 0
+    sections = subsections = tables = figures = 0
     in_refs, drop_done, i = False, False, 0
     while i < len(lines):
         line = lines[i].rstrip()
@@ -200,8 +210,14 @@ def story(meta: dict, lines: list[str]) -> list[Flowable]:
                     rows.append(cells)
                 i += 1
             tables += 1
-            out.append(table_flowable(caption, tables, rows, aligns or ["left"] * len(rows[0])))
+            note = lines[i][6:].strip() if i < len(lines) and lines[i].startswith("Note: ") else ""
+            i += bool(note)
+            out.append(table_flowable(caption, tables, rows, aligns or ["left"] * len(rows[0]), note))
             continue
+        elif line.startswith("Figure: "):
+            figures += 1
+            name, caption = (p.strip() for p in line[8:].split("|", 1))
+            out.append(figure_flowable(name, caption, figures))
         elif in_refs and re.match(r"\d+\. ", line):
             n, ref = line.split(". ", 1)
             style = REF if "http" not in ref else ParagraphStyle("RefL", parent=REF, alignment=TA_LEFT)

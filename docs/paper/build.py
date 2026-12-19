@@ -7,8 +7,9 @@ template's Turkish names for Heading 1/2), drop cap, table, table-title and refe
 reused; its sample body text is dropped.
 
 paper.md: "key: value" lines (title, authors, header, abstract, index_terms), a "---" line, then
-"## " sections, "### " subsections, paragraphs, "Table: caption" followed by a pipe table,
-and numbered references under "## References". Inline **bold** and *italic*; bracketed notes
+"## " sections, "### " subsections, paragraphs, "Table: caption" followed by a pipe table (a row
+with only its first cell filled spans the table; a "Note: ..." line right after it is set under the
+table), "Figure: file.png | caption" with files from figures/, and numbered references under "## References". Inline **bold** and *italic*; bracketed notes
 such as [Verify ...] are highlighted so they are not forgotten.
 """
 
@@ -20,6 +21,8 @@ from xml.sax.saxutils import escape
 
 HERE = Path(__file__).resolve().parent
 TABLE_WIDTH = 5040  # one column, in twentieths of a point (3.5 in)
+FIGURES = HERE / "figures"
+EMU = 914400  # per inch
 NOTE = re.compile(r"(\[(?!\d)(?!Online\])[A-Z][^\]]{2,}\])")  # "[Online]" in references is not a note
 INLINE = re.compile(r"(\*\*.+?\*\*|\*.+?\*)")
 
@@ -76,17 +79,47 @@ def drop_cap(text: str) -> str:
     return cap + body
 
 
-def cell(text: str, width: int, align: str, header: bool, keep: bool = False) -> str:
+def png_size(path: Path) -> tuple[int, int]:
+    head = path.read_bytes()[16:24]  # width and height sit at a fixed place in a PNG
+    return int.from_bytes(head[:4], "big"), int.from_bytes(head[4:], "big")
+
+
+def figure(name: str, caption: str, number: int) -> str:
+    w, h = png_size(FIGURES / name)
+    cx = int(3.4 * EMU)
+    cy = round(cx * h / w)
+    alt = escape(re.sub(r"\*", "", caption), {'"': "&quot;"})
+    drawing = (f'<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="{cx}" cy="{cy}"/>'
+               f'<wp:docPr id="{100 + number}" name="Figure {number}" descr="{alt}"/>'
+               '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+               '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+               '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+               f'<pic:nvPicPr><pic:cNvPr id="{100 + number}" name="{name}"/><pic:cNvPicPr/></pic:nvPicPr>'
+               f'<pic:blipFill><a:blip r:embed="rIdFig{number}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+               f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>'
+               '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic>'
+               '</wp:inline></w:drawing></w:r>')
+    return (para("Text", drawing, '<w:keepNext/><w:spacing w:before="120"/><w:ind w:firstLine="0"/><w:jc w:val="center"/>')
+            + para("FigureCaption", run(f"Fig. {number}. ") + runs(caption), '<w:spacing w:after="160"/>'))
+
+
+def cell(text: str, width: int, align: str, header: bool, keep: bool = False, span: int = 1) -> str:
     borders = ('<w:top w:val="double" w:sz="6" w:space="0" w:color="auto"/><w:left w:val="nil"/>'
                '<w:bottom w:val="single" w:sz="6" w:space="0" w:color="auto"/><w:right w:val="nil"/>'
                if header else '<w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/>')
-    return (f'<w:tc><w:tcPr><w:tcW w:w="{width}" w:type="dxa"/><w:tcBorders>{borders}</w:tcBorders>'
+    return (f'<w:tc><w:tcPr><w:tcW w:w="{width}" w:type="dxa"/>'
+            f'{f'<w:gridSpan w:val="{span}"/>' if span > 1 else ""}<w:tcBorders>{borders}</w:tcBorders>'
             f'<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr>{"<w:keepNext/>" if keep else ""}<w:jc w:val="{align}"/></w:pPr>'
             f'{runs(text, size=16)}</w:p></w:tc>')
 
 
-def table(caption: str, number: int, rows: list[list[str]], aligns: list[str]) -> str:
-    plain = [[re.sub(r"\*", "", c) for c in r] for r in rows]
+def spans(row: list[str]) -> bool:
+    """A group heading inside a table: only its first cell is filled."""
+    return len(row) > 1 and bool(row[0]) and not any(row[1:])
+
+
+def table(caption: str, number: int, rows: list[list[str]], aligns: list[str], note: str = "") -> str:
+    plain = [[re.sub(r"\*", "", c) for c in r] for r in rows if not spans(r)]
     longest = [max(len(r[i]) for r in plain) + 2 for i in range(len(rows[0]))]
     # Every column is at least as wide as its longest word (8 pt: about 95 twips a character),
     # so "5,600" or "Setting" never breaks; the rest is shared by content length.
@@ -98,7 +131,8 @@ def table(caption: str, number: int, rows: list[list[str]], aligns: list[str]) -
     grid = "".join(f'<w:gridCol w:w="{w}"/>' for w in widths)
     body = "".join(
         '<w:tr><w:trPr><w:cantSplit/></w:trPr>'  # a table stays together with its header
-        + "".join(cell(t, w, a, i == 0, keep=i < len(rows) - 1) for t, w, a in zip(r, widths, aligns))
+        + (cell(r[0], TABLE_WIDTH, "left", False, keep=True, span=len(r)) if spans(r) else
+           "".join(cell(t, w, a, i == 0, keep=i < min(len(rows) - 1, 20)) for t, w, a in zip(r, widths, aligns)))
         + "</w:tr>" for i, r in enumerate(rows))
     tbl = (f'<w:tbl><w:tblPr><w:tblW w:w="{TABLE_WIDTH}" w:type="dxa"/><w:jc w:val="center"/>'
            '<w:tblBorders><w:top w:val="single" w:sz="12" w:space="0" w:color="808080"/>'
@@ -108,7 +142,7 @@ def table(caption: str, number: int, rows: list[list[str]], aligns: list[str]) -
            f"<w:tblGrid>{grid}</w:tblGrid>{body}</w:tbl>")
     return (para("TableTitle", run(f"TABLE {roman(number)}"), "<w:keepNext/>")
             + para("TableTitle", runs(caption), "<w:keepNext/>") + tbl
-            + para("Text", "", '<w:ind w:firstLine="0"/>'))
+            + para("Text", runs(note, size=16), '<w:spacing w:before="40" w:after="160"/><w:ind w:firstLine="0"/>'))
 
 
 def parse(md: str) -> tuple[dict, list[str]]:
@@ -118,7 +152,7 @@ def parse(md: str) -> tuple[dict, list[str]]:
 
 
 def build_body(lines: list[str]) -> str:
-    out, tables, i = [], 0, 0
+    out, tables, figures, i = [], 0, 0, 0
     first_section, drop_done, in_refs = True, False, False
     while i < len(lines):
         line = lines[i].rstrip()
@@ -149,8 +183,15 @@ def build_body(lines: list[str]) -> str:
                 i += 1
             tables += 1
             aligns = aligns or ["left"] * len(rows[0])
-            out.append(table(caption, tables, rows, ["left"] + ["center" if a == "right" else a for a in aligns[1:]]))
+            note = lines[i][6:].strip() if i < len(lines) and lines[i].startswith("Note: ") else ""
+            i += bool(note)
+            out.append(table(caption, tables, rows, ["left"] + ["center" if a == "right" else a for a in aligns[1:]],
+                             note))
             continue
+        elif line.startswith("Figure: "):
+            figures += 1
+            name, caption = (p.strip() for p in line[8:].split("|", 1))
+            out.append(figure(name, caption, figures))
         elif in_refs and re.match(r"\d+\. ", line):
             ref = line.split(". ", 1)[1]  # a long URL stretches a justified line: align those left
             out.append(para("References", runs(ref), '<w:jc w:val="left"/>' if "http" in ref else ""))
@@ -194,6 +235,15 @@ def main() -> None:
     template_paras = re.findall(r"<w:p[ >].*?</w:p>", doc[start:], re.S)[:7]
     parts["word/document.xml"] = (doc[:start] + front(meta, template_paras) + build_body(lines)
                                   + sect + doc[doc.index("</w:body>"):]).encode("utf-8")
+
+    # Figures: the pictures and their relationships, numbered as build_body numbers them.
+    rels = parts["word/_rels/document.xml.rels"].decode("utf-8")
+    names = [line[8:].split("|", 1)[0].strip() for line in lines if line.startswith("Figure: ")]
+    for n, name in enumerate(names, 1):
+        parts[f"word/media/figure{n}.png"] = (FIGURES / name).read_bytes()
+        rels = rels.replace("</Relationships>", f'<Relationship Id="rIdFig{n}" Type="http://schemas.openxmlformats.org/'
+                            f'officeDocument/2006/relationships/image" Target="media/figure{n}.png"/></Relationships>')
+    parts["word/_rels/document.xml.rels"] = rels.encode("utf-8")
 
     # First-page header: the journal line becomes ours.
     header = parts["word/header2.xml"].decode("utf-8")
