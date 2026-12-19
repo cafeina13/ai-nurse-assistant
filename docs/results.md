@@ -717,8 +717,9 @@ recall / false criticals):
   120 ms (95th percentile 155 ms), with the frozen weights: same cell as the replay on 420/420.
 - All language-model answers in every run were valid JSON with a valid urgency.
 - **Demo engine**: trained without the negation bank (tone bank only), so it is not exactly the
-  first engine of 2.11. A card raised by the protocol shows a fixed "model %60", not the
-  classifier's own confidence.
+  first engine of 2.11. A card raised by the protocol used to show a fixed
+  "model %60"; since 2026-12-20 the reason line gives the classifier's own answer and confidence
+  (decisions identical on 1,184 texts, 70 reason lines changed).
 - Reference [4] (PMR-Bench) was revised on arXiv on 2026-12-15 (new title, 20,101 pairs); updated.
 
 ---
