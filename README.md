@@ -58,6 +58,9 @@ After-the-fact checks (`python -m triage.posthoc`): the protocol brings 9-12 poi
 sets, the 51 safety rules none on top of it, but they let about twice as many criticals ring; a lower
 cutoff reaches 95% recall at 5.3% and 9.4% false criticals. One request takes about 120 ms in the final
 engine and 5 ms in the first one on a laptop CPU (`triage/latency.py`).
+**Known weakness:** rules and protocol match words, not meaning. Of 32 harmless requests written to share
+words with the rules ("yastığım yere düştü", my pillow fell), the final engine ranks 25 critical and 20
+would ring (`triage/lookalikes.py`), so false criticals on a real ward may well exceed 3%.
 Details: docs/results.md 2.8-2.15 (`python -m triage.stats`).
 
 **Voice** was tried with synthetic voices and Whisper only. Real ward audio (elderly, weak or

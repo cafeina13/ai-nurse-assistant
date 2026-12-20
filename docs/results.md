@@ -724,6 +724,19 @@ recall / false criticals):
   çarptım morardı" (a bruise) breathing/critical, silently on top; "bacağım morardı" even rings. Same cell as
   "annemin dudakları morardı". Not fixed; the paper's Future Work proposes problem + state + a part that
   connects them.
+- **Look-alike stress test** (`triage/lookalikes.py`, `experiments/lookalikes_20261220.json`): 32 harmless
+  requests sharing words with the rules ("yastığım yere düştü") and 12 emergencies, written after reading
+  the rules, so a weakness and not an error rate:
+
+  | Engine | harmless → critical | harmless that ring | emergencies → critical |
+  |---|---:|---:|---:|
+  | First engine | 29/32 | 24/32 | 12/12 |
+  | Final engine | 25/32 | 20/32 | 12/12 |
+  | Final engine, rules off | 21/32 | 3/32 | 11/12 |
+  | BERTurk alone | 9/32 | n/a | 11/12 |
+
+  Our test sets were not written to contain such requests, so 3% false criticals may be too low for a real
+  ward. Decision (2026-12-20): no repair; exceptions fitted to these sentences would prove nothing.
 - Reference [4] (PMR-Bench) was revised on arXiv on 2026-12-15 (new title, 20,101 pairs); updated.
 
 ---
