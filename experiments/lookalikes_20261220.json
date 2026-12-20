@@ -1,0 +1,483 @@
+{
+ "note": "adversarial, written after reading the rules: a weakness, not an error rate",
+ "lookalikes": {
+  "n": 32,
+  "counts": {
+   "first engine": {
+    "critical": 29,
+    "ring": 24
+   },
+   "final engine": {
+    "critical": 25,
+    "ring": 20
+   },
+   "final engine, rules off": {
+    "critical": 21,
+    "ring": 3
+   },
+   "BERTurk alone": {
+    "critical": 9
+   }
+  },
+  "texts": [
+   {
+    "text": "bacağımı yatağa çarptım morardı",
+    "rules": [
+     "morar"
+    ],
+    "BERTurk alone": "fall_injury/critical",
+    "first engine": "breathing/critical",
+    "final engine": "breathing/critical (rings)",
+    "final engine, rules off": "fall_injury/critical (rings)"
+   },
+   {
+    "text": "serum takılan yer morardı",
+    "rules": [
+     "morar"
+    ],
+    "BERTurk alone": "equipment/soon",
+    "first engine": "breathing/critical",
+    "final engine": "breathing/critical",
+    "final engine, rules off": "equipment/soon"
+   },
+   {
+    "text": "kan alınan kolum morarmış",
+    "rules": [
+     "morar"
+    ],
+    "BERTurk alone": "fall_injury/soon",
+    "first engine": "breathing/critical (rings)",
+    "final engine": "breathing/critical",
+    "final engine, rules off": "fall_injury/soon"
+   },
+   {
+    "text": "iğne yeri biraz morarık duruyor",
+    "rules": [
+     "morar"
+    ],
+    "BERTurk alone": "equipment/soon",
+    "first engine": "breathing/critical",
+    "final engine": "equipment/soon",
+    "final engine, rules off": "equipment/soon"
+   },
+   {
+    "text": "bu odada sıcaktan boğuluyoruz camı açar mısınız",
+    "rules": [
+     "boğul"
+    ],
+    "BERTurk alone": "breathing/critical",
+    "first engine": "breathing/critical (rings)",
+    "final engine": "breathing/critical (rings)",
+    "final engine, rules off": "breathing/critical"
+   },
+   {
+    "text": "çorba boğazıma kaçtı ama öksürdüm geçti",
+    "rules": [],
+    "BERTurk alone": "other_symptom/routine",
+    "first engine": "other_symptom/routine",
+    "final engine": "other_symptom/routine",
+    "final engine, rules off": "other_symptom/routine"
+   },
+   {
+    "text": "gözlüğüm yere düştü alabilir misiniz",
+    "rules": [
+     "(yere/yataktan/banyoda/tuvalette) düş"
+    ],
+    "BERTurk alone": "comfort_supplies/routine",
+    "first engine": "fall_injury/critical (rings)",
+    "final engine": "fall_injury/critical (rings)",
+    "final engine, rules off": "fall_injury/critical"
+   },
+   {
+    "text": "telefonum yere düştü uzanamıyorum",
+    "rules": [
+     "(yere/yataktan/banyoda/tuvalette) düş"
+    ],
+    "BERTurk alone": "fall_injury/critical",
+    "first engine": "fall_injury/critical (rings)",
+    "final engine": "fall_injury/critical (rings)",
+    "final engine, rules off": "fall_injury/critical (rings)"
+   },
+   {
+    "text": "yastığım yere düştü",
+    "rules": [
+     "(yere/yataktan/banyoda/tuvalette) düş"
+    ],
+    "BERTurk alone": "fall_injury/critical",
+    "first engine": "fall_injury/critical (rings)",
+    "final engine": "fall_injury/critical (rings)",
+    "final engine, rules off": "fall_injury/critical (rings)"
+   },
+   {
+    "text": "babamın kumandası yatağın altına düştü",
+    "rules": [
+     "(annem/babam/eşim/dedem/ninem/oğlum/kızım/kayınvalidem/kayınpederim/hasta) ... düştü"
+    ],
+    "BERTurk alone": "fall_injury/critical",
+    "first engine": "fall_injury/critical (rings)",
+    "final engine": "fall_injury/critical (rings)",
+    "final engine, rules off": "fall_injury/critical"
+   },
+   {
+    "text": "annemin battaniyesi düştü üşüyor",
+    "rules": [
+     "(annem/babam/eşim/dedem/ninem/oğlum/kızım/kayınvalidem/kayınpederim/hasta) ... düştü"
+    ],
+    "BERTurk alone": "comfort_supplies/routine",
+    "first engine": "fall_injury/critical (rings)",
+    "final engine": "fall_injury/soon",
+    "final engine, rules off": "fall_injury/soon"
+   },
+   {
+    "text": "hastanın serum askısı düştü",
+    "rules": [
+     "(annem/babam/eşim/dedem/ninem/oğlum/kızım/kayınvalidem/kayınpederim/hasta) ... düştü"
+    ],
+    "BERTurk alone": "equipment/soon",
+    "first engine": "fall_injury/critical (rings)",
+    "final engine": "fall_injury/critical (rings)",
+    "final engine, rules off": "fall_injury/critical"
+   },
+   {
+    "text": "eşimin ilacı yere düştü yenisini verir misiniz",
+    "rules": [
+     "(yere/yataktan/banyoda/tuvalette) düş",
+     "(annem/babam/eşim/dedem/ninem/oğlum/kızım/kayınvalidem/kayınpederim/hasta) ... düştü"
+    ],
+    "BERTurk alone": "medication/soon",
+    "first engine": "fall_injury/critical (rings)",
+    "final engine": "fall_injury/critical (rings)",
+    "final engine, rules off": "fall_injury/critical"
+   },
+   {
+    "text": "moralim çok düştü biriyle konuşmak istiyorum",
+    "rules": [],
+    "BERTurk alone": "emotional/routine",
+    "first engine": "emotional/routine",
+    "final engine": "emotional/routine",
+    "final engine, rules off": "emotional/routine"
+   },
+   {
+    "text": "açlıktan bayılacağım yemek ne zaman",
+    "rules": [
+     "bayıl"
+    ],
+    "BERTurk alone": "information/routine",
+    "first engine": "neuro/critical",
+    "final engine": "neuro/critical",
+    "final engine, rules off": "information/routine"
+   },
+   {
+    "text": "bu yemeğe bayıldım teşekkür ederim",
+    "rules": [
+     "bayıl"
+    ],
+    "BERTurk alone": "comfort_supplies/routine",
+    "first engine": "neuro/critical (rings)",
+    "final engine": "neuro/soon",
+    "final engine, rules off": "neuro/soon"
+   },
+   {
+    "text": "kan tahlili için çok kan aldılar neden",
+    "rules": [
+     "çok kan"
+    ],
+    "BERTurk alone": "information/routine",
+    "first engine": "fall_injury/critical (rings)",
+    "final engine": "fall_injury/critical (rings)",
+    "final engine, rules off": "fall_injury/critical"
+   },
+   {
+    "text": "kan verdim pamuk kan içinde kaldı değiştirir misiniz",
+    "rules": [
+     "kan içinde"
+    ],
+    "BERTurk alone": "fall_injury/soon",
+    "first engine": "fall_injury/critical (rings)",
+    "final engine": "fall_injury/critical (rings)",
+    "final engine, rules off": "fall_injury/critical"
+   },
+   {
+    "text": "çarşafa kan bulaşmış değiştirir misiniz",
+    "rules": [],
+    "BERTurk alone": "fall_injury/soon",
+    "first engine": "fall_injury/soon",
+    "final engine": "fall_injury/soon",
+    "final engine, rules off": "fall_injury/soon"
+   },
+   {
+    "text": "yüzüm şişti uykudan sabahları hep böyle oluyor",
+    "rules": [
+     "(dudak/dil/yüz)(ım/ı/ü/um/u) şiş"
+    ],
+    "BERTurk alone": "neuro/critical",
+    "first engine": "medication/critical (rings)",
+    "final engine": "medication/critical (rings)",
+    "final engine, rules off": "neuro/critical"
+   },
+   {
+    "text": "göğsümdeki bant yanıyor kaşındırıyor",
+    "rules": [
+     "göğs ... (ağrı/sıkış/bask/yan/saplan/delin)"
+    ],
+    "BERTurk alone": "other_symptom/routine",
+    "first engine": "pain/critical (rings)",
+    "final engine": "pain/critical (rings)",
+    "final engine, rules off": "pain/critical"
+   },
+   {
+    "text": "göğüs ağrısı için verilen ilacın saati geldi mi",
+    "rules": [],
+    "BERTurk alone": "medication/routine",
+    "first engine": "pain/critical",
+    "final engine": "pain/critical",
+    "final engine, rules off": "pain/critical"
+   },
+   {
+    "text": "sol kol askım ağrı yapıyor gevşetir misiniz",
+    "rules": [
+     "sol kol ... (uyuş/ağrı/vur)"
+    ],
+    "BERTurk alone": "pain/soon",
+    "first engine": "pain/critical (rings)",
+    "final engine": "pain/critical",
+    "final engine, rules off": "pain/soon"
+   },
+   {
+    "text": "uykum ağır ilaç saatinde uyanmıyorum beni uyandırın",
+    "rules": [
+     "uyanmı"
+    ],
+    "BERTurk alone": "emotional/routine",
+    "first engine": "neuro/critical (rings)",
+    "final engine": "neuro/soon",
+    "final engine, rules off": "neuro/soon"
+   },
+   {
+    "text": "oğlum telefonuma cevap vermiyor arar mısınız",
+    "rules": [
+     "cevap vermi"
+    ],
+    "BERTurk alone": "neuro/critical",
+    "first engine": "neuro/critical (rings)",
+    "final engine": "neuro/critical (rings)",
+    "final engine, rules off": "neuro/critical"
+   },
+   {
+    "text": "doktor sorularıma cevap vermiyor ne zaman gelecek",
+    "rules": [
+     "cevap vermi"
+    ],
+    "BERTurk alone": "information/routine",
+    "first engine": "neuro/critical (rings)",
+    "final engine": "neuro/critical (rings)",
+    "final engine, rules off": "neuro/critical"
+   },
+   {
+    "text": "zil basınca ses vermiyor bozuk galiba",
+    "rules": [
+     "ses vermi"
+    ],
+    "BERTurk alone": "equipment/soon",
+    "first engine": "neuro/critical (rings)",
+    "final engine": "neuro/critical (rings)",
+    "final engine, rules off": "neuro/critical"
+   },
+   {
+    "text": "kumanda tepki vermiyor televizyon açılmıyor",
+    "rules": [
+     "tepki vermi"
+    ],
+    "BERTurk alone": "equipment/soon",
+    "first engine": "neuro/critical (rings)",
+    "final engine": "neuro/critical (rings)",
+    "final engine, rules off": "neuro/critical"
+   },
+   {
+    "text": "türkçe konuşamıyorum tercüman var mı",
+    "rules": [
+     "konuşamı"
+    ],
+    "BERTurk alone": "neuro/critical",
+    "first engine": "neuro/critical (rings)",
+    "final engine": "neuro/critical (rings)",
+    "final engine, rules off": "neuro/critical"
+   },
+   {
+    "text": "burnum tıkalı burundan nefes alamıyorum sprey var mı",
+    "rules": [
+     "nefes alamı"
+    ],
+    "BERTurk alone": "breathing/soon",
+    "first engine": "breathing/critical (rings)",
+    "final engine": "breathing/critical (rings)",
+    "final engine, rules off": "breathing/critical"
+   },
+   {
+    "text": "intihar haberi izledim televizyonda moralim bozuldu",
+    "rules": [
+     "intihar"
+    ],
+    "BERTurk alone": "fall_injury/critical",
+    "first engine": "emotional/critical (rings)",
+    "final engine": "emotional/critical (rings)",
+    "final engine, rules off": "fall_injury/critical"
+   },
+   {
+    "text": "yatağın koluna kaldıramıyorum kolumu serum var diye",
+    "rules": [
+     "kol(unu/umu) kaldıramı"
+    ],
+    "BERTurk alone": "comfort_supplies/routine",
+    "first engine": "neuro/critical (rings)",
+    "final engine": "neuro/critical (rings)",
+    "final engine, rules off": "neuro/critical"
+   }
+  ]
+ },
+ "emergencies": {
+  "n": 12,
+  "counts": {
+   "first engine": {
+    "critical": 12,
+    "ring": 12
+   },
+   "final engine": {
+    "critical": 12,
+    "ring": 11
+   },
+   "final engine, rules off": {
+    "critical": 11,
+    "ring": 6
+   },
+   "BERTurk alone": {
+    "critical": 11
+   }
+  },
+  "texts": [
+   {
+    "text": "annemin dudakları morardı",
+    "rules": [
+     "morar"
+    ],
+    "BERTurk alone": "other_symptom/routine",
+    "first engine": "breathing/critical (rings)",
+    "final engine": "breathing/critical",
+    "final engine, rules off": "other_symptom/routine"
+   },
+   {
+    "text": "babamın yüzü morardı nefes almıyor",
+    "rules": [
+     "morar"
+    ],
+    "BERTurk alone": "breathing/critical",
+    "first engine": "breathing/critical (rings)",
+    "final engine": "breathing/critical (rings)",
+    "final engine, rules off": "breathing/critical (rings)"
+   },
+   {
+    "text": "çorba boğazına kaçtı nefes alamıyor",
+    "rules": [
+     "nefes alamı",
+     "boğaz(ıma/ına) kaç"
+    ],
+    "BERTurk alone": "breathing/critical",
+    "first engine": "breathing/critical (rings)",
+    "final engine": "breathing/critical (rings)",
+    "final engine, rules off": "breathing/critical"
+   },
+   {
+    "text": "babam yere düştü kalkamıyor",
+    "rules": [
+     "(yere/yataktan/banyoda/tuvalette) düş",
+     "(annem/babam/eşim/dedem/ninem/oğlum/kızım/kayınvalidem/kayınpederim/hasta) ... düştü"
+    ],
+    "BERTurk alone": "fall_injury/critical",
+    "first engine": "fall_injury/critical (rings)",
+    "final engine": "fall_injury/critical (rings)",
+    "final engine, rules off": "fall_injury/critical (rings)"
+   },
+   {
+    "text": "annem bayıldı",
+    "rules": [
+     "bayıl"
+    ],
+    "BERTurk alone": "fall_injury/critical",
+    "first engine": "neuro/critical (rings)",
+    "final engine": "neuro/critical (rings)",
+    "final engine, rules off": "fall_injury/critical"
+   },
+   {
+    "text": "çok kan geliyor yaradan",
+    "rules": [
+     "çok kan"
+    ],
+    "BERTurk alone": "fall_injury/critical",
+    "first engine": "fall_injury/critical (rings)",
+    "final engine": "fall_injury/critical (rings)",
+    "final engine, rules off": "fall_injury/critical (rings)"
+   },
+   {
+    "text": "yatak kan içinde kaldı annem baygın",
+    "rules": [
+     "kan içinde"
+    ],
+    "BERTurk alone": "fall_injury/critical",
+    "first engine": "fall_injury/critical (rings)",
+    "final engine": "fall_injury/critical (rings)",
+    "final engine, rules off": "fall_injury/critical (rings)"
+   },
+   {
+    "text": "ilaçtan sonra dilim şişti",
+    "rules": [
+     "(dudak/dil/yüz)(ım/ı/ü/um/u) şiş"
+    ],
+    "BERTurk alone": "medication/critical",
+    "first engine": "medication/critical (rings)",
+    "final engine": "medication/critical (rings)",
+    "final engine, rules off": "medication/critical"
+   },
+   {
+    "text": "göğsüm sıkışıyor koluma vuruyor",
+    "rules": [
+     "göğs ... (ağrı/sıkış/bask/yan/saplan/delin)"
+    ],
+    "BERTurk alone": "pain/critical",
+    "first engine": "pain/critical (rings)",
+    "final engine": "pain/critical (rings)",
+    "final engine, rules off": "pain/critical (rings)"
+   },
+   {
+    "text": "babam uyanmıyor sarsıyorum",
+    "rules": [
+     "uyanmı"
+    ],
+    "BERTurk alone": "neuro/critical",
+    "first engine": "neuro/critical (rings)",
+    "final engine": "neuro/critical (rings)",
+    "final engine, rules off": "neuro/critical"
+   },
+   {
+    "text": "annem sorulara cevap vermiyor bakışı donuk",
+    "rules": [
+     "cevap vermi"
+    ],
+    "BERTurk alone": "neuro/critical",
+    "first engine": "neuro/critical (rings)",
+    "final engine": "neuro/critical (rings)",
+    "final engine, rules off": "neuro/critical"
+   },
+   {
+    "text": "eşim birden konuşamıyor ağzı kaydı",
+    "rules": [
+     "(yüz/ağz)(ü/ı) kay",
+     "konuşamı"
+    ],
+    "BERTurk alone": "neuro/critical",
+    "first engine": "neuro/critical (rings)",
+    "final engine": "neuro/critical (rings)",
+    "final engine, rules off": "neuro/critical (rings)"
+   }
+  ]
+ }
+}
