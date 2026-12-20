@@ -311,6 +311,8 @@ This proof of concept shows that a small engine with readable rules can sort syn
 
 ## Appendix
 
+Table XI explains the abbreviations and terms of this paper, and Table XII lists the full request grid.
+
 Table: Abbreviations and Terms
 | Term | Meaning |
 |---|---|
